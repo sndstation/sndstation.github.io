@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download · sndstation</title>
+<meta name="description" content="Download the sndstation SD card image for your handheld.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&family=Silkscreen&display=swap" rel="stylesheet">
+<style>
+  /* the landing page's colours and type (../index.html) */
+  :root {
+    --bg: #0c0d0f; --text: #e8e4dc; --cream: #fff4b8; --yellow: #ffe066;
+    --orange: #ff6a00; --red: #f0481c; --purple: #5b268e; --teal: #00d4c8;
+    --muted: #9a8fb0; --faint: #6d6680; --line: #2a2533;
+  }
+  html { background: var(--bg); }
+  body {
+    margin: 0; padding: 32px 16px 48px; box-sizing: border-box;
+    color: var(--text); font: 18px/1.45 "Pixelify Sans", ui-monospace, monospace;
+  }
+  main { max-width: 40em; margin: 0 auto; }
+  img { image-rendering: pixelated; display: block; height: auto; }
+  .home { display: inline-block; border: 0; }
+  .wordmark { width: min(328px, 100%); }
+  h1 {
+    font: 24px/1.2 Silkscreen, ui-monospace, monospace; color: var(--yellow);
+    letter-spacing: 2px; font-weight: normal; margin: 32px 0 8px;
+  }
+  h2 {
+    font: 16px/1 Silkscreen, ui-monospace, monospace; color: var(--orange);
+    letter-spacing: 2px; margin: 40px 0 16px; font-weight: normal;
+  }
+  p { margin: 0 0 12px; }
+  .lede { color: var(--cream); }
+  .meta { color: var(--muted); font-size: 16px; }
+  a { color: var(--teal); text-decoration: none; border-bottom: 2px solid var(--purple); }
+  a:hover, a:focus-visible { color: var(--cream); border-bottom-color: var(--orange); }
+  a:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+  code {
+    font: 15px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--cream);
+    overflow-wrap: anywhere;
+  }
+  .images { list-style: none; padding: 0; margin: 0; }
+  .images li {
+    border: 2px solid var(--line); padding: 16px; margin: 0 0 12px;
+    display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; align-items: baseline;
+  }
+  .images .name { color: var(--cream); font-weight: 600; }
+  .images .size { color: var(--faint); font-size: 15px; white-space: nowrap; }
+  .images .units { grid-column: 1 / -1; color: var(--muted); font-size: 16px; }
+  .images .file { grid-column: 1 / -1; font-size: 16px; }
+  .note { border-left: 4px solid var(--purple); padding: 4px 0 4px 16px; color: var(--muted); font-size: 16px; }
+  ol { padding-left: 1.4em; margin: 0 0 12px; }
+  ol li { margin: 0 0 8px; }
+  footer { margin-top: 48px; font: 13px Silkscreen, ui-monospace, monospace; color: var(--faint); }
+  footer { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+  @media (max-width: 480px) {
+    .images li { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <a class="home" href="../" aria-label="sndstation home"><img class="wordmark" src="../sndstation-logo.png" width="656" height="72" alt="sndstation"></a>
+
+  <h1>Download</h1>
+  <p class="lede">One SD card image per chip family. Pick the one for your unit.</p>
+  <p class="meta" id="release">Looking up the latest release…</p>
+
+  <h2 id="images-heading">Images</h2>
+  <ul class="images" id="images" aria-labelledby="images-heading" aria-live="polite">
+    <li><span class="units">Loading the file list from GitHub…</span></li>
+  </ul>
+  <noscript>
+    <p>This list needs JavaScript. Every image is also on
+      <a href="https://github.com/sndstation/sndstation.github.io/releases/latest">the GitHub release page</a>.</p>
+  </noscript>
+
+  <p class="note">Not sure which chip your unit has? Two units sold under one name can hold
+    different boards. See <a href="../docs/users/identify-your-unit.html">Identifying your unit</a>,
+    and the <a href="../devices/">device guide</a> for how each handheld compares.</p>
+
+  <h2>Putting it on a card</h2>
+  <ol>
+    <li>Keep the unit's original card, and flash a second one. Flashing erases the card.</li>
+    <li>Flash the <code>.img.xz</code> with <a href="https://etcher.balena.io/">balenaEtcher</a>, which reads it compressed and checks the card afterwards.
+      With <code>dd</code>, decompress it first: <code>xz -dk sndstation-…img.xz</code>.</li>
+    <li>Put the card in the unit and switch on. It boots to the launcher.</li>
+  </ol>
+  <p class="meta">The full steps, and how to go back to the stock firmware, are in
+    <a href="../docs/sndstation/docs/getting-started/images.html">Getting an image, and going back</a>.
+    <span id="sums-line"></span></p>
+
+  <footer>
+    <a href="../">Home</a><a href="../docs/">Docs</a><a href="../devices/">Devices</a><a href="https://github.com/sndstation/sndstation.github.io/releases">All releases</a>
+  </footer>
+</main>
+
+<script>
+(() => {
+  const REPO = "sndstation/sndstation.github.io";
+  const RELEASES = `https://github.com/${REPO}/releases`;
+
+  // What each image is for, keyed by the part of the file name between
+  // "sndstation-" and the version: sndstation-<KEY>-<version>.img.xz.
+  // Families from docs/users/identify-your-unit. An image whose key is not
+  // here is still listed, under its file name.
+  const FAMILIES = {
+    "H700":           { name: "Allwinner H700", units: "Anbernic RG35XX series, RG40XX, RG34XX, RG28XX, RG CubeXX" },
+    "RK3326":         { name: "Rockchip RK3326", units: "Anbernic RG351 series, R33S, R36S and its clones, R40XX, Powkiddy RGB10, K36, XU10" },
+    "A133-Brick":     { name: "TrimUI Brick", units: "Allwinner A133: the TrimUI Brick" },
+    "A133-SmartPro":  { name: "TrimUI Smart Pro", units: "Allwinner A133: the TrimUI Smart Pro" },
+  };
+  const ORDER = Object.keys(FAMILIES);
+
+  const $ = id => document.getElementById(id);
+  const el = (tag, cls, text) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  };
+  const link = (href, text) => { const a = el("a", null, text); a.href = href; return a; };
+  const size = b => b >= 1e9 ? `${(b / 1e9).toFixed(2)} GB` : `${Math.round(b / 1e6)} MB`;
+
+  function fail(msg) {
+    $("release").replaceChildren(msg + " ", link(RELEASES, "See the releases on GitHub."));
+    $("images").replaceChildren();
+  }
+
+  fetch(`https://api.github.com/repos/${REPO}/releases?per_page=10`, {
+    headers: { Accept: "application/vnd.github+json" },
+  })
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(list => {
+      // Newest published release, prereleases included.
+      const rel = list.find(r => !r.draft);
+      if (!rel) return fail("No images are published yet.");
+
+      const date = new Date(rel.published_at).toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" });
+      const head = [link(rel.html_url, rel.name || rel.tag_name), `, published ${date}`];
+      if (rel.prerelease) head.push(" (beta)");
+      $("release").replaceChildren(...head, ".");
+
+      const images = [];
+      let sums = null;
+      for (const a of rel.assets) {
+        if (/^SHA256SUMS/i.test(a.name)) { sums = a; continue; }
+        const m = a.name.match(/^sndstation-(.+?)-v?\d+(?:\.\d+)*(?:-[\w.]+)?\.img(?:\.xz)?$/);
+        if (!m) continue;
+        images.push({ asset: a, key: m[1], fam: FAMILIES[m[1]] });
+      }
+      images.sort((x, y) => {
+        const ix = ORDER.indexOf(x.key), iy = ORDER.indexOf(y.key);
+        return (ix < 0 ? 99 : ix) - (iy < 0 ? 99 : iy) || x.asset.name.localeCompare(y.asset.name);
+      });
+
+      if (!images.length) return fail(`${rel.tag_name} has no images attached.`);
+
+      $("images").replaceChildren(...images.map(({ asset, fam }) => {
+        const li = el("li");
+        li.append(
+          el("span", "name", fam ? fam.name : asset.name),
+          el("span", "size", size(asset.size)),
+        );
+        if (fam) li.append(el("span", "units", fam.units));
+        const file = el("span", "file");
+        file.append(link(asset.browser_download_url, asset.name));
+        li.append(file);
+        return li;
+      }));
+
+      if (sums) {
+        $("sums-line").replaceChildren(
+          "To check a download, compare its SHA-256 with ",
+          link(sums.browser_download_url, sums.name),
+          ": ", el("code", null, "shasum -a 256 -c SHA256SUMS --ignore-missing"), ".",
+        );
+      }
+    })
+    .catch(() => fail("Couldn't reach GitHub for the file list."));
+})();
+</script>
+</body>
+</html>
