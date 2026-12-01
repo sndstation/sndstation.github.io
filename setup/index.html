@@ -68,6 +68,9 @@ input[type="search"] {
 .boards li:has(input:checked) { background: var(--panel); box-shadow: inset 3px 0 0 var(--teal); }
 .tag { grid-row: span 2; font: 11px/1 Silkscreen, var(--mono); letter-spacing: 1px; color: var(--yellow); border: 1px solid var(--line); border-radius: 4px; padding: 5px 6px; white-space: nowrap; }
 @media (max-width: 520px) { .boards .tag { grid-column: 2; grid-row: auto; justify-self: start; margin: 4px 0; } }
+.how { margin: 0; padding-left: 22px; }
+.how li { margin: 0 0 8px; }
+.how li:last-child { margin: 0; }
 .none { padding: 14px 12px; color: var(--muted); }
 details { margin: 14px 0 0; }
 summary { cursor: pointer; color: var(--text2); }
@@ -93,10 +96,26 @@ footer { margin-top: 32px; color: var(--muted); font-size: 14px; }
     here and the card is told for you, with no text editor. Nothing leaves your computer:
     the card is read and written by your browser.</p>
 
+  <section class="step" id="step-flash" aria-labelledby="h-flash">
+    <h2 id="h-flash"><span class="n">1</span>Flash the card</h2>
+    <p>This page cannot flash a card: a browser is not allowed to. Do it with
+      <a href="https://etcher.balena.io/">balenaEtcher</a>, then come back.</p>
+    <ol class="how">
+      <li>Open balenaEtcher and choose <b>Flash from file</b>. Pick the image as you got it,
+        the <code>.img.xz</code> file: there is no need to unpack it.</li>
+      <li>Choose <b>Select target</b> and tick your card. Check its size: everything on it is erased.</li>
+      <li>Press <b>Flash!</b> and wait until it says the flash is complete.</li>
+      <li>If Windows then says <i>You need to format the disk</i>, press <b>Cancel</b>, every time.
+        If a Mac says the disk is <i>not readable</i>, press <b>Ignore</b>. Both are about the
+        card's Linux partition, and nothing is wrong.</li>
+      <li>Take the card out and put it back in. A drive called <code>SSTBOOT</code> appears.</li>
+    </ol>
+  </section>
+
   <section class="step" id="step-open" aria-labelledby="h-open">
-    <h2 id="h-open"><span class="n">1</span>Open the card</h2>
-    <p>Flash the image, leave the card in the reader, and open its small first partition.
-      It is the one that holds <code>KERNEL</code> and a <code>dtbs</code> folder.</p>
+    <h2 id="h-open"><span class="n">2</span>Open the card</h2>
+    <p>Open the drive called <code>SSTBOOT</code>. It is the card's small first partition,
+      the one that holds <code>KERNEL</code> and a <code>dtbs</code> folder.</p>
     <div class="row">
       <button id="open" type="button">Open the card</button>
       <span class="small" id="open-alt-wrap">or
@@ -108,14 +127,16 @@ footer { margin-top: 32px; color: var(--muted); font-size: 14px; }
   </section>
 
   <section class="step" id="step-pick" aria-labelledby="h-pick" aria-disabled="true">
-    <h2 id="h-pick"><span class="n">2</span>Choose your handheld</h2>
+    <h2 id="h-pick"><span class="n">3</span>Choose your handheld</h2>
     <p class="small" id="pick-hint">The boards on the card are listed here once it is open.</p>
     <div id="pick" hidden>
       <label class="sr-only" for="filter">Filter the boards</label>
       <input id="filter" type="search" placeholder="Filter: rg35xx, r36s, powkiddy…" autocomplete="off" spellcheck="false">
       <ul class="boards" id="boards" role="radiogroup" aria-labelledby="h-pick"></ul>
       <p class="small" style="margin-top:10px">Not sure which one you have?
-        <a href="../docs/users/identify-your-unit.html">Identifying your unit</a>.</p>
+        <a href="../docs/users/identify-your-unit.html">Identifying your unit</a>.
+        If the unit starts but the screen stays black or shows stripes, come back and
+        choose the entry for your model that has <code>panel</code> in its file name.</p>
       <details id="ov-wrap" hidden>
         <summary>Overlays <span class="small" id="ov-count"></span></summary>
         <p class="small" style="margin-top:8px">Small patches on top of the board, for a different screen
@@ -126,7 +147,7 @@ footer { margin-top: 32px; color: var(--muted); font-size: 14px; }
   </section>
 
   <section class="step" id="step-write" aria-labelledby="h-write" aria-disabled="true">
-    <h2 id="h-write"><span class="n">3</span>Write it to the card</h2>
+    <h2 id="h-write"><span class="n">4</span>Write it to the card</h2>
     <p class="small" id="write-hint">The change is shown here before anything is written.</p>
     <div id="write" hidden>
       <p>In <code id="conf-name"></code>:</p>
@@ -141,8 +162,7 @@ footer { margin-top: 32px; color: var(--muted); font-size: 14px; }
   </section>
 
   <footer>
-    <p>The H700 images come in two kinds, DDR3 and DDR4, and that choice is the image itself:
-      this page cannot change it. The TrimUI images have one board each and need no picking.</p>
+    <p>The TrimUI images have one board each and need no picking.</p>
     <p><a href="../docs/sndstation/docs/getting-started/images.html">Getting an image, and going back</a></p>
   </footer>
 </main>
@@ -441,7 +461,7 @@ function drawOverlays() {
     const box = Object.assign(document.createElement("input"), { type: "checkbox", checked: o.on, disabled: locked });
     box.addEventListener("change", () => { o.on = box.checked; drawOverlays(); drawChange(); });
     label.append(box, Object.assign(document.createElement("span"), { className: "file", textContent: o.name }));
-    const why = locked ? "Set by the image for its memory type. Not changed here."
+    const why = locked ? "Set by the image for its bootloader. Not changed here."
               : o.missing ? "Named on the card, but the file is not in overlays/. It is skipped at boot." : "";
     if (why) label.append(Object.assign(document.createElement("span"), { className: "small why", textContent: why }));
     li.append(label); list.append(li);
