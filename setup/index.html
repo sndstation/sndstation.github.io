@@ -54,7 +54,6 @@ section.step { background: var(--surface); border: 1px solid var(--line); border
 .steps li.done button::before { content: "✓"; background: var(--teal); border-color: var(--teal); color: #0c0d0f; }
 .steps li.now button { color: var(--cream); }
 .steps li.now button::before { border-color: var(--cream); color: var(--cream); }
-.steps small { display: block; font: 11px/1 "Open Sans", system-ui, sans-serif; letter-spacing: 0; color: var(--muted); }
 .nav { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; justify-content: flex-end; margin: 20px 0 0; padding-top: 16px; border-top: 1px solid var(--line); }
 .nav .back { margin-right: auto; background: none; color: var(--text2); border: 1px solid var(--line); }
 .nav .back:hover { color: var(--cream); border-color: var(--cream); background: none; }
@@ -99,17 +98,6 @@ input[type="search"] {
 .how { margin: 0; padding-left: 22px; }
 .how li { margin: 0 0 8px; }
 .how li:last-child { margin: 0; }
-.opt { color: var(--muted); margin-left: 8px; }
-.field { margin: 0 0 14px; }
-.field > label { display: block; font-weight: 600; margin: 0 0 4px; }
-.field input[type="text"], .field input[type="password"], .field select, .field textarea {
-  width: 100%; flex: 1 1 200px; font: 15px/1.4 var(--mono); color: var(--text); background: var(--bg);
-  border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px;
-}
-.field textarea { resize: vertical; overflow-wrap: anywhere; }
-.field .small { margin: 6px 0 0; }
-.check { display: flex; gap: 8px; align-items: center; cursor: pointer; }
-.check input { accent-color: var(--teal); width: 18px; height: 18px; margin: 0; flex: none; }
 .none { padding: 14px 12px; color: var(--muted); }
 details { margin: 14px 0 0; }
 summary { cursor: pointer; color: var(--text2); }
@@ -132,8 +120,7 @@ footer { margin-top: 32px; color: var(--muted); font-size: 14px; }
   <a class="brand" href="../">sndstation</a>
   <h1>Set up your card</h1>
   <p class="lede">A freshly flashed card does not know which handheld it is in. Choose yours
-    here and the card is told for you, with no text editor. You can give it your Wi-Fi and
-    SSH key on the way. Nothing leaves your computer: the card is read and written by your browser.</p>
+    here and the card is told for you, with no text editor. Nothing leaves your computer: the card is read and written by your browser.</p>
 
   <nav aria-label="Steps"><ol class="steps" id="steps"></ol></nav>
 
@@ -187,60 +174,12 @@ footer { margin-top: 32px; color: var(--muted); font-size: 14px; }
     </div>
   </section>
 
-  <section class="step" id="step-net" aria-labelledby="h-net">
-    <h2 id="h-net">Wi-Fi and SSH <span class="opt">optional</span></h2>
-    <p class="small" id="net-hint"></p>
-    <p id="net-skip" hidden>You can skip this step. The card works without it, and Wi-Fi and SSH can be
-      set up later on the unit, under SETTINGS → Network.</p>
-    <div id="net" hidden>
-      <p class="small">Or fill in what you want: either one, or both. The unit applies it at its next start and deletes it from the card.</p>
-      <div class="field">
-        <label for="ssid">Wi-Fi network name</label>
-        <input id="ssid" type="text" autocomplete="off" autocapitalize="off" spellcheck="false">
-      </div>
-      <div class="field">
-        <label for="psk">Wi-Fi passphrase</label>
-        <div class="row">
-          <input id="psk" type="password" autocomplete="off" autocapitalize="off" spellcheck="false">
-          <label class="check"><input id="psk-show" type="checkbox"> Show</label>
-        </div>
-      </div>
-      <div class="field">
-        <label for="sec">Wi-Fi security</label>
-        <select id="sec">
-          <option value="psk">WPA2 or WPA3 (most networks)</option>
-          <option value="sae">WPA3 only</option>
-          <option value="open">Open, no passphrase</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="key">Your SSH public key</label>
-        <textarea id="key" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false"
-                  placeholder="ssh-ed25519 AAAA… you@computer"></textarea>
-        <p class="small">The one line in <code>~/.ssh/id_ed25519.pub</code> on your computer. If there is no such
-          file, run <code>ssh-keygen -t ed25519</code> first. Never paste the file without <code>.pub</code>.</p>
-      </div>
-      <label class="check"><input id="nopw" type="checkbox" checked>
-        Stop SSH taking passwords, so only your key gets in over the network</label>
-      <div class="msg" id="net-msg" role="status"></div>
-    </div>
-  </section>
-
   <section class="step" id="step-write" aria-labelledby="h-write">
     <h2 id="h-write">Write it to the card</h2>
     <p class="small" id="write-hint">The change is shown here before anything is written.</p>
     <div id="write" hidden>
-      <div id="conf-wrap">
-        <p>In <code id="conf-name"></code>:</p>
-        <div class="change" id="change" aria-live="polite"></div>
-      </div>
-      <p class="small" id="setup-none">Wi-Fi and SSH: nothing is set up. You can do that later on the unit.</p>
-      <div id="setup-wrap" hidden>
-        <p>A new file, <code>sndstation-setup.txt</code>:</p>
-        <div class="change" id="setup-change"></div>
-        <p class="small">The passphrase sits on the card in plain text until the unit's next start,
-          which deletes it. Keep the card with you until then.</p>
-      </div>
+      <p>In <code id="conf-name"></code>:</p>
+      <div class="change" id="change" aria-live="polite"></div>
       <div class="row">
         <button id="save" type="button">Write to the card</button>
         <span class="small row" id="downloads" hidden></span>
@@ -251,7 +190,7 @@ footer { margin-top: 32px; color: var(--muted); font-size: 14px; }
   </section>
 
   <footer>
-    <p>The TrimUI images have one board each: on those cards the Board step has nothing to choose.</p>
+    <p>The TrimUI images have one board each and need no picking.</p>
     <p><a href="../docs/sndstation/docs/getting-started/images.html">Getting an image, and going back</a></p>
   </footer>
 </main>
@@ -368,38 +307,6 @@ function extlinuxSet(text, dtb, overlays) {
   return lines.join(eol);
 }
 
-// sndstation-setup.txt: what the unit's sndstation-card-setup reads at boot,
-// then deletes. The same rules as that tool, so nothing it would refuse is
-// written. Returns { text, shown, errors }: shown is text with the passphrase hidden.
-const SETUP_FILE = "sndstation-setup.txt", SETUP_MARK = "sndstation-setup.example.txt";
-const KEY_RE = /^(ssh-ed25519|ssh-rsa|ecdsa-sha2-nistp(256|384|521)|sk-ssh-ed25519@openssh\.com|sk-ecdsa-sha2-nistp256@openssh\.com) [A-Za-z0-9+/]+={0,3}( [\x20-\x7e]*)?$/;
-function setupFile(f) {
-  const errors = [], lines = [], shown = [];
-  const add = (line, masked) => { lines.push(line); shown.push(masked || line); };
-  const ssid = f.ssid, psk = f.sec === "open" ? "" : f.psk;
-  if (ssid) {
-    const bytes = new TextEncoder().encode(ssid).length;
-    if (bytes > 32 || /[\x00-\x1f\x7f]/.test(ssid)) errors.push("A network name is at most 32 bytes, with no line breaks.");
-    if (f.sec !== "open") {
-      if (!psk) errors.push("Type the network's passphrase, or choose Open if it has none.");
-      else if (/[^\x20-\x7e]/.test(psk)) errors.push("The passphrase has a character Wi-Fi does not allow.");
-      else if (!/^[0-9A-Fa-f]{64}$/.test(psk) && (psk.length < 8 || psk.length > 63))
-        errors.push("A Wi-Fi passphrase is 8 to 63 characters; this one has " + psk.length + ".");
-    }
-    add("wifi_ssid=" + ssid);
-    if (psk) add("wifi_psk=" + psk, "wifi_psk=" + "•".repeat(Math.min(psk.length, 12)));
-    add("wifi_security=" + f.sec);
-  } else if (psk) errors.push("A passphrase needs the network's name too.");
-  const keys = f.keys.split(/\r?\n/).map(k => k.trim()).filter(Boolean);
-  for (const k of keys) {
-    if (/PRIVATE KEY/.test(k) || /^-----/.test(k)) { errors.push("That is a private key. It never leaves your computer: paste the file ending in .pub instead."); break; }
-    if (!KEY_RE.test(k)) { errors.push("That does not look like a public key. It is one line, starting ssh-ed25519, ssh-rsa or ecdsa-sha2-…"); break; }
-    add("ssh_key=" + k, "ssh_key=" + (k.length > 60 ? k.slice(0, 40) + "…" + k.slice(-16) : k));
-  }
-  if (keys.length && f.nopw) add("ssh_password=no");
-  return { text: lines.length ? lines.join("\n") + "\n" : "", shown, errors };
-}
-
 // A device tree's own name for its board: the root node's "model" property
 // ("Anbernic RG35XX Plus"). Null when the file is not a device tree.
 function dtbModel(buffer) {
@@ -456,7 +363,7 @@ function cardFromHandle(root) {
       try { return await (await walk(path)).getFile(); } catch (e) { return null; }
     },
     async write(path, text) {
-      const w = await (await walk(path, true)).createWritable();
+      const w = await (await walk(path)).createWritable();
       await w.write(text);
       await w.close();
     },
@@ -496,7 +403,6 @@ const STEPS = [
   { id: "step-flash", label: "Flash", next: "I have flashed the card" },
   { id: "step-open",  label: "Open",  next: "Next" },
   { id: "step-pick",  label: "Board", next: "Next" },
-  { id: "step-net",   label: "Wi-Fi & SSH", note: "optional", next: "Skip" },
   { id: "step-write", label: "Write" },
 ];
 let at = 0;
@@ -505,7 +411,6 @@ STEPS.forEach((step, i) => {
   const li = document.createElement("li"), b = Object.assign(document.createElement("button"), { type: "button" });
   b.dataset.step = i + 1;
   b.append(Object.assign(document.createElement("span"), { className: "label", textContent: step.label }));
-  if (step.note) b.querySelector(".label").append(Object.assign(document.createElement("small"), { textContent: step.note }));
   b.addEventListener("click", () => go(i));
   li.append(b); $("steps").append(li);
   const nav = Object.assign(document.createElement("div"), { className: "nav" });
@@ -513,11 +418,6 @@ STEPS.forEach((step, i) => {
     const back = Object.assign(document.createElement("button"), { type: "button", className: "back", textContent: "Back" });
     back.addEventListener("click", () => go(i - 1));
     nav.append(back);
-  }
-  if (i === 3) {
-    const clear = Object.assign(document.createElement("button"), { type: "button", className: "quiet", id: "net-clear", textContent: "Clear and skip", hidden: true });
-    clear.addEventListener("click", () => { for (const id of ["ssid", "psk", "key"]) $(id).value = ""; drawChange(); go(4); });
-    nav.append(clear);
   }
   if (step.next) {
     const next = Object.assign(document.createElement("button"), { type: "button", id: "next-" + (i + 1), textContent: step.next });
@@ -541,14 +441,7 @@ function drawSteps() {
     if (i === at) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current");
   });
   $("next-2").disabled = !state.card;
-  $("next-3").disabled = !!state.card && state.kind !== "none" && !state.dtb;   // a board first
-  // Wi-Fi and SSH: with nothing typed the way on is "Skip"; with a mistake typed there is none.
-  const setup = state.card ? setupNow() : { text: "", errors: [] };
-  const typed = ["ssid", "psk", "key"].some(id => $(id).value.trim());
-  $("next-4").textContent = typed ? "Next" : "Skip";
-  $("next-4").disabled = setup.errors.length > 0;
-  $("net-clear").hidden = !typed;
-  $("net-skip").hidden = !state.canSetup;
+  $("next-3").disabled = !!state.card && !state.dtb;   // a board first
 }
 
 const canPickFolder = typeof window.showDirectoryPicker === "function";
@@ -585,22 +478,10 @@ async function load(card) {
   if (file) { conf = "extlinux/extlinux.conf"; kind = "extlinux"; }
   else file = await card.read("config.txt");
   const dtbs = (await card.list("dtbs")).filter(n => /\.dtb$/.test(n) && !n.startsWith("."));
-  if ((!file || !dtbs.length) && await card.read(SETUP_MARK)) {
-    // A card with one board (the TrimUI ones): SSTBOOT holds no boot file,
-    // only the place for Wi-Fi and SSH settings.
-    Object.assign(state, { card, conf: null, kind: "none", text: "", boards: [], overlays: [], was: null, dtb: null, wasOverlays: [], canSetup: true });
-    $("net").hidden = false; $("net-hint").hidden = true;
-    say(msg, "ok", "Card open. Its image is for one handheld, so there is no board to choose.");
-    $("pick-hint").textContent = "This card's image is for one handheld. There is nothing to choose here: go on to the next step.";
-    $("write-hint").hidden = true; $("write").hidden = false;
-    drawChange(); drawSteps();
-    $("next-2").focus();
-    return;
-  }
   if (!file || !dtbs.length) {
     say(msg, "bad", "That is not a sndstation card's SSTBOOT drive: it has no " +
       (file ? "dtbs folder" : "config.txt or extlinux/extlinux.conf") +
-      ". Open the drive called SSTBOOT itself.");
+      ". Open the drive called SSTBOOT itself. A TrimUI card has one board and needs no picking.");
     return;
   }
   const text = await file.text();
@@ -638,12 +519,7 @@ async function load(card) {
   const overlays = wasOverlays.map(name => ({ name, on: true, missing: !onCard.includes(name) }));
   for (const name of onCard) if (!wasOverlays.includes(name)) overlays.push({ name, on: false, missing: false });
 
-  const canSetup = !!(await card.read(SETUP_MARK));
-  Object.assign(state, { card, conf, kind, text, boards, overlays, was, dtb: was, wasOverlays, canSetup });
-  $("net").hidden = !canSetup;
-  $("net-hint").textContent = canSetup ? "" : "This card's image does not read Wi-Fi and SSH settings from the card. " +
-    "Set them up on the unit instead, under SETTINGS → Network.";
-  $("net-hint").hidden = canSetup;
+  Object.assign(state, { card, conf, kind, text, boards, overlays, was, dtb: was, wasOverlays });
   if (was && !boards.some(b => b.name === was))
     trouble = "It is set to " + was + ", which is not on the card, so it will not start. Choose yours in the next step.";
   if (trouble) say(msg, "warn", "Card open: " + boards.length + " boards. " + trouble);
@@ -659,11 +535,8 @@ async function load(card) {
 
 function reset() {
   Object.assign(state, { card: null, conf: null, kind: null, text: "", boards: [], overlays: [], dtb: null, was: null });
-  for (const id of ["pick", "write", "net"]) $(id).hidden = true;
-  for (const id of ["pick-hint", "write-hint", "net-hint"]) $(id).hidden = false;
-  $("pick-hint").textContent = "The boards on the card are listed here once it is open.";
-  $("net-hint").textContent = "";
-  for (const id of ["ssid", "psk", "key"]) $(id).value = "";
+  for (const id of ["pick", "write"]) $(id).hidden = true;
+  for (const id of ["pick-hint", "write-hint"]) $(id).hidden = false;
  
   drawSteps();
   say($("save-msg"), "", "");
@@ -718,108 +591,67 @@ function drawOverlays() {
 
 function chosenOverlays() { return state.overlays.filter(o => o.on).map(o => o.name); }
 function newText() {
-  if (state.kind === "none" || !state.dtb) return state.text;
+  if (!state.dtb) return state.text;
   const ov = chosenOverlays();
   return state.kind === "env"
     ? envSet(envSet(state.text, "fdtfile", state.dtb), "overlays", ov.join(" "))
     : extlinuxSet(state.text, state.dtb, ov);
 }
 
-function setupNow() {
-  if (!state.canSetup) return { text: "", shown: [], errors: [] };
-  return setupFile({ ssid: $("ssid").value, psk: $("psk").value, sec: $("sec").value, keys: $("key").value, nopw: $("nopw").checked });
-}
-for (const id of ["ssid", "psk", "sec", "key", "nopw"]) $(id).addEventListener("input", () => drawChange());
-$("psk-show").addEventListener("change", e => { $("psk").type = e.target.checked ? "text" : "password"; });
-
-// What would be written: the boot file if the board changed, the settings
-// file if anything was filled in.
-function outputs() {
-  const out = [], next = newText(), setup = setupNow();
-  if (next !== state.text) out.push({ path: state.conf, text: next });
-  if (setup.text && !setup.errors.length) out.push({ path: SETUP_FILE, text: setup.text });
-  return out;
-}
-
-let downloadUrls = [];
+let downloadUrl = null;
 function drawChange() {
-  const box = $("change"), next = newText(), setup = setupNow();
-  $("conf-wrap").hidden = state.kind === "none";
-  $("conf-name").textContent = state.conf || "";
+  const box = $("change"), next = newText();
+  $("conf-name").textContent = state.conf;
   box.replaceChildren();
   const a = state.text.split(/\r?\n/), b = next.split(/\r?\n/);
-  // Only the lines that differ, old above new: at most two of each.
+  // Only the lines that differ, old above new.
   const gone = a.filter(l => !b.includes(l)), came = b.filter(l => !a.includes(l));
-  const line = (to, cls, mark, text) => to.append(Object.assign(document.createElement("div"), { className: cls, textContent: mark + " " + text.trim() }));
-  gone.forEach(l => line(box, "old", "−", l));
-  came.forEach(l => line(box, "new", "+", l));
-  if (!state.dtb && state.kind !== "none") line(box, "same", " ", "No board is chosen yet. Go back to the Board step and choose yours.");
-  else if (next === state.text) line(box, "same", " ", "Nothing to change: the card is already set to " + nameOf(state.dtb) + ".");
-
-  const net = $("net-msg");
-  if (setup.errors.length) say(net, "bad", setup.errors.join(" ")); else say(net, "", "");
-  $("nopw").disabled = !$("key").value.trim();
-  $("psk").disabled = $("sec").value === "open";
-  const sbox = $("setup-change");
-  sbox.replaceChildren();
-  $("setup-wrap").hidden = !setup.text || setup.errors.length > 0;
-  $("setup-none").hidden = !$("setup-wrap").hidden;
+  const line = (cls, mark, text) => box.append(Object.assign(document.createElement("div"), { className: cls, textContent: mark + " " + text.trim() }));
+  gone.forEach(l => line("old", "−", l));
+  came.forEach(l => line("new", "+", l));
+  const same = next === state.text;
+  if (!state.dtb) line("same", " ", "No board is chosen yet. Go back to the Board step and choose yours.");
+  else if (same) line("same", " ", "Nothing to change: the card is already set to " + nameOf(state.dtb) + ".");
   drawSteps();
-  setup.shown.forEach(l => line(sbox, "new", "+", l));
 
-  const out = outputs(), blocked = setup.errors.length > 0;
-  $("save").disabled = !out.length || blocked;
-  $("save").textContent = state.card.writable ? "Write to the card" : out.length > 1 ? "Save the files" : "Save the file";
+  $("save").disabled = same;
+  $("save").textContent = state.card.writable ? "Write to the card" : "Save the file";
   say($("save-msg"), "", "");
 
-  downloadUrls.forEach(u => URL.revokeObjectURL(u)); downloadUrls = [];
+  if (downloadUrl) URL.revokeObjectURL(downloadUrl);
+  downloadUrl = URL.createObjectURL(new Blob([next], { type: "text/plain" }));
   const links = $("downloads");
-  links.replaceChildren();
-  for (const o of out) {
-    const url = URL.createObjectURL(new Blob([o.text], { type: "text/plain" }));
-    downloadUrls.push(url);
-    links.append(Object.assign(document.createElement("a"), { href: url, download: baseName(o.path), textContent: "Download " + baseName(o.path) }));
-  }
-  links.hidden = !out.length || blocked || (!state.card.writable && typeof window.showSaveFilePicker !== "function");
-  $("save-note").textContent = state.card.writable || !out.length ? ""
-    : "The card was opened read-only. Save " + out.map(o => baseName(o.path)).join(" and ") + " onto the card: " +
-      out.map(o => o.path + (o.path === SETUP_FILE ? " in its top folder" : ", replacing the one there")).join("; ") + ".";
+  links.replaceChildren(Object.assign(document.createElement("a"), { href: downloadUrl, download: baseName(state.conf), textContent: "Download the file instead" }));
+  links.hidden = same || (!state.card.writable && typeof window.showSaveFilePicker !== "function");
+  $("save-note").textContent = state.card.writable || same ? ""
+    : "The card was opened read-only. Save this file over " + state.conf + " on the card, replacing the one there.";
 }
 
 $("save").addEventListener("click", async () => {
-  const msg = $("save-msg"), out = outputs(), setup = out.some(o => o.path === SETUP_FILE);
-  const after = (setup ? " At its next start the unit applies the Wi-Fi and SSH settings and deletes them from the card. " +
-      "If it does not come online, put the card back in your computer and read sndstation-setup-result.txt." : "");
-  const done = (state.kind === "none" ? "" : "The card is set to " + nameOf(state.dtb) + ". ") + "Eject it safely, put it in the unit and switch on." + after;
+  const msg = $("save-msg"), next = newText(), done =
+    "The card is set to " + nameOf(state.dtb) + ". Eject it safely, put it in the unit and switch on.";
   try {
     if (state.card.writable) {
-      for (const o of out) {
-        await state.card.write(o.path, o.text);
-        const back = await state.card.read(o.path);
-        if (!back || await back.text() !== o.text) throw new Error("verify");
-        if (o.path === state.conf) { state.text = o.text; state.was = state.dtb; }
-      }
-      // Written: the passphrase has no business staying on this page.
-      for (const id of ["ssid", "psk", "key"]) $(id).value = "";
+      await state.card.write(state.conf, next);
+      const back = await state.card.read(state.conf);
+      if (!back || await back.text() !== next) throw new Error("verify");
+      state.text = next; state.was = state.dtb;
       drawBoards(); drawChange();
       say(msg, "ok", "Written and read back. " + done);
     } else if (typeof window.showSaveFilePicker === "function") {
-      for (const o of out) {
-        const h = await window.showSaveFilePicker({ suggestedName: baseName(o.path) });
-        const w = await h.createWritable();
-        await w.write(o.text); await w.close();
-      }
-      say(msg, "ok", "Saved. If that put " + out.map(o => o.path).join(" and ") + " on the card: eject it safely, put it in the unit and switch on." + after);
+      const h = await window.showSaveFilePicker({ suggestedName: baseName(state.conf) });
+      const w = await h.createWritable();
+      await w.write(next); await w.close();
+      say(msg, "ok", "Saved. If that replaced " + state.conf + " on the card: eject it safely, put it in the unit and switch on.");
     } else {
-      for (const link of $("downloads").children) link.click();
-      say(msg, "ok", "Downloaded. Copy " + out.map(o => baseName(o.path) + " to " + o.path).join(" and ") + " on the card, then eject it safely." +
-        (setup ? " Then delete the downloaded sndstation-setup.txt from your computer: it holds the passphrase." : "") + after);
+      $("downloads").firstChild.click();
+      say(msg, "ok", "Downloaded. Copy it over " + state.conf + " on the card, then eject the card safely.");
     }
   } catch (e) {
     if (e.name === "AbortError") return;
     say(msg, "bad", e.message === "verify"
-      ? "The card did not read back what was written. Do not use it yet: try again, or download the files and copy them by hand."
-      : "Could not write to the card (" + (e.message || e.name) + "). Is it write-protected? You can download the files and copy them by hand.");
+      ? "The card did not read back what was written. Do not use it yet: try again, or download the file and copy it by hand."
+      : "Could not write to the card (" + (e.message || e.name) + "). Is it write-protected? You can download the file and copy it by hand.");
     $("downloads").hidden = false;
   }
 });
