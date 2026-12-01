@@ -34,7 +34,35 @@ h1 { font: 600 34px/1.15 "Pixelify Sans", var(--mono); color: var(--cream); marg
 h2 { font: 14px/1 Silkscreen, var(--mono); font-weight: normal; letter-spacing: 1.5px; color: var(--orange); margin: 0 0 14px; }
 h2 .n { color: var(--muted); margin-right: 8px; }
 section.step { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 20px; margin: 0 0 16px; }
-section.step[aria-disabled="true"] { opacity: .45; }
+/* The steps, left to right: done ones teal, the current one cream, the rest dim. */
+.steps { list-style: none; display: flex; margin: 0 0 16px; padding: 0; counter-reset: step; }
+.steps li { flex: 1 1 0; min-width: 0; position: relative; counter-increment: step; }
+.steps li + li::before { content: ""; position: absolute; top: 17px; right: 50%; width: 100%; height: 2px; background: var(--line); }
+.steps li.done::before, .steps li.now::before { background: var(--teal); }
+.steps button {
+  position: relative; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 6px;
+  background: none; border-radius: 6px; padding: 0 2px 4px; color: var(--muted);
+  font: 12px/1.2 Silkscreen, var(--mono); letter-spacing: .5px; text-align: center;
+}
+.steps button:hover { background: none; color: var(--cream); }
+.steps button:disabled { background: none; color: var(--muted); opacity: .55; }
+.steps button::before {
+  content: counter(step); width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--bg); border: 2px solid var(--line); color: var(--muted); font: 600 16px/1 "Pixelify Sans", var(--mono);
+}
+.steps li.done button { color: var(--text2); }
+.steps li.done button::before { content: "✓"; background: var(--teal); border-color: var(--teal); color: #0c0d0f; }
+.steps li.now button { color: var(--cream); }
+.steps li.now button::before { border-color: var(--cream); color: var(--cream); }
+.steps small { display: block; font: 11px/1 "Open Sans", system-ui, sans-serif; letter-spacing: 0; color: var(--muted); }
+.nav { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; justify-content: flex-end; margin: 20px 0 0; padding-top: 16px; border-top: 1px solid var(--line); }
+.nav .back { margin-right: auto; background: none; color: var(--text2); border: 1px solid var(--line); }
+.nav .back:hover { color: var(--cream); border-color: var(--cream); background: none; }
+section.step h2:focus { outline: none; }
+@media (max-width: 560px) {
+  .steps li:not(.now) .label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .steps li.now { flex: 2.2 1 0; }
+}
 section.step > :last-child { margin-bottom: 0; }
 p { margin: 0 0 12px; }
 .small { font-size: 14px; color: var(--muted); }
@@ -107,8 +135,10 @@ footer { margin-top: 32px; color: var(--muted); font-size: 14px; }
     here and the card is told for you, with no text editor. You can give it your Wi-Fi and
     SSH key on the way. Nothing leaves your computer: the card is read and written by your browser.</p>
 
+  <nav aria-label="Steps"><ol class="steps" id="steps"></ol></nav>
+
   <section class="step" id="step-flash" aria-labelledby="h-flash">
-    <h2 id="h-flash"><span class="n">1</span>Flash the card</h2>
+    <h2 id="h-flash">Flash the card</h2>
     <p>This page cannot flash a card: a browser is not allowed to. Do it with
       <a href="https://etcher.balena.io/">balenaEtcher</a>, then come back.</p>
     <ol class="how">
@@ -124,7 +154,7 @@ footer { margin-top: 32px; color: var(--muted); font-size: 14px; }
   </section>
 
   <section class="step" id="step-open" aria-labelledby="h-open">
-    <h2 id="h-open"><span class="n">2</span>Open the card</h2>
+    <h2 id="h-open">Open the card</h2>
     <p>Open the drive called <code>SSTBOOT</code>. It is the card's small first partition,
       the one that holds <code>KERNEL</code> and a <code>dtbs</code> folder.</p>
     <div class="row">
@@ -137,8 +167,8 @@ footer { margin-top: 32px; color: var(--muted); font-size: 14px; }
     <div class="msg" id="open-msg" role="status"></div>
   </section>
 
-  <section class="step" id="step-pick" aria-labelledby="h-pick" aria-disabled="true">
-    <h2 id="h-pick"><span class="n">3</span>Choose your handheld</h2>
+  <section class="step" id="step-pick" aria-labelledby="h-pick">
+    <h2 id="h-pick">Choose your handheld</h2>
     <p class="small" id="pick-hint">The boards on the card are listed here once it is open.</p>
     <div id="pick" hidden>
       <label class="sr-only" for="filter">Filter the boards</label>
@@ -157,11 +187,13 @@ footer { margin-top: 32px; color: var(--muted); font-size: 14px; }
     </div>
   </section>
 
-  <section class="step" id="step-net" aria-labelledby="h-net" aria-disabled="true">
-    <h2 id="h-net"><span class="n">4</span>Wi-Fi and SSH <span class="opt">optional</span></h2>
-    <p class="small" id="net-hint">Leave this empty to set them up later on the unit, under SETTINGS → Network.</p>
+  <section class="step" id="step-net" aria-labelledby="h-net">
+    <h2 id="h-net">Wi-Fi and SSH <span class="opt">optional</span></h2>
+    <p class="small" id="net-hint"></p>
+    <p id="net-skip" hidden>You can skip this step. The card works without it, and Wi-Fi and SSH can be
+      set up later on the unit, under SETTINGS → Network.</p>
     <div id="net" hidden>
-      <p class="small">Fill in what you want. The unit applies it at its next start and deletes it from the card.</p>
+      <p class="small">Or fill in what you want: either one, or both. The unit applies it at its next start and deletes it from the card.</p>
       <div class="field">
         <label for="ssid">Wi-Fi network name</label>
         <input id="ssid" type="text" autocomplete="off" autocapitalize="off" spellcheck="false">
@@ -194,12 +226,13 @@ footer { margin-top: 32px; color: var(--muted); font-size: 14px; }
     </div>
   </section>
 
-  <section class="step" id="step-write" aria-labelledby="h-write" aria-disabled="true">
-    <h2 id="h-write"><span class="n">5</span>Write it to the card</h2>
+  <section class="step" id="step-write" aria-labelledby="h-write">
+    <h2 id="h-write">Write it to the card</h2>
     <p class="small" id="write-hint">The change is shown here before anything is written.</p>
     <div id="write" hidden>
       <p>In <code id="conf-name"></code>:</p>
       <div class="change" id="change" aria-live="polite"></div>
+      <p class="small" id="setup-none">Wi-Fi and SSH: nothing is set up. You can do that later on the unit.</p>
       <div id="setup-wrap" hidden>
         <p>A new file, <code>sndstation-setup.txt</code>:</p>
         <div class="change" id="setup-change"></div>
@@ -420,7 +453,66 @@ const state = { card: null, conf: null, kind: null, text: "", boards: [], overla
 const LOCKED = /-ddr3\.dtbo$/;     // the DDR3 image's own overlay: it goes with the bootloader
 
 function say(el, kind, text) { el.className = "msg " + kind; el.textContent = text; }
-function enable(step, on) { $(step).setAttribute("aria-disabled", on ? "false" : "true"); }
+
+// ── the wizard: one step on screen at a time, left to right ──
+// Flash and Open can always be reached; the rest need an open card.
+const STEPS = [
+  { id: "step-flash", label: "Flash", next: "I have flashed the card" },
+  { id: "step-open",  label: "Open",  next: "Next" },
+  { id: "step-pick",  label: "Board", next: "Next" },
+  { id: "step-net",   label: "Wi-Fi & SSH", note: "optional", next: "Skip" },
+  { id: "step-write", label: "Write" },
+];
+let at = 0;
+const reach = () => (state.card ? STEPS.length - 1 : 1);
+STEPS.forEach((step, i) => {
+  const li = document.createElement("li"), b = Object.assign(document.createElement("button"), { type: "button" });
+  b.dataset.step = i + 1;
+  b.append(Object.assign(document.createElement("span"), { className: "label", textContent: step.label }));
+  if (step.note) b.querySelector(".label").append(Object.assign(document.createElement("small"), { textContent: step.note }));
+  b.addEventListener("click", () => go(i));
+  li.append(b); $("steps").append(li);
+  const nav = Object.assign(document.createElement("div"), { className: "nav" });
+  if (i > 0) {
+    const back = Object.assign(document.createElement("button"), { type: "button", className: "back", textContent: "Back" });
+    back.addEventListener("click", () => go(i - 1));
+    nav.append(back);
+  }
+  if (i === 3) {
+    const clear = Object.assign(document.createElement("button"), { type: "button", className: "quiet", id: "net-clear", textContent: "Clear and skip", hidden: true });
+    clear.addEventListener("click", () => { for (const id of ["ssid", "psk", "key"]) $(id).value = ""; drawChange(); go(4); });
+    nav.append(clear);
+  }
+  if (step.next) {
+    const next = Object.assign(document.createElement("button"), { type: "button", id: "next-" + (i + 1), textContent: step.next });
+    next.addEventListener("click", () => go(i + 1));
+    nav.append(next);
+  }
+  $(step.id).append(nav);
+  $(step.id).querySelector("h2").tabIndex = -1;
+});
+function go(n, quiet) {
+  at = Math.max(0, Math.min(n, reach()));
+  STEPS.forEach((step, i) => { $(step.id).hidden = i !== at; });
+  drawSteps();
+  if (!quiet) { $(STEPS[at].id).querySelector("h2").focus({ preventScroll: true }); $("steps").scrollIntoView({ block: "start", behavior: "auto" }); }
+}
+function drawSteps() {
+  [...$("steps").children].forEach((li, i) => {
+    li.className = i < at ? "done" : i === at ? "now" : "";
+    const b = li.firstChild;
+    b.disabled = i > reach();
+    if (i === at) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current");
+  });
+  $("next-2").disabled = !state.card;
+  // Wi-Fi and SSH: with nothing typed the way on is "Skip"; with a mistake typed there is none.
+  const setup = state.card ? setupNow() : { text: "", errors: [] };
+  const typed = ["ssid", "psk", "key"].some(id => $(id).value.trim());
+  $("next-4").textContent = typed ? "Next" : "Skip";
+  $("next-4").disabled = setup.errors.length > 0;
+  $("net-clear").hidden = !typed;
+  $("net-skip").hidden = !state.canSetup;
+}
 
 const canPickFolder = typeof window.showDirectoryPicker === "function";
 if (!canPickFolder) {
@@ -493,25 +585,28 @@ async function load(card) {
 
   const canSetup = !!(await card.read(SETUP_MARK));
   Object.assign(state, { card, conf, kind, text, boards, overlays, was, dtb: was, wasOverlays, canSetup });
-  $("net").hidden = !canSetup; enable("step-net", canSetup);
+  $("net").hidden = !canSetup;
   $("net-hint").textContent = canSetup ? "" : "This card's image does not read Wi-Fi and SSH settings from the card. " +
     "Set them up on the unit instead, under SETTINGS → Network.";
   $("net-hint").hidden = canSetup;
   say(msg, "ok", "Card open: " + boards.length + " boards. It is set to " + nameOf(was) + ".");
-  $("pick-hint").hidden = true; $("pick").hidden = false; enable("step-pick", true);
+  $("pick-hint").hidden = true; $("pick").hidden = false;
   $("filter").value = "";
   $("ov-wrap").open = wasOverlays.length > 0;
   drawBoards(); drawOverlays(); drawChange();
-  $("write-hint").hidden = true; $("write").hidden = false; enable("step-write", true);
+  $("write-hint").hidden = true; $("write").hidden = false;
+  drawSteps();
+  $("next-2").focus();
 }
 
 function reset() {
   Object.assign(state, { card: null, conf: null, kind: null, text: "", boards: [], overlays: [], dtb: null, was: null });
   for (const id of ["pick", "write", "net"]) $(id).hidden = true;
   for (const id of ["pick-hint", "write-hint", "net-hint"]) $(id).hidden = false;
-  $("net-hint").textContent = "Leave this empty to set them up later on the unit, under SETTINGS → Network.";
+  $("net-hint").textContent = "";
   for (const id of ["ssid", "psk", "key"]) $(id).value = "";
-  enable("step-pick", false); enable("step-write", false); enable("step-net", false);
+ 
+  drawSteps();
   say($("save-msg"), "", "");
 }
 
@@ -605,6 +700,8 @@ function drawChange() {
   const sbox = $("setup-change");
   sbox.replaceChildren();
   $("setup-wrap").hidden = !setup.text || setup.errors.length > 0;
+  $("setup-none").hidden = !$("setup-wrap").hidden;
+  drawSteps();
   setup.shown.forEach(l => line(sbox, "new", "+", l));
 
   const out = outputs(), blocked = setup.errors.length > 0;
@@ -663,6 +760,7 @@ $("save").addEventListener("click", async () => {
     $("downloads").hidden = false;
   }
 });
+go(0, true);
 </script>
 </body>
 </html>
