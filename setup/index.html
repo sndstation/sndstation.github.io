@@ -155,8 +155,8 @@ footer { margin-top: 32px; color: var(--muted); font-size: 14px; }
 
   <section class="step" id="step-open" aria-labelledby="h-open">
     <h2 id="h-open">Open the card</h2>
-    <p>Open the drive called <code>SSTBOOT</code>. It is the card's small first partition,
-      the one that holds <code>KERNEL</code> and a <code>dtbs</code> folder.</p>
+    <p>Open the drive called <code>SSTBOOT</code>, the small partition your computer shows
+      for the card. Open the drive itself, not a folder inside it.</p>
     <div class="row">
       <button id="open" type="button">Open the card</button>
       <span class="small" id="open-alt-wrap">or
@@ -230,8 +230,10 @@ footer { margin-top: 32px; color: var(--muted); font-size: 14px; }
     <h2 id="h-write">Write it to the card</h2>
     <p class="small" id="write-hint">The change is shown here before anything is written.</p>
     <div id="write" hidden>
-      <p>In <code id="conf-name"></code>:</p>
-      <div class="change" id="change" aria-live="polite"></div>
+      <div id="conf-wrap">
+        <p>In <code id="conf-name"></code>:</p>
+        <div class="change" id="change" aria-live="polite"></div>
+      </div>
       <p class="small" id="setup-none">Wi-Fi and SSH: nothing is set up. You can do that later on the unit.</p>
       <div id="setup-wrap" hidden>
         <p>A new file, <code>sndstation-setup.txt</code>:</p>
@@ -249,7 +251,7 @@ footer { margin-top: 32px; color: var(--muted); font-size: 14px; }
   </section>
 
   <footer>
-    <p>The TrimUI images have one board each and need no picking.</p>
+    <p>The TrimUI images have one board each: on those cards the Board step has nothing to choose.</p>
     <p><a href="../docs/sndstation/docs/getting-started/images.html">Getting an image, and going back</a></p>
   </footer>
 </main>
@@ -547,10 +549,22 @@ async function load(card) {
   if (file) { conf = "extlinux/extlinux.conf"; kind = "extlinux"; }
   else file = await card.read("config.txt");
   const dtbs = (await card.list("dtbs")).filter(n => /\.dtb$/.test(n) && !n.startsWith("."));
+  if ((!file || !dtbs.length) && await card.read(SETUP_MARK)) {
+    // A card with one board (the TrimUI ones): SSTBOOT holds no boot file,
+    // only the place for Wi-Fi and SSH settings.
+    Object.assign(state, { card, conf: null, kind: "none", text: "", boards: [], overlays: [], was: null, dtb: null, wasOverlays: [], canSetup: true });
+    $("net").hidden = false; $("net-hint").hidden = true;
+    say(msg, "ok", "Card open. Its image is for one handheld, so there is no board to choose.");
+    $("pick-hint").textContent = "This card's image is for one handheld. There is nothing to choose here: go on to the next step.";
+    $("write-hint").hidden = true; $("write").hidden = false;
+    drawChange(); drawSteps();
+    $("next-2").focus();
+    return;
+  }
   if (!file || !dtbs.length) {
-    say(msg, "bad", "That is not a sndstation card's first partition: it has no " +
+    say(msg, "bad", "That is not a sndstation card's SSTBOOT drive: it has no " +
       (file ? "dtbs folder" : "config.txt or extlinux/extlinux.conf") +
-      ". Open the partition that holds KERNEL and dtbs. A TrimUI card has one board and needs no picking.");
+      ". Open the drive called SSTBOOT itself.");
     return;
   }
   const text = await file.text();
@@ -603,6 +617,7 @@ function reset() {
   Object.assign(state, { card: null, conf: null, kind: null, text: "", boards: [], overlays: [], dtb: null, was: null });
   for (const id of ["pick", "write", "net"]) $(id).hidden = true;
   for (const id of ["pick-hint", "write-hint", "net-hint"]) $(id).hidden = false;
+  $("pick-hint").textContent = "The boards on the card are listed here once it is open.";
   $("net-hint").textContent = "";
   for (const id of ["ssid", "psk", "key"]) $(id).value = "";
  
@@ -658,6 +673,7 @@ function drawOverlays() {
 
 function chosenOverlays() { return state.overlays.filter(o => o.on).map(o => o.name); }
 function newText() {
+  if (state.kind === "none") return state.text;
   const ov = chosenOverlays();
   return state.kind === "env"
     ? envSet(envSet(state.text, "fdtfile", state.dtb), "overlays", ov.join(" "))
@@ -683,7 +699,8 @@ function outputs() {
 let downloadUrls = [];
 function drawChange() {
   const box = $("change"), next = newText(), setup = setupNow();
-  $("conf-name").textContent = state.conf;
+  $("conf-wrap").hidden = state.kind === "none";
+  $("conf-name").textContent = state.conf || "";
   box.replaceChildren();
   const a = state.text.split(/\r?\n/), b = next.split(/\r?\n/);
   // Only the lines that differ, old above new: at most two of each.
@@ -727,7 +744,7 @@ $("save").addEventListener("click", async () => {
   const msg = $("save-msg"), out = outputs(), setup = out.some(o => o.path === SETUP_FILE);
   const after = (setup ? " At its next start the unit applies the Wi-Fi and SSH settings and deletes them from the card. " +
       "If it does not come online, put the card back in your computer and read sndstation-setup-result.txt." : "");
-  const done = "The card is set to " + nameOf(state.dtb) + ". Eject it safely, put it in the unit and switch on." + after;
+  const done = (state.kind === "none" ? "" : "The card is set to " + nameOf(state.dtb) + ". ") + "Eject it safely, put it in the unit and switch on." + after;
   try {
     if (state.card.writable) {
       for (const o of out) {
