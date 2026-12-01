@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pick your board · sndstation</title>
+<title>Set up your card · sndstation</title>
 <meta name="description" content="Tell a freshly flashed sndstation card which handheld it is in, without opening a text editor.">
 <meta name="color-scheme" content="dark">
 <link rel="icon" type="image/png" href="../favicon.png">
@@ -34,7 +34,34 @@ h1 { font: 600 34px/1.15 "Pixelify Sans", var(--mono); color: var(--cream); marg
 h2 { font: 14px/1 Silkscreen, var(--mono); font-weight: normal; letter-spacing: 1.5px; color: var(--orange); margin: 0 0 14px; }
 h2 .n { color: var(--muted); margin-right: 8px; }
 section.step { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 20px; margin: 0 0 16px; }
-section.step[aria-disabled="true"] { opacity: .45; }
+/* The steps, left to right: done ones teal, the current one cream, the rest dim. */
+.steps { list-style: none; display: flex; margin: 0 0 16px; padding: 0; counter-reset: step; }
+.steps li { flex: 1 1 0; min-width: 0; position: relative; counter-increment: step; }
+.steps li + li::before { content: ""; position: absolute; top: 17px; right: 50%; width: 100%; height: 2px; background: var(--line); }
+.steps li.done::before, .steps li.now::before { background: var(--teal); }
+.steps button {
+  position: relative; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 6px;
+  background: none; border-radius: 6px; padding: 0 2px 4px; color: var(--muted);
+  font: 12px/1.2 Silkscreen, var(--mono); letter-spacing: .5px; text-align: center;
+}
+.steps button:hover { background: none; color: var(--cream); }
+.steps button:disabled { background: none; color: var(--muted); opacity: .55; }
+.steps button::before {
+  content: counter(step); width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--bg); border: 2px solid var(--line); color: var(--muted); font: 600 16px/1 "Pixelify Sans", var(--mono);
+}
+.steps li.done button { color: var(--text2); }
+.steps li.done button::before { content: "✓"; background: var(--teal); border-color: var(--teal); color: #0c0d0f; }
+.steps li.now button { color: var(--cream); }
+.steps li.now button::before { border-color: var(--cream); color: var(--cream); }
+.nav { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; justify-content: flex-end; margin: 20px 0 0; padding-top: 16px; border-top: 1px solid var(--line); }
+.nav .back { margin-right: auto; background: none; color: var(--text2); border: 1px solid var(--line); }
+.nav .back:hover { color: var(--cream); border-color: var(--cream); background: none; }
+section.step h2:focus { outline: none; }
+@media (max-width: 560px) {
+  .steps li:not(.now) .label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .steps li.now { flex: 2.2 1 0; }
+}
 section.step > :last-child { margin-bottom: 0; }
 p { margin: 0 0 12px; }
 .small { font-size: 14px; color: var(--muted); }
@@ -82,7 +109,7 @@ summary { cursor: pointer; color: var(--text2); }
 .change { margin: 0 0 14px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); padding: 12px 14px; font: 14px/1.6 var(--mono); overflow-x: auto; white-space: pre; }
 .change .old { color: var(--red); }
 .change .new { color: var(--green); }
-.change .same { color: var(--muted); }
+.change .same { color: var(--muted); white-space: normal; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 footer { margin-top: 32px; color: var(--muted); font-size: 14px; }
 [hidden] { display: none !important; }
@@ -91,13 +118,14 @@ footer { margin-top: 32px; color: var(--muted); font-size: 14px; }
 <body>
 <main>
   <a class="brand" href="../">sndstation</a>
-  <h1>Pick your board</h1>
+  <h1>Set up your card</h1>
   <p class="lede">A freshly flashed card does not know which handheld it is in. Choose yours
-    here and the card is told for you, with no text editor. Nothing leaves your computer:
-    the card is read and written by your browser.</p>
+    here and the card is told for you, with no text editor. Nothing leaves your computer: the card is read and written by your browser.</p>
+
+  <nav aria-label="Steps"><ol class="steps" id="steps"></ol></nav>
 
   <section class="step" id="step-flash" aria-labelledby="h-flash">
-    <h2 id="h-flash"><span class="n">1</span>Flash the card</h2>
+    <h2 id="h-flash">Flash the card</h2>
     <p>This page cannot flash a card: a browser is not allowed to. Do it with
       <a href="https://etcher.balena.io/">balenaEtcher</a>, then come back.</p>
     <ol class="how">
@@ -113,9 +141,9 @@ footer { margin-top: 32px; color: var(--muted); font-size: 14px; }
   </section>
 
   <section class="step" id="step-open" aria-labelledby="h-open">
-    <h2 id="h-open"><span class="n">2</span>Open the card</h2>
-    <p>Open the drive called <code>SSTBOOT</code>. It is the card's small first partition,
-      the one that holds <code>KERNEL</code> and a <code>dtbs</code> folder.</p>
+    <h2 id="h-open">Open the card</h2>
+    <p>Open the drive called <code>SSTBOOT</code>, the small partition your computer shows
+      for the card. Open the drive itself, not a folder inside it.</p>
     <div class="row">
       <button id="open" type="button">Open the card</button>
       <span class="small" id="open-alt-wrap">or
@@ -126,8 +154,8 @@ footer { margin-top: 32px; color: var(--muted); font-size: 14px; }
     <div class="msg" id="open-msg" role="status"></div>
   </section>
 
-  <section class="step" id="step-pick" aria-labelledby="h-pick" aria-disabled="true">
-    <h2 id="h-pick"><span class="n">3</span>Choose your handheld</h2>
+  <section class="step" id="step-pick" aria-labelledby="h-pick">
+    <h2 id="h-pick">Choose your handheld</h2>
     <p class="small" id="pick-hint">The boards on the card are listed here once it is open.</p>
     <div id="pick" hidden>
       <label class="sr-only" for="filter">Filter the boards</label>
@@ -146,15 +174,15 @@ footer { margin-top: 32px; color: var(--muted); font-size: 14px; }
     </div>
   </section>
 
-  <section class="step" id="step-write" aria-labelledby="h-write" aria-disabled="true">
-    <h2 id="h-write"><span class="n">4</span>Write it to the card</h2>
+  <section class="step" id="step-write" aria-labelledby="h-write">
+    <h2 id="h-write">Write it to the card</h2>
     <p class="small" id="write-hint">The change is shown here before anything is written.</p>
     <div id="write" hidden>
       <p>In <code id="conf-name"></code>:</p>
       <div class="change" id="change" aria-live="polite"></div>
       <div class="row">
         <button id="save" type="button">Write to the card</button>
-        <a id="download" class="small" hidden>Download the file instead</a>
+        <span class="small row" id="downloads" hidden></span>
       </div>
       <p class="small" id="save-note" style="margin-top:12px"></p>
       <div class="msg" id="save-msg" role="status"></div>
@@ -202,45 +230,79 @@ function envSet(text, key, value) {
   return lines.join(eol);
 }
 
-// extlinux/extlinux.conf (RK3566, H700). FDT names the tree; FDTOVERLAYS is
-// one line, because u-boot keeps a label's first and ignores the rest.
+// extlinux/extlinux.conf (H700, RK3566, and RK3326 from the image that drops
+// config.txt). Two layouts are read. The older one has a single FDT line,
+// rewritten in place. The newer one lists every board as "#FDT /dtbs/x.dtb"
+// with one line active: there the choice is made by moving the '#', so the
+// list a person sees in a text editor stays whole. FDTOVERLAYS is one line,
+// because u-boot keeps a label's first and ignores the rest.
 const FDT_LINE = /^(\s*)(fdt|devicetree)([ \t]+)(\S+)\s*$/i;
 const OVL_LINE = /^(\s*)(fdtoverlays|devicetree-overlay)([ \t]+)(.*?)\s*$/i;
+const FDT_OFF  = /^(\s*)#\s*(fdt|devicetree)([ \t]+)(\S+)\s*$/i;
+const OVL_OFF  = /^(\s*)#\s*(fdtoverlays|devicetree-overlay)([ \t]+)(.*?)\s*$/i;
+const dirOf = p => p.slice(0, p.length - baseName(p).length);
+const comment = line => "#" + (/^\s/.test(line) ? line.slice(1) : line);          // " FDT x" -> "#FDT x"
+const uncomment = line => line.replace(/^(\s*)#\s*/, (m, lead) => lead + " ");   // "#FDT x" -> " FDT x"
 function extlinuxRead(text) {
   const lines = text.split(/\r?\n/);
-  const fdt = [];
+  const fdt = [], listed = [];
   let overlays = null;
   for (let i = 0; i < lines.length; i++) {
     const f = FDT_LINE.exec(lines[i]);
     if (f) { fdt.push({ i, path: f[4] }); continue; }
+    const off = FDT_OFF.exec(lines[i]);
+    if (off) { listed.push({ i, path: off[4] }); continue; }
     const o = OVL_LINE.exec(lines[i]);
     if (o && overlays === null) overlays = o[4].split(/\s+/).filter(Boolean);
   }
-  return { fdt, overlays: overlays || [] };
+  return { fdt, listed, overlays: overlays || [] };
 }
 function extlinuxSet(text, dtb, overlays) {
   const eol = eolOf(text);
   let lines = text.split(/\r?\n/);
   const now = extlinuxRead(text);
-  if (now.fdt.length !== 1) throw new Error("fdt-count");
-  const dir = now.fdt[0].path.slice(0, now.fdt[0].path.length - baseName(now.fdt[0].path).length);
-  const ovDir = now.overlays.length
-    ? now.overlays[0].slice(0, now.overlays[0].length - baseName(now.overlays[0]).length)
-    : "/overlays/";
-  let indent = "  ", keyword = "FDTOVERLAYS";
-  lines = lines.filter(line => {
-    const o = OVL_LINE.exec(line);
-    if (o) { keyword = o[2]; return false; }
-    return true;
-  });
-  for (let i = 0; i < lines.length; i++) {
-    const f = FDT_LINE.exec(lines[i]);
-    if (!f) continue;
-    indent = f[1];
-    lines[i] = f[1] + f[2] + f[3] + dir + dtb;
-    if (overlays.length)
-      lines.splice(i + 1, 0, indent + keyword + " " + overlays.map(o => ovDir + o).join(" "));
-    break;
+  const menu = now.listed.length > 0;
+  if (!menu && now.fdt.length !== 1) throw new Error("fdt-count");
+  const any = now.fdt[0] || now.listed[0];
+  const dir = dirOf(any.path);
+
+  // --- the board
+  let at = -1;                      // the line that names the board afterwards
+  if (!menu) {
+    at = now.fdt[0].i;
+    const f = FDT_LINE.exec(lines[at]);
+    lines[at] = f[1] + f[2] + f[3] + dir + dtb;
+  } else {
+    for (const f of now.fdt)
+      if (baseName(f.path) === dtb && at < 0) at = f.i; else lines[f.i] = comment(lines[f.i]);
+    if (at < 0) {
+      const hit = now.listed.find(l => baseName(l.path) === dtb);
+      if (hit) { at = hit.i; lines[at] = uncomment(lines[at]); }
+      else {                         // a tree on the card that the list does not name
+        at = Math.max(...now.fdt.map(f => f.i), ...now.listed.map(l => l.i)) + 1;
+        lines.splice(at, 0, " FDT " + dir + dtb);
+      }
+    }
+  }
+
+  // --- the overlays: one active line, or none
+  const on = [], off = [];
+  lines.forEach((line, i) => { if (OVL_LINE.test(line)) on.push(i); else if (OVL_OFF.test(line)) off.push(i); });
+  const sample = on.length ? OVL_LINE.exec(lines[on[0]]) : off.length ? OVL_OFF.exec(lines[off[0]]) : null;
+  const first = sample ? sample[4].split(/\s+/).filter(Boolean)[0] : "";
+  const ovDir = first && first.includes("/") ? dirOf(first) : "/overlays/";
+  const keyword = sample ? sample[2] : "FDTOVERLAYS";
+  if (overlays.length) {
+    const lead = on.length ? OVL_LINE.exec(lines[on[0]])[1] : menu || off.length ? " " : FDT_LINE.exec(lines[at])[1];
+    const wanted = lead + keyword + " " + overlays.map(o => ovDir + o).join(" ");
+    if (on.length) lines[on[0]] = wanted;
+    else if (off.length) lines[off[0]] = wanted;
+    else lines.splice(at + 1, 0, wanted);
+    on.slice(1).reverse().forEach(i => lines.splice(i, 1));
+  } else if (menu || off.length) {
+    on.forEach(i => { lines[i] = comment(lines[i]); });   // kept, as the hint it was
+  } else {
+    on.reverse().forEach(i => lines.splice(i, 1));
   }
   return lines.join(eol);
 }
@@ -334,7 +396,53 @@ const state = { card: null, conf: null, kind: null, text: "", boards: [], overla
 const LOCKED = /-ddr3\.dtbo$/;     // the DDR3 image's own overlay: it goes with the bootloader
 
 function say(el, kind, text) { el.className = "msg " + kind; el.textContent = text; }
-function enable(step, on) { $(step).setAttribute("aria-disabled", on ? "false" : "true"); }
+
+// ── the wizard: one step on screen at a time, left to right ──
+// Flash and Open can always be reached; the rest need an open card.
+const STEPS = [
+  { id: "step-flash", label: "Flash", next: "I have flashed the card" },
+  { id: "step-open",  label: "Open",  next: "Next" },
+  { id: "step-pick",  label: "Board", next: "Next" },
+  { id: "step-write", label: "Write" },
+];
+let at = 0;
+const reach = () => (state.card ? STEPS.length - 1 : 1);
+STEPS.forEach((step, i) => {
+  const li = document.createElement("li"), b = Object.assign(document.createElement("button"), { type: "button" });
+  b.dataset.step = i + 1;
+  b.append(Object.assign(document.createElement("span"), { className: "label", textContent: step.label }));
+  b.addEventListener("click", () => go(i));
+  li.append(b); $("steps").append(li);
+  const nav = Object.assign(document.createElement("div"), { className: "nav" });
+  if (i > 0) {
+    const back = Object.assign(document.createElement("button"), { type: "button", className: "back", textContent: "Back" });
+    back.addEventListener("click", () => go(i - 1));
+    nav.append(back);
+  }
+  if (step.next) {
+    const next = Object.assign(document.createElement("button"), { type: "button", id: "next-" + (i + 1), textContent: step.next });
+    next.addEventListener("click", () => go(i + 1));
+    nav.append(next);
+  }
+  $(step.id).append(nav);
+  $(step.id).querySelector("h2").tabIndex = -1;
+});
+function go(n, quiet) {
+  at = Math.max(0, Math.min(n, reach()));
+  STEPS.forEach((step, i) => { $(step.id).hidden = i !== at; });
+  drawSteps();
+  if (!quiet) { $(STEPS[at].id).querySelector("h2").focus({ preventScroll: true }); $("steps").scrollIntoView({ block: "start", behavior: "auto" }); }
+}
+function drawSteps() {
+  [...$("steps").children].forEach((li, i) => {
+    li.className = i < at ? "done" : i === at ? "now" : "";
+    const b = li.firstChild;
+    b.disabled = i > reach();
+    if (i === at) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current");
+  });
+  $("next-2").disabled = !state.card;
+  $("next-3").disabled = !!state.card && !state.dtb;   // a board first
+}
 
 const canPickFolder = typeof window.showDirectoryPicker === "function";
 if (!canPickFolder) {
@@ -365,26 +473,32 @@ $("folder").addEventListener("change", async e => {
 async function load(card) {
   reset();
   const msg = $("open-msg");
+  say(msg, "", "Reading the card…");
   let conf = "config.txt", kind = "env", file = await card.read("extlinux/extlinux.conf");
   if (file) { conf = "extlinux/extlinux.conf"; kind = "extlinux"; }
   else file = await card.read("config.txt");
   const dtbs = (await card.list("dtbs")).filter(n => /\.dtb$/.test(n) && !n.startsWith("."));
   if (!file || !dtbs.length) {
-    say(msg, "bad", "That is not a sndstation card's first partition: it has no " +
+    say(msg, "bad", "That is not a sndstation card's SSTBOOT drive: it has no " +
       (file ? "dtbs folder" : "config.txt or extlinux/extlinux.conf") +
-      ". Open the partition that holds KERNEL and dtbs. A TrimUI card has one board and needs no picking.");
+      ". Open the drive called SSTBOOT itself. A TrimUI card has one board and needs no picking.");
     return;
   }
   const text = await file.text();
-  let was, wasOverlays;
+  let was, wasOverlays, trouble = "";
   if (kind === "env") {
     was = envGet(text, "fdtfile");
     wasOverlays = (envGet(text, "overlays") || "").split(/\s+/).filter(Boolean);
     if (was === null) kind = null;
   } else {
     const now = extlinuxRead(text);
-    if (now.fdt.length === 1) { was = baseName(now.fdt[0].path); wasOverlays = now.overlays.map(baseName); }
-    else kind = null;
+    // One FDT line, or the list of boards with any number of them active.
+    if (now.fdt.length === 1 || now.listed.length) {
+      was = now.fdt.length ? baseName(now.fdt[0].path) : null;
+      wasOverlays = now.overlays.map(baseName);
+      if (now.fdt.length > 1) trouble = "It names " + now.fdt.length + " boards at once, and the unit only reads the first. Writing here leaves one.";
+      if (!now.fdt.length) trouble = "No board is chosen on it yet, so it will not start. Choose yours in the next step.";
+    } else kind = null;
   }
   if (!kind) {
     say(msg, "bad", conf + " is not laid out as this page expects, so it is left alone. " +
@@ -406,23 +520,30 @@ async function load(card) {
   for (const name of onCard) if (!wasOverlays.includes(name)) overlays.push({ name, on: false, missing: false });
 
   Object.assign(state, { card, conf, kind, text, boards, overlays, was, dtb: was, wasOverlays });
-  say(msg, "ok", "Card open: " + boards.length + " boards. It is set to " + nameOf(was) + ".");
-  $("pick-hint").hidden = true; $("pick").hidden = false; enable("step-pick", true);
+  if (was && !boards.some(b => b.name === was))
+    trouble = "It is set to " + was + ", which is not on the card, so it will not start. Choose yours in the next step.";
+  if (trouble) say(msg, "warn", "Card open: " + boards.length + " boards. " + trouble);
+  else say(msg, "ok", "Card open: " + boards.length + " boards. It is set to " + nameOf(was) + ".");
+  $("pick-hint").hidden = true; $("pick").hidden = false;
   $("filter").value = "";
   $("ov-wrap").open = wasOverlays.length > 0;
   drawBoards(); drawOverlays(); drawChange();
-  $("write-hint").hidden = true; $("write").hidden = false; enable("step-write", true);
+  $("write-hint").hidden = true; $("write").hidden = false;
+  drawSteps();
+  $("next-2").focus();
 }
 
 function reset() {
   Object.assign(state, { card: null, conf: null, kind: null, text: "", boards: [], overlays: [], dtb: null, was: null });
   for (const id of ["pick", "write"]) $(id).hidden = true;
   for (const id of ["pick-hint", "write-hint"]) $(id).hidden = false;
-  enable("step-pick", false); enable("step-write", false);
+ 
+  drawSteps();
   say($("save-msg"), "", "");
 }
 
 function nameOf(dtb) {
+  if (!dtb) return "no board";
   const b = state.boards.find(x => x.name === dtb);
   return b && b.model ? b.model + " (" + dtb + ")" : dtb + (b ? "" : ", which is not on the card");
 }
@@ -470,6 +591,7 @@ function drawOverlays() {
 
 function chosenOverlays() { return state.overlays.filter(o => o.on).map(o => o.name); }
 function newText() {
+  if (!state.dtb) return state.text;
   const ov = chosenOverlays();
   return state.kind === "env"
     ? envSet(envSet(state.text, "fdtfile", state.dtb), "overlays", ov.join(" "))
@@ -482,23 +604,26 @@ function drawChange() {
   $("conf-name").textContent = state.conf;
   box.replaceChildren();
   const a = state.text.split(/\r?\n/), b = next.split(/\r?\n/);
-  // Only the lines that differ, old above new: at most two of each.
+  // Only the lines that differ, old above new.
   const gone = a.filter(l => !b.includes(l)), came = b.filter(l => !a.includes(l));
   const line = (cls, mark, text) => box.append(Object.assign(document.createElement("div"), { className: cls, textContent: mark + " " + text.trim() }));
   gone.forEach(l => line("old", "−", l));
   came.forEach(l => line("new", "+", l));
   const same = next === state.text;
-  if (same) line("same", " ", "Nothing to change: the card is already set to " + nameOf(state.dtb) + ".");
+  if (!state.dtb) line("same", " ", "No board is chosen yet. Go back to the Board step and choose yours.");
+  else if (same) line("same", " ", "Nothing to change: the card is already set to " + nameOf(state.dtb) + ".");
+  drawSteps();
+
   $("save").disabled = same;
   $("save").textContent = state.card.writable ? "Write to the card" : "Save the file";
   say($("save-msg"), "", "");
 
   if (downloadUrl) URL.revokeObjectURL(downloadUrl);
   downloadUrl = URL.createObjectURL(new Blob([next], { type: "text/plain" }));
-  const link = $("download");
-  link.href = downloadUrl; link.download = baseName(state.conf);
-  link.hidden = same || (!state.card.writable && typeof window.showSaveFilePicker !== "function");
-  $("save-note").textContent = state.card.writable ? ""
+  const links = $("downloads");
+  links.replaceChildren(Object.assign(document.createElement("a"), { href: downloadUrl, download: baseName(state.conf), textContent: "Download the file instead" }));
+  links.hidden = same || (!state.card.writable && typeof window.showSaveFilePicker !== "function");
+  $("save-note").textContent = state.card.writable || same ? ""
     : "The card was opened read-only. Save this file over " + state.conf + " on the card, replacing the one there.";
 }
 
@@ -519,7 +644,7 @@ $("save").addEventListener("click", async () => {
       await w.write(next); await w.close();
       say(msg, "ok", "Saved. If that replaced " + state.conf + " on the card: eject it safely, put it in the unit and switch on.");
     } else {
-      $("download").click();
+      $("downloads").firstChild.click();
       say(msg, "ok", "Downloaded. Copy it over " + state.conf + " on the card, then eject the card safely.");
     }
   } catch (e) {
@@ -527,9 +652,10 @@ $("save").addEventListener("click", async () => {
     say(msg, "bad", e.message === "verify"
       ? "The card did not read back what was written. Do not use it yet: try again, or download the file and copy it by hand."
       : "Could not write to the card (" + (e.message || e.name) + "). Is it write-protected? You can download the file and copy it by hand.");
-    $("download").hidden = false;
+    $("downloads").hidden = false;
   }
 });
+go(0, true);
 </script>
 </body>
 </html>
