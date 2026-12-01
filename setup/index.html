@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pick your board · sndstation</title>
+<meta name="description" content="Tell a freshly flashed sndstation card which handheld it is in, without opening a text editor.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;600&amp;family=Silkscreen&amp;display=swap" rel="stylesheet">
+<style>
+/* The landing page's palette and display faces; running text in Open Sans,
+   as the docs have it. Everything here runs in the reader's browser: the
+   card is read and written locally, and nothing is sent anywhere. */
+@font-face { font-family: "Open Sans"; font-style: normal; font-weight: 300 800; font-display: swap; src: url("../docs/power-rankings/assets/fonts/OpenSans.woff2") format("woff2"); }
+:root {
+  --bg: #0c0d0f; --surface: #141519; --panel: #1d1e24; --line: #2c2d36;
+  --text: #e8e4dc; --text2: #b9b3c4; --muted: #8a8399; --cream: #fff4b8;
+  --yellow: #ffe066; --orange: #ff6a00; --red: #ff7a5c; --purple: #5b268e;
+  --teal: #00d4c8; --green: #7ddc8a;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body { margin: 0; color: var(--text); font: 16px/1.6 "Open Sans", system-ui, sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+a { color: var(--teal); text-decoration: none; border-bottom: 2px solid var(--purple); }
+a:hover { color: var(--cream); border-bottom-color: var(--orange); }
+.brand { font: 600 18px/1 "Pixelify Sans", var(--mono); color: var(--cream); border: 0; }
+h1 { font: 600 34px/1.15 "Pixelify Sans", var(--mono); color: var(--cream); margin: 28px 0 8px; text-wrap: balance; }
+.lede { color: var(--text2); margin: 0 0 28px; max-width: 60ch; }
+h2 { font: 14px/1 Silkscreen, var(--mono); font-weight: normal; letter-spacing: 1.5px; color: var(--orange); margin: 0 0 14px; }
+h2 .n { color: var(--muted); margin-right: 8px; }
+section.step { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 20px; margin: 0 0 16px; }
+section.step[aria-disabled="true"] { opacity: .45; }
+section.step > :last-child { margin-bottom: 0; }
+p { margin: 0 0 12px; }
+.small { font-size: 14px; color: var(--muted); }
+code, .file { font: 14px/1.4 var(--mono); color: var(--text2); overflow-wrap: anywhere; }
+button, .btn {
+  font: 600 16px/1 "Pixelify Sans", var(--mono); color: #0c0d0f; background: var(--teal);
+  border: 0; border-radius: 6px; padding: 12px 18px; cursor: pointer;
+}
+button:hover { background: var(--cream); }
+button:disabled { background: var(--panel); color: var(--muted); cursor: not-allowed; }
+button.quiet { background: none; color: var(--teal); padding: 0; font: inherit; border-bottom: 2px solid var(--purple); border-radius: 0; }
+button.quiet:hover { color: var(--cream); border-bottom-color: var(--orange); }
+:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+.row { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; }
+.msg { border-left: 3px solid var(--muted); background: var(--panel); border-radius: 0 6px 6px 0; padding: 10px 14px; margin: 14px 0 0; }
+.msg.bad { border-left-color: var(--red); }
+.msg.ok { border-left-color: var(--green); }
+.msg.warn { border-left-color: var(--yellow); }
+.msg:empty { display: none; }
+input[type="search"] {
+  width: 100%; font: inherit; color: var(--text); background: var(--bg);
+  border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; margin: 0 0 10px;
+}
+.boards { list-style: none; margin: 0; padding: 0; max-height: 360px; overflow-y: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); }
+.boards li + li { border-top: 1px solid var(--line); }
+.boards label, .overlays label { display: grid; grid-template-columns: auto 1fr auto; gap: 2px 12px; align-items: center; padding: 10px 12px; cursor: pointer; }
+.boards label:hover { background: var(--panel); }
+.boards input, .overlays input { grid-row: span 2; accent-color: var(--teal); width: 18px; height: 18px; margin: 0; }
+.boards .model { font-weight: 600; color: var(--text); }
+.boards .file, .overlays .file { grid-column: 2; }
+.boards li:has(input:checked) { background: var(--panel); box-shadow: inset 3px 0 0 var(--teal); }
+.tag { grid-row: span 2; font: 11px/1 Silkscreen, var(--mono); letter-spacing: 1px; color: var(--yellow); border: 1px solid var(--line); border-radius: 4px; padding: 5px 6px; white-space: nowrap; }
+@media (max-width: 520px) { .boards .tag { grid-column: 2; grid-row: auto; justify-self: start; margin: 4px 0; } }
+.none { padding: 14px 12px; color: var(--muted); }
+details { margin: 14px 0 0; }
+summary { cursor: pointer; color: var(--text2); }
+.overlays { list-style: none; margin: 10px 0 0; padding: 0; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); }
+.overlays li + li { border-top: 1px solid var(--line); }
+.overlays label { grid-template-columns: auto 1fr; }
+.overlays input { grid-row: auto; }
+.overlays .why { grid-column: 2; }
+.change { margin: 0 0 14px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); padding: 12px 14px; font: 14px/1.6 var(--mono); overflow-x: auto; white-space: pre; }
+.change .old { color: var(--red); }
+.change .new { color: var(--green); }
+.change .same { color: var(--muted); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+footer { margin-top: 32px; color: var(--muted); font-size: 14px; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <a class="brand" href="../">sndstation</a>
+  <h1>Pick your board</h1>
+  <p class="lede">A freshly flashed card does not know which handheld it is in. Choose yours
+    here and the card is told for you, with no text editor. Nothing leaves your computer:
+    the card is read and written by your browser.</p>
+
+  <section class="step" id="step-open" aria-labelledby="h-open">
+    <h2 id="h-open"><span class="n">1</span>Open the card</h2>
+    <p>Flash the image, leave the card in the reader, and open its small first partition.
+      It is the one that holds <code>KERNEL</code> and a <code>dtbs</code> folder.</p>
+    <div class="row">
+      <button id="open" type="button">Open the card</button>
+      <span class="small" id="open-alt-wrap">or
+        <button class="quiet" id="open-alt" type="button">choose its folder another way</button></span>
+    </div>
+    <input id="folder" type="file" webkitdirectory hidden>
+    <p class="small" id="open-note" style="margin-top:12px"></p>
+    <div class="msg" id="open-msg" role="status"></div>
+  </section>
+
+  <section class="step" id="step-pick" aria-labelledby="h-pick" aria-disabled="true">
+    <h2 id="h-pick"><span class="n">2</span>Choose your handheld</h2>
+    <p class="small" id="pick-hint">The boards on the card are listed here once it is open.</p>
+    <div id="pick" hidden>
+      <label class="sr-only" for="filter">Filter the boards</label>
+      <input id="filter" type="search" placeholder="Filter: rg35xx, r36s, powkiddy…" autocomplete="off" spellcheck="false">
+      <ul class="boards" id="boards" role="radiogroup" aria-labelledby="h-pick"></ul>
+      <p class="small" style="margin-top:10px">Not sure which one you have?
+        <a href="../docs/users/identify-your-unit.html">Identifying your unit</a>.</p>
+      <details id="ov-wrap" hidden>
+        <summary>Overlays <span class="small" id="ov-count"></span></summary>
+        <p class="small" style="margin-top:8px">Small patches on top of the board, for a different screen
+          panel for example. Leave them as they are unless the notes for your unit say otherwise.</p>
+        <ul class="overlays" id="overlays"></ul>
+      </details>
+    </div>
+  </section>
+
+  <section class="step" id="step-write" aria-labelledby="h-write" aria-disabled="true">
+    <h2 id="h-write"><span class="n">3</span>Write it to the card</h2>
+    <p class="small" id="write-hint">The change is shown here before anything is written.</p>
+    <div id="write" hidden>
+      <p>In <code id="conf-name"></code>:</p>
+      <div class="change" id="change" aria-live="polite"></div>
+      <div class="row">
+        <button id="save" type="button">Write to the card</button>
+        <a id="download" class="small" hidden>Download the file instead</a>
+      </div>
+      <p class="small" id="save-note" style="margin-top:12px"></p>
+      <div class="msg" id="save-msg" role="status"></div>
+    </div>
+  </section>
+
+  <footer>
+    <p>The H700 images come in two kinds, DDR3 and DDR4, and that choice is the image itself:
+      this page cannot change it. The TrimUI images have one board each and need no picking.</p>
+    <p><a href="../docs/sndstation/docs/getting-started/images.html">Getting an image, and going back</a></p>
+  </footer>
+</main>
+
+<script>
+"use strict";
+
+// ───────────────────────── the card's two file formats ─────────────────────────
+// Pure text in, text out: only the lines that name the board and its overlays
+// change, and everything else on the card stays byte for byte as it was.
+
+function eolOf(text) { return /\r\n/.test(text) ? "\r\n" : "\n"; }
+function baseName(p) { return p.replace(/^.*[\\/]/, ""); }
+
+// config.txt (RK3326): u-boot's `env import -t`. name=value a line, leading
+// whitespace skipped, # a comment, and a later line wins over an earlier one.
+const ENV_LINE = /^(\s*)([^#=\s][^=]*)=(.*)$/;
+function envGet(text, key) {
+  let found = null;
+  for (const line of text.split(/\r?\n/)) {
+    const m = ENV_LINE.exec(line);
+    if (m && m[2] === key) found = m[3].trim();
+  }
+  return found;
+}
+function envSet(text, key, value) {
+  const eol = eolOf(text), lines = text.split(/\r?\n/);
+  let done = false;
+  for (let i = 0; i < lines.length; i++) {
+    const m = ENV_LINE.exec(lines[i]);
+    if (m && m[2] === key) { lines[i] = m[1] + key + "=" + value; done = true; }
+  }
+  if (!done) {
+    if (lines[lines.length - 1] === "") lines.pop();
+    lines.push(key + "=" + value, "");
+  }
+  return lines.join(eol);
+}
+
+// extlinux/extlinux.conf (RK3566, H700). FDT names the tree; FDTOVERLAYS is
+// one line, because u-boot keeps a label's first and ignores the rest.
+const FDT_LINE = /^(\s*)(fdt|devicetree)([ \t]+)(\S+)\s*$/i;
+const OVL_LINE = /^(\s*)(fdtoverlays|devicetree-overlay)([ \t]+)(.*?)\s*$/i;
+function extlinuxRead(text) {
+  const lines = text.split(/\r?\n/);
+  const fdt = [];
+  let overlays = null;
+  for (let i = 0; i < lines.length; i++) {
+    const f = FDT_LINE.exec(lines[i]);
+    if (f) { fdt.push({ i, path: f[4] }); continue; }
+    const o = OVL_LINE.exec(lines[i]);
+    if (o && overlays === null) overlays = o[4].split(/\s+/).filter(Boolean);
+  }
+  return { fdt, overlays: overlays || [] };
+}
+function extlinuxSet(text, dtb, overlays) {
+  const eol = eolOf(text);
+  let lines = text.split(/\r?\n/);
+  const now = extlinuxRead(text);
+  if (now.fdt.length !== 1) throw new Error("fdt-count");
+  const dir = now.fdt[0].path.slice(0, now.fdt[0].path.length - baseName(now.fdt[0].path).length);
+  const ovDir = now.overlays.length
+    ? now.overlays[0].slice(0, now.overlays[0].length - baseName(now.overlays[0]).length)
+    : "/overlays/";
+  let indent = "  ", keyword = "FDTOVERLAYS";
+  lines = lines.filter(line => {
+    const o = OVL_LINE.exec(line);
+    if (o) { keyword = o[2]; return false; }
+    return true;
+  });
+  for (let i = 0; i < lines.length; i++) {
+    const f = FDT_LINE.exec(lines[i]);
+    if (!f) continue;
+    indent = f[1];
+    lines[i] = f[1] + f[2] + f[3] + dir + dtb;
+    if (overlays.length)
+      lines.splice(i + 1, 0, indent + keyword + " " + overlays.map(o => ovDir + o).join(" "));
+    break;
+  }
+  return lines.join(eol);
+}
+
+// A device tree's own name for its board: the root node's "model" property
+// ("Anbernic RG35XX Plus"). Null when the file is not a device tree.
+function dtbModel(buffer) {
+  const v = new DataView(buffer), end = v.byteLength;
+  if (end < 40 || v.getUint32(0) !== 0xd00dfeed) return null;
+  const strings = v.getUint32(12);
+  let p = v.getUint32(8), depth = 0;
+  const cstr = (at, max) => {
+    let s = "";
+    for (let i = at; i < max && v.getUint8(i) !== 0; i++) s += String.fromCharCode(v.getUint8(i));
+    return s;
+  };
+  while (p + 4 <= end) {
+    const token = v.getUint32(p); p += 4;
+    if (token === 1) {                       // a node begins: its name, padded to 4
+      if (++depth > 1) return null;          // the root's properties come before its children
+      while (p < end && v.getUint8(p) !== 0) p++;
+      p = (p + 4) & ~3;
+    } else if (token === 3) {                // a property: length, name offset, value
+      if (p + 8 > end) return null;
+      const len = v.getUint32(p), name = cstr(strings + v.getUint32(p + 4), end);
+      p += 8;
+      if (p + len > end) return null;
+      if (depth === 1 && name === "model") return cstr(p, p + len) || null;
+      p = (p + len + 3) & ~3;
+    } else if (token !== 4) return null;     // 4 is a no-op; anything else ends the root
+  }
+  return null;
+}
+
+// ───────────────────────── two ways to hold a card ─────────────────────────
+// Either a folder the browser may write to (Chrome, Edge), or a read-only
+// listing of its files (everything else, and a drive's top folder where the
+// first is refused). Both answer: list(dir), read(path), and write or null.
+
+function cardFromHandle(root) {
+  async function walk(path, create) {
+    let dir = root;
+    const parts = path.split("/");
+    const file = parts.pop();
+    for (const part of parts) dir = await dir.getDirectoryHandle(part);
+    return dir.getFileHandle(file, { create: !!create });
+  }
+  return {
+    writable: true,
+    async list(dirName) {
+      let dir;
+      try { dir = await root.getDirectoryHandle(dirName); } catch (e) { return []; }
+      const names = [];
+      for await (const [name, h] of dir.entries()) if (h.kind === "file") names.push(name);
+      return names;
+    },
+    async read(path) {
+      try { return await (await walk(path)).getFile(); } catch (e) { return null; }
+    },
+    async write(path, text) {
+      const w = await (await walk(path)).createWritable();
+      await w.write(text);
+      await w.close();
+    },
+  };
+}
+function cardFromFiles(fileList) {
+  const files = new Map();
+  for (const f of fileList) {
+    const rel = (f.webkitRelativePath || f.name).split("/").slice(1).join("/");
+    if (rel) files.set(rel, f);
+  }
+  return {
+    writable: false,
+    async list(dirName) {
+      const names = [];
+      for (const path of files.keys()) {
+        const parts = path.split("/");
+        if (parts.length === 2 && parts[0] === dirName) names.push(parts[1]);
+      }
+      return names;
+    },
+    async read(path) { return files.get(path) || null; },
+  };
+}
+
+// ───────────────────────── the page ─────────────────────────
+
+const $ = id => document.getElementById(id);
+const state = { card: null, conf: null, kind: null, text: "", boards: [], overlays: [], dtb: null, was: null };
+const LOCKED = /-ddr3\.dtbo$/;     // the DDR3 image's own overlay: it goes with the bootloader
+
+function say(el, kind, text) { el.className = "msg " + kind; el.textContent = text; }
+function enable(step, on) { $(step).setAttribute("aria-disabled", on ? "false" : "true"); }
+
+const canPickFolder = typeof window.showDirectoryPicker === "function";
+if (!canPickFolder) {
+  $("open").hidden = true;
+  $("open-alt-wrap").replaceChildren($("open-alt"));
+  $("open-alt").className = "";
+  $("open-alt").textContent = "Choose the card's folder";
+  $("open-note").textContent = "This browser can read the card but not write to it, so the last step hands " +
+    "you one small file to copy onto the card. Chrome and Edge on a computer write it for you.";
+}
+
+$("open").addEventListener("click", async () => {
+  let handle;
+  try { handle = await window.showDirectoryPicker({ mode: "readwrite" }); }
+  catch (e) {
+    if (e.name !== "AbortError")
+      say($("open-msg"), "warn", "The browser would not open that folder. Use “choose its folder another way” instead.");
+    return;
+  }
+  await load(cardFromHandle(handle));
+});
+$("open-alt").addEventListener("click", () => $("folder").click());
+$("folder").addEventListener("change", async e => {
+  if (e.target.files.length) await load(cardFromFiles(e.target.files));
+  e.target.value = "";
+});
+
+async function load(card) {
+  reset();
+  const msg = $("open-msg");
+  let conf = "config.txt", kind = "env", file = await card.read("extlinux/extlinux.conf");
+  if (file) { conf = "extlinux/extlinux.conf"; kind = "extlinux"; }
+  else file = await card.read("config.txt");
+  const dtbs = (await card.list("dtbs")).filter(n => /\.dtb$/.test(n) && !n.startsWith("."));
+  if (!file || !dtbs.length) {
+    say(msg, "bad", "That is not a sndstation card's first partition: it has no " +
+      (file ? "dtbs folder" : "config.txt or extlinux/extlinux.conf") +
+      ". Open the partition that holds KERNEL and dtbs. A TrimUI card has one board and needs no picking.");
+    return;
+  }
+  const text = await file.text();
+  let was, wasOverlays;
+  if (kind === "env") {
+    was = envGet(text, "fdtfile");
+    wasOverlays = (envGet(text, "overlays") || "").split(/\s+/).filter(Boolean);
+    if (was === null) kind = null;
+  } else {
+    const now = extlinuxRead(text);
+    if (now.fdt.length === 1) { was = baseName(now.fdt[0].path); wasOverlays = now.overlays.map(baseName); }
+    else kind = null;
+  }
+  if (!kind) {
+    say(msg, "bad", conf + " is not laid out as this page expects, so it is left alone. " +
+      "Edit it by hand: the image's notes say which line names the board.");
+    return;
+  }
+
+  const boards = [];
+  for (const name of dtbs) {
+    const f = await card.read("dtbs/" + name);
+    let model = null;
+    try { model = f ? dtbModel(await f.arrayBuffer()) : null; } catch (e) { /* not a tree: listed by name */ }
+    boards.push({ name, model });
+  }
+  boards.sort((a, b) => (a.model || a.name).localeCompare(b.model || b.name, "en", { numeric: true }) || a.name.localeCompare(b.name));
+
+  const onCard = (await card.list("overlays")).filter(n => /\.dtbo$/.test(n) && !n.startsWith(".")).sort();
+  const overlays = wasOverlays.map(name => ({ name, on: true, missing: !onCard.includes(name) }));
+  for (const name of onCard) if (!wasOverlays.includes(name)) overlays.push({ name, on: false, missing: false });
+
+  Object.assign(state, { card, conf, kind, text, boards, overlays, was, dtb: was, wasOverlays });
+  say(msg, "ok", "Card open: " + boards.length + " boards. It is set to " + nameOf(was) + ".");
+  $("pick-hint").hidden = true; $("pick").hidden = false; enable("step-pick", true);
+  $("filter").value = "";
+  $("ov-wrap").open = wasOverlays.length > 0;
+  drawBoards(); drawOverlays(); drawChange();
+  $("write-hint").hidden = true; $("write").hidden = false; enable("step-write", true);
+}
+
+function reset() {
+  Object.assign(state, { card: null, conf: null, kind: null, text: "", boards: [], overlays: [], dtb: null, was: null });
+  for (const id of ["pick", "write"]) $(id).hidden = true;
+  for (const id of ["pick-hint", "write-hint"]) $(id).hidden = false;
+  enable("step-pick", false); enable("step-write", false);
+  say($("save-msg"), "", "");
+}
+
+function nameOf(dtb) {
+  const b = state.boards.find(x => x.name === dtb);
+  return b && b.model ? b.model + " (" + dtb + ")" : dtb + (b ? "" : ", which is not on the card");
+}
+
+function drawBoards() {
+  const q = $("filter").value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const list = $("boards");
+  list.replaceChildren();
+  for (const b of state.boards) {
+    const hay = ((b.model || "") + " " + b.name).toLowerCase();
+    if (!q.every(word => hay.includes(word)) && b.name !== state.dtb) continue;
+    const li = document.createElement("li"), label = document.createElement("label");
+    const radio = Object.assign(document.createElement("input"), { type: "radio", name: "board", value: b.name, checked: b.name === state.dtb });
+    radio.addEventListener("change", () => { state.dtb = b.name; drawChange(); });
+    const model = Object.assign(document.createElement("span"), { className: "model", textContent: b.model || b.name });
+    const file = Object.assign(document.createElement("span"), { className: "file", textContent: b.name });
+    label.append(radio, model);
+    if (b.name === state.was) label.append(Object.assign(document.createElement("span"), { className: "tag", textContent: "on the card now" }));
+    label.append(file);
+    li.append(label); list.append(li);
+  }
+  if (!list.children.length)
+    list.append(Object.assign(document.createElement("li"), { className: "none", textContent: "No board matches that." }));
+}
+$("filter").addEventListener("input", drawBoards);
+
+function drawOverlays() {
+  const list = $("overlays");
+  list.replaceChildren();
+  $("ov-wrap").hidden = !state.overlays.length;
+  const on = state.overlays.filter(o => o.on).length;
+  $("ov-count").textContent = on ? "(" + on + " on)" : "(none on)";
+  for (const o of state.overlays) {
+    const locked = LOCKED.test(o.name);
+    const li = document.createElement("li"), label = document.createElement("label");
+    const box = Object.assign(document.createElement("input"), { type: "checkbox", checked: o.on, disabled: locked });
+    box.addEventListener("change", () => { o.on = box.checked; drawOverlays(); drawChange(); });
+    label.append(box, Object.assign(document.createElement("span"), { className: "file", textContent: o.name }));
+    const why = locked ? "Set by the image for its memory type. Not changed here."
+              : o.missing ? "Named on the card, but the file is not in overlays/. It is skipped at boot." : "";
+    if (why) label.append(Object.assign(document.createElement("span"), { className: "small why", textContent: why }));
+    li.append(label); list.append(li);
+  }
+}
+
+function chosenOverlays() { return state.overlays.filter(o => o.on).map(o => o.name); }
+function newText() {
+  const ov = chosenOverlays();
+  return state.kind === "env"
+    ? envSet(envSet(state.text, "fdtfile", state.dtb), "overlays", ov.join(" "))
+    : extlinuxSet(state.text, state.dtb, ov);
+}
+
+let downloadUrl = null;
+function drawChange() {
+  const box = $("change"), next = newText();
+  $("conf-name").textContent = state.conf;
+  box.replaceChildren();
+  const a = state.text.split(/\r?\n/), b = next.split(/\r?\n/);
+  // Only the lines that differ, old above new: at most two of each.
+  const gone = a.filter(l => !b.includes(l)), came = b.filter(l => !a.includes(l));
+  const line = (cls, mark, text) => box.append(Object.assign(document.createElement("div"), { className: cls, textContent: mark + " " + text.trim() }));
+  gone.forEach(l => line("old", "−", l));
+  came.forEach(l => line("new", "+", l));
+  const same = next === state.text;
+  if (same) line("same", " ", "Nothing to change: the card is already set to " + nameOf(state.dtb) + ".");
+  $("save").disabled = same;
+  $("save").textContent = state.card.writable ? "Write to the card" : "Save the file";
+  say($("save-msg"), "", "");
+
+  if (downloadUrl) URL.revokeObjectURL(downloadUrl);
+  downloadUrl = URL.createObjectURL(new Blob([next], { type: "text/plain" }));
+  const link = $("download");
+  link.href = downloadUrl; link.download = baseName(state.conf);
+  link.hidden = same || (!state.card.writable && typeof window.showSaveFilePicker !== "function");
+  $("save-note").textContent = state.card.writable ? ""
+    : "The card was opened read-only. Save this file over " + state.conf + " on the card, replacing the one there.";
+}
+
+$("save").addEventListener("click", async () => {
+  const msg = $("save-msg"), next = newText(), done =
+    "The card is set to " + nameOf(state.dtb) + ". Eject it safely, put it in the unit and switch on.";
+  try {
+    if (state.card.writable) {
+      await state.card.write(state.conf, next);
+      const back = await state.card.read(state.conf);
+      if (!back || await back.text() !== next) throw new Error("verify");
+      state.text = next; state.was = state.dtb;
+      drawBoards(); drawChange();
+      say(msg, "ok", "Written and read back. " + done);
+    } else if (typeof window.showSaveFilePicker === "function") {
+      const h = await window.showSaveFilePicker({ suggestedName: baseName(state.conf) });
+      const w = await h.createWritable();
+      await w.write(next); await w.close();
+      say(msg, "ok", "Saved. If that replaced " + state.conf + " on the card: eject it safely, put it in the unit and switch on.");
+    } else {
+      $("download").click();
+      say(msg, "ok", "Downloaded. Copy it over " + state.conf + " on the card, then eject the card safely.");
+    }
+  } catch (e) {
+    if (e.name === "AbortError") return;
+    say(msg, "bad", e.message === "verify"
+      ? "The card did not read back what was written. Do not use it yet: try again, or download the file and copy it by hand."
+      : "Could not write to the card (" + (e.message || e.name) + "). Is it write-protected? You can download the file and copy it by hand.");
+    $("download").hidden = false;
+  }
+});
+</script>
+</body>
+</html>
