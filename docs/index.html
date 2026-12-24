@@ -30,11 +30,8 @@
 <div class="layout">
   <nav class="side" aria-label="Pages">
 <div class="side-group"><ul><li><a href="index.html" aria-current="page">Home</a></li></ul></div>
-<div class="side-group"><span class="group">Users</span><ul><li><a href="users/identify-your-unit.html">Identifying your unit</a></li><li><a href="users/peripherals.html">Peripherals: what works on your unit</a></li></ul></div>
-<div class="side-group"><span class="group">Getting started</span><ul><li><a href="sndstation/docs/getting-started/images.html">Getting an image, and going back</a></li><li><a href="sndstation/docs/getting-started/installation.html">Installation</a></li><li><a href="sndstation/docs/getting-started/quickstart.html">Quickstart</a></li></ul></div>
-<div class="side-group"><span class="group">Hardware</span><ul><li><a href="sndstation/docs/hardware/supported.html">Supported hardware</a></li><li><a href="sndstation/docs/hardware/known-issues.html">Known issues</a></li><li><a href="sndstation/docs/hardware/reporting.html">Reporting a hardware result</a></li></ul></div>
-<div class="side-group"><span class="group">Subsystems</span><ul><li><a href="sndstation/docs/usb-networking.html">USB networking</a></li><li><a href="sndstation/docs/launcher.html">The sndstation launcher and session</a></li><li><a href="sndstation/docs/updates.html">Software packages</a></li><li><a href="sndstation/docs/rt-bench.html">--rt-bench: measuring the audio thread&#x27;s headroom</a></li><li><a href="sndstation/docs/audio-page.html">Audio: one model, one decision-maker, a page that shows it</a></li><li><a href="sndstation/docs/audio-stack.html">The audio stack</a></li><li><a href="sndstation/docs/audio-device.html">The audio device layer: the mixer, the test signals, the buffer and the card</a></li><li><a href="sndstation/docs/gamepad-layout.html">Gamepad names, prints and layout</a></li><li><a href="sndstation/docs/unit-identity.html">Which unit this is</a></li><li><a href="sndstation/docs/stick-leds.html">The lights around the analog sticks</a></li><li><a href="sndstation/docs/device-events.html">Device events</a></li><li><a href="sndstation/docs/midi.html">MIDI devices</a></li><li><a href="sndstation/docs/audio-levels.html">Audio levels: the system volume and the maximums</a></li></ul></div>
-<div class="side-group"><span class="group">Project</span><ul><li><a href="sndstation/SECURITY.html">Security policy</a></li><li><a href="sndstation/CODE_OF_CONDUCT.html">Code of Conduct</a></li><li><a href="sndstation/SUPPORT.html">Support</a></li><li><a href="sndstation/.github/ISSUE_TEMPLATE/hardware-report.yml.html">hardware-report.yml</a></li></ul></div>
+<div class="side-group"><span class="group">Users</span><ul><li><a href="users/supported-hardware.html">Supported hardware</a></li><li><a href="users/identify-your-unit.html">Identifying your unit</a></li><li><a href="users/getting-an-image.html">Getting an image, and going back</a></li><li><a href="users/installation.html">Installation</a></li><li><a href="users/usb-networking.html">USB networking</a></li><li><a href="users/launcher.html">The sndstation launcher and session</a></li><li><a href="users/peripherals.html">Peripherals: what works on your unit</a></li><li><a href="users/known-issues.html">Known issues</a></li><li><a href="users/reporting-hardware.html">Reporting a hardware result</a></li><li><a href="users/software-packages.html">Software Updates</a></li></ul></div>
+<div class="side-group"><span class="group">Developers</span><ul><li><a href="developers/quickstart.html">Quickstart</a></li><li><a href="developers/sdk-package.html">Getting started with the sndstation SDK</a></li><li><a href="developers/reference/sndstationd.html">sndstationd</a></li><li><a href="developers/reference/power-settings.html">Power settings</a></li><li><a href="developers/platform/audio-page.html">Audio: one model, one decision-maker, a page that shows it</a></li><li><a href="developers/platform/audio-stack.html">The audio stack</a></li><li><a href="developers/platform/audio-device.html">The audio device layer: the mixer, the test signals, the buffer and the card</a></li><li><a href="developers/platform/gamepad-layout.html">Gamepad names, prints and layout</a></li><li><a href="developers/platform/unit-identity.html">Which unit this is</a></li><li><a href="developers/platform/stick-leds.html">The lights around the analog sticks</a></li><li><a href="developers/platform/rt-bench.html">sndstation-rtbench: measuring the audio thread&#x27;s headroom</a></li><li><a href="developers/platform/daemon-for-apps.html">Writing an app that works with sndstationd</a></li><li><a href="developers/platform/device-events.html">Device events</a></li><li><a href="developers/platform/midi.html">MIDI devices</a></li><li><a href="developers/platform/audio-levels.html">Audio levels: the system volume and the maximums</a></li></ul></div>
 <div class="side-group"><span class="group">Device guide</span><ul><li><a href="https://sndstation.github.io/devices/">Handheld Power Rankings</a></li></ul></div>
   </nav>
   <main id="main" class="prose">
@@ -48,69 +45,85 @@ runs, with a launcher, an SDK, plugins, and updates. David Viens
 at Plogue started the project in 2026.</p>
 <p><strong>Status:</strong> private beta. No unit has passed its checks, no image is public,
 and the API is 0.x. This repository is private until the docs are ready.</p>
-<h2 id="two-places-for-docs">Two places for docs</h2>
-<ul>
-<li><strong>This repository</strong> holds the guides, sorted by who reads them: users,
-  developers, and people who build with coding assistants. Most are stubs
-  today. Each stub says what it will cover and where to look until then.</li>
-<li><strong><span><code>sndstation/sndstation</code></span></strong> holds the reference that
-  sits next to the code: the SDK, the launcher, and each subsystem. This
-  repository links to those pages and does not copy them.</li>
-</ul>
+<h2 id="where-the-docs-are">Where the docs are</h2>
+<p>Every page is in this repository, sorted by who reads it: <code>users/</code>,
+<code>developers/</code>, and <code>assistants/</code>. Some are stubs today; each stub says what
+it is planned to cover and where to look until then. The code, its examples, and the
+project's own files (<code>CONTRIBUTING.md</code>, <code>AGENTS.md</code>, the AI use policy) are
+in <span><code>sndstation/sndstation</code></span>.
+The <a href="#every-page">end of this page</a> lists every page.</p>
 <h2 id="for-users">For users</h2>
 <ol>
-<li><strong>Find a supported unit.</strong> sndstation runs on RK3326, RK3566, H700, and
+<li><strong>Finding a supported unit.</strong> sndstation runs on RK3326, RK3566, H700, and
    A133P handhelds. A shop listing names the model, not the chip:
-   <a href="sndstation/docs/hardware/supported.html">supported hardware</a> lists the models,
+   <a href="users/supported-hardware.html">supported hardware</a> lists the models,
    and <a href="users/identify-your-unit.html">Identifying your unit</a> says how to
-   tell which one you hold. On an RK3326 unit, read it before you flash.
+   tell which one you hold. On an RK3326 unit, we recommend reading it before you flash.
    To choose one to buy, the
    <a class="ext" href="https://sndstation.github.io/devices/">device guide</a> lists the units we have validated and ranks the
    rest on paper.</li>
-<li><strong>Get a microSD card of your own.</strong> Do not flash the card the unit came
-   with. Put it aside as it is: it boots the stock firmware, so it shows
+<li><strong>A microSD card of your own.</strong> The card the unit came with works
+   best kept aside as it is, unflashed: it boots the stock firmware, so it shows
    whether a fault is in the hardware or in what you flashed. For which
    card to buy, and how to check it for a fake, we defer to Handheld
    Index's <a class="ext" href="https://handheldindex.pages.dev/accessories/best-sd-card-for-retro-handheld/">guide to SD cards</a>.</li>
-<li><strong>Flash the image for your unit</strong> with
-   <a class="ext" href="https://etcher.balena.io/">balenaEtcher</a>: pick the image, pick the
-   card, flash. For the writing itself we defer to balena's instructions
-   and support. Which image a unit takes is in
-   <a href="sndstation/docs/getting-started/images.html">Getting an image</a>. During the private
-   beta no image is public.</li>
+<li><strong>Flashing the image for your unit</strong> uses <a class="ext" href="https://rufus.ie/">Rufus</a>
+   on Windows, with an image from 0.21 or later, and
+   <a class="ext" href="https://www.raspberrypi.com/software/">Raspberry Pi Imager</a> on macOS
+   or Linux. <a href="users/getting-an-image.html#flashing-a-card">Getting an image</a>
+   has the steps, which image a unit takes, and what to do when the unit
+   does not start. During the private beta no image is public.</li>
 </ol>
 <p>An image is not the only way in. The platform also installs as a <code>.deb</code>
-   onto an equivalent "Lite" Debian trixie system: the stock Raspberry Pi OS
-   Lite images and Armbian are that. Switchroot's
-   <a class="ext" href="https://wiki.switchroot.org/wiki/linux">L4T-based Linux</a> for the Switch
-   is on Ubuntu 24.04, which is close enough. See
-   <a href="sndstation/docs/getting-started/installation.html#installing-on-a-handheld">Installing on a handheld</a>.
-4. <strong>Put the card in and switch on.</strong> The unit boots to the launcher. Set up
-   the network in SETTINGS → Network: Wi-Fi where the unit has it, or
-   <a href="sndstation/docs/usb-networking.html">USB networking</a> to a computer where it does
+   onto a "Lite" Debian or Ubuntu system the unit already runs. The package
+   needs glibc 2.35 or later, which Ubuntu 22.04 and later and Debian
+   bookworm (2.36) and later have
+   (<span>release process</span>). The stock Raspberry Pi OS Lite images and Armbian
+   are such systems, and so is Switchroot's
+   <a class="ext" href="https://wiki.switchroot.org/wiki/linux">L4T-based Linux</a> for the Switch,
+   on Ubuntu 22.04 or 24.04.
+   <a href="users/installation.html#installing-on-a-handheld">Installing on a handheld</a>
+   covers that route.
+4. <strong>Switching on with the card in.</strong> The unit boots to the launcher. The
+   network is set up in <strong>SETTINGS</strong> → <strong>Network</strong>: Wi-Fi where the unit has it, or
+   <a href="users/usb-networking.html">USB networking</a> to a computer where it does
    not.
-5. <strong>Make music.</strong> The <span>user guide</span> is a stub; until it is
-   written, <a href="sndstation/docs/launcher.html">the launcher</a> describes every screen.
+5. <strong>Getting apps and plugins.</strong> They come from the launcher alone:
+   <strong>SHOP</strong> for the vendors' packages, and <strong>SETTINGS</strong> → <strong>Software
+   Updates</strong> for sndstation's own and for a <code>.deb</code> file from a card
+   (<a href="users/installation.html#installing-apps-and-plugins">Installing apps and plugins</a>).
+6. <strong>Making music.</strong> The <span>user guide</span> is a stub; until it is
+   written, <a href="users/launcher.html">the launcher</a> describes every screen.
    Before buying anything to plug in,
    <a href="users/peripherals.html">Peripherals</a> says what works on your unit:
    interfaces and MIDI, controllers, drives, Wi-Fi dongles, webcams.</p>
 <h2 id="for-developers">For developers</h2>
-<p>A CLAP plugin built for Linux arm64 against Debian trixie's glibc loads on a
-unit as it is. The launcher finds it, checks it, and rates it
-(<span>CLAP plugins</span>). To go further, pick a route:</p>
+<p>A CLAP plugin built for Linux arm64 loads on a unit as it is. The launcher
+finds it, checks it, and rates it (<span>CLAP plugins</span>). We recommend
+building it on Ubuntu 22.04 (in Docker, or WSL with a cross compiler), as sndstation's
+own release does. A 22.04 build needs glibc 2.35 and libstdc++ 12, and
+Ubuntu 22.04 and later and Debian bookworm and later have them.
+sndstation's package declares <code>Depends: libc6 (&gt;= 2.35)</code> and
+<code>libstdc++6 (&gt;= 12)</code>, as measured in the
+<span>release process</span>. To go
+further,
+<span>the platform's layers</span> come
+first, then one of these routes:</p>
 <ul>
-<li><strong>Write an app.</strong> <span>Writing an app</span> takes
+<li><strong>Writing an app.</strong> <span>Writing an app</span> takes
   <span><code>examples/hello</code></span> from a copy on your computer to
   a unit's launcher. The
-  <a href="sndstation/docs/getting-started/quickstart.html">quickstart</a> is the short
+  <a href="developers/quickstart.html">quickstart</a> is the short
   version, and the headers are in the
   <span>API reference</span>.</li>
-<li><strong>Give a plugin the unit's panel and controls.</strong>
+<li><strong>Giving a plugin the unit's panel and controls.</strong>
   <span><code>embedded-hardware.md</code></span> describes the host
   side of the <code>clap.embedded-hardware</code> extension. A plugin that uses it does
   not depend on sndstation's code.</li>
-<li><strong>Publish packages.</strong>
-  <span>Publishing a vendor source</span>.</li>
+<li><strong>Publishing packages.</strong>
+  <span>Publishing a vendor source</span>.
+  The <span>vendors directory</span> lists the vendors that already
+  publish.</li>
 </ul>
 <p>Guides:</p>
 <ul>
@@ -119,7 +132,7 @@ unit as it is. The launcher finds it, checks it, and rates it
 <li><span>Optimizing for small ARM chips</span></li>
 </ul>
 <p>Building on a Linux desktop, on macOS, and on a handheld is in
-<a href="sndstation/docs/getting-started/installation.html">Installation</a>.</p>
+<a href="users/installation.html">Installation</a>.</p>
 <h2 id="for-people-who-build-with-coding-assistants">For people who build with coding assistants</h2>
 <p>sndstation does nothing special for coding assistants. An app written with
 one uses the same SDK, the same docs, and the same units as any other.</p>
@@ -138,10 +151,193 @@ every line, runs it, and measures it on a unit.</p>
 <p>Docs are in American English and follow the rules in sndstation's
 <span><code>AI_POLICY.md</code></span> and
 <span><code>.vale.ini</code></span>: plain sentences, no filler, and facts someone
-measured. Start a how-to from the
+measured. A how-to starts from the
 <span>guide template</span>. A stub keeps its <strong>Stub</strong>
 note until the page is written.</p>
-    <p class="foot"><code>README.md</code> · changed 2026-11-25</p>
+<h2 id="every-page">Every page</h2>
+<h3 id="getting-started">Getting started</h3>
+<ul>
+<li><a href="users/installation.html">Installation</a>: building from source, or
+  building and installing the <code>.deb</code>.</li>
+<li><a href="developers/quickstart.html">Quickstart</a>: running the launcher on a
+  desktop, and building your first app.</li>
+<li><a href="developers/sdk-package.html">Getting started with the SDK</a>: installing
+  <code>libsndstation-dev</code>, building the hello example from its zip, and putting
+  it in the launcher's list, on one page.</li>
+<li><a href="users/getting-an-image.html">Getting an image</a>: an image for each unit,
+  flashing it (on Windows too), setting the card up by hand, the first
+  start, what a unit that does not start shows, and going back to the
+  stock firmware.</li>
+<li><span>User guide</span>: a stub.</li>
+</ul>
+<h3 id="guides">Guides</h3>
+<ul>
+<li><span>Writing an app</span>: from a copy of
+  <code>examples/hello</code> to a unit's launcher.</li>
+<li><span>Setting up a unit for development</span></li>
+<li><span>Building on macOS with Docker</span></li>
+<li><span>Optimizing for small ARM chips</span></li>
+<li><span>Publishing a vendor source</span></li>
+<li><span>Shipping an app with a coding assistant</span>:
+  a stub.</li>
+</ul>
+<h3 id="hardware">Hardware</h3>
+<ul>
+<li><a href="users/supported-hardware.html">Supported hardware</a>: the eight private-beta units,
+  what each must show, and what is known not to work.</li>
+<li><a href="users/identify-your-unit.html">Identifying your unit</a>: which family and
+  board a unit is.</li>
+<li><a href="users/peripherals.html">Peripherals</a>: what works when plugged into each
+  family.</li>
+<li><a href="users/known-issues.html">Known issues</a>: for testers and developers.</li>
+<li><a href="users/reporting-hardware.html">Reporting a hardware result</a>: what to collect,
+  and the issue template.</li>
+</ul>
+<h3 id="vendors">Vendors</h3>
+<ul>
+<li><span>Vendors</span>: every vendor a unit trusts, what each
+  publishes, its apt source, and the key that signs it.</li>
+</ul>
+<h3 id="concepts">Concepts</h3>
+<ul>
+<li><span>Overview</span>: what sndstation is, the core ideas,
+  and a glossary.</li>
+<li><span>Architecture</span>: how the launcher, session, SDK
+  and system files fit together.</li>
+</ul>
+<h3 id="whitepapers">Whitepapers</h3>
+<p>Longer reports on work that was done and measured: what was tried, what it
+cost on which machine, what was dropped, and what is still open.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span><code>whitepapers/obxf-simd.md</code></span></td>
+<td>OB-Xf's voice engine rendered a block at a time and four voices per SIMD register, measured on a Cortex-A53, a Zen 2 laptop and an M1 Max: what each step gave, why the in-order core gained most, libm and FMA per platform, keeping the exact mode bit exact, and how to profile for the A53</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="reference">Reference</h3>
+<ul>
+<li><span>Configuration</span>: the shipped config files
+  and where user overrides live.</li>
+<li><span>API</span>: the SDK headers.</li>
+<li><span>Stability</span>: what app authors can rely on while
+  the API is 0.x.</li>
+<li><span>The boot file</span>: <code>extlinux.conf</code> on the card, line
+  by line, and which device tree is which handheld.</li>
+<li><span>What the .deb sets up as root</span>: each file, what
+  it allows, and how to undo it.</li>
+<li><a href="developers/reference/sndstationd.html">sndstationd</a>: the system daemon's four
+  sockets, commands, tasks, clues, and the one log.</li>
+<li><a href="developers/reference/power-settings.html">Power settings</a>: <code>system.json</code>'s
+  <code>"power"</code> section, key by key, and what an image builder sets.</li>
+</ul>
+<h4 id="subsystems">Subsystems</h4>
+<div class="table"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="users/usb-networking.html"><code>usb-networking.md</code></a></td>
+<td>USB networking to a computer at a fixed address</td>
+</tr>
+<tr>
+<td><a href="users/launcher.html"><code>launcher.md</code></a></td>
+<td>the launcher and session: manifests, booting into it, Audio, MIDI, Controls, Display (brightness), Bluetooth, Network (Wi-Fi, USB networking, SSH), Power, Storage, Software Updates, About, the power menu, options</td>
+</tr>
+<tr>
+<td><a href="users/software-packages.html"><code>software-packages.md</code></a></td>
+<td><strong>SETTINGS</strong> → <strong>Software Updates</strong> and <strong>SHOP</strong>: <code>apt-get</code>'s update and upgrade shown whole, grouped by source; the sndstation source's packages, the vendors' demos and free ones, full versions from <code>.deb</code> files; the last look kept; the holds, the battery rule, the background check, the helper; publishing a source (<code>tools/apt-repo.sh</code>, S3)</td>
+</tr>
+<tr>
+<td><a href="developers/platform/audio-page.html"><code>audio-page.md</code></a></td>
+<td>the unit's audio as one model: why each unit has a profile, where it plays (Automatic, Speaker, Headphones, both, USB, HDMI), the set-up by ear, the AUDIO page and its views (Cards, USB I/O, the hardware mixer), the maximum and the full-scale signal that sets it, <code>audio.json</code> version 3</td>
+</tr>
+<tr>
+<td><a href="developers/platform/audio-stack.html"><code>audio-stack.md</code></a></td>
+<td>the overview: one owner of the device per process, sources played into its stream, ALSA directly on a unit, when the device is opened and closed, and how it passes from the launcher to an app and back</td>
+</tr>
+<tr>
+<td><a href="developers/platform/audio-device.html"><code>audio-device.md</code></a></td>
+<td>the device layer: the mixer in-process, the test signal and MDFourier, the stream on alsa-lib and why, the buffer and rate, which card plays (USB interfaces, hotplug), where plug detection is read, the app's own clock with no device (<code>pumpManual</code>)</td>
+</tr>
+<tr>
+<td><a href="developers/platform/gamepad-layout.html"><code>gamepad-layout.md</code></a></td>
+<td>the project's names for the buttons (A means East, whatever is printed), what each pad prints, and where its controls are: <code>gamepads.json</code>'s layouts, and <code>pad::label()</code> / <code>layout()</code> / <code>control()</code></td>
+</tr>
+<tr>
+<td><a href="developers/platform/unit-identity.html"><code>unit-identity.md</code></a></td>
+<td>telling one console from another by its SoC</td>
+</tr>
+<tr>
+<td><a href="developers/platform/stick-leds.html"><code>stick-leds.md</code></a></td>
+<td>the stick lights, per unit, and measuring a new one</td>
+</tr>
+<tr>
+<td><a href="developers/platform/rt-bench.html"><code>rt-bench.md</code></a></td>
+<td><code>sndstation-rtbench</code>: the audio thread's headroom, measured, and the <code>--rt-*</code> scheduling switches</td>
+</tr>
+<tr>
+<td><span><code>clap.md</code></span></td>
+<td>CLAP plugins: the scan, the four levels of checks and the rating, <code>sndstation-clapcheck</code>, the database</td>
+</tr>
+<tr>
+<td><span><code>clap-hardware-extension-split.md</code></span></td>
+<td>the embedded-hardware CLAP extension going upstream: what to split into core and what into its own extension, what this project already has that bears on each open question, what is still undecided, and the private beta's eight units and what each must show</td>
+</tr>
+<tr>
+<td><a href="developers/platform/daemon-for-apps.html"><code>daemon-for-apps.md</code></a></td>
+<td>writing an app that works with sndstationd: the playing lease, the power key, an app's own CPU level and tasks off, and the messages worth knowing, with <code>examples/features</code> as the worked example</td>
+</tr>
+<tr>
+<td><span><code>embedded-hardware.md</code></span></td>
+<td>the <code>clap.embedded-hardware</code> extension's host side: what a CLAP host does to give a plugin the unit's panel and controls (<code>embhw_host.h</code>, <code>embhw_device.h</code>)</td>
+</tr>
+<tr>
+<td><a href="developers/platform/device-events.html"><code>device-events.md</code></a></td>
+<td>switches the unit reports (the lid, the headphone socket): evdev, hotplug, and the profiled hallkey door; the lid policy; motion and which edge is up; and a proposal for events without polling</td>
+</tr>
+<tr>
+<td><a href="developers/platform/midi.html"><code>midi.md</code></a></td>
+<td>MIDI devices: UMP, the tiers a unit may be on and why, the unit's choice of ports, what macOS and Windows get</td>
+</tr>
+<tr>
+<td><a href="developers/platform/audio-levels.html"><code>audio-levels.md</code></a></td>
+<td>the system volume (one per output, shared by every app, <code>volume.h</code>) and each output's ceilings, the loudest it plays, set in HARDWARE MIXER; what is still open</td>
+</tr>
+<tr>
+<td><span><code>sdk-style.md</code></span></td>
+<td>an app's own look: the style (colors, fonts, sizes; <code>style.h</code>, an app's <code>"style"</code> block), and a proposal for the shared parts the widgets draw</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="project">Project</h3>
+<ul>
+<li><span>Roadmap</span></li>
+<li>Architecture decisions, starting with
+  <span>recording them</span></li>
+<li><span>Conventions</span>: how the code is named and laid out, and
+  what <code>test_conventions</code> checks</li>
+<li><span>File versioning</span>: RFC, not built. A format version
+  on every config file, and one reader and writer that upgrade older files
+  and never read or overwrite newer ones (#167)</li>
+<li><span>Release process</span>, with the version policy,
+  and the <span>changelog</span></li>
+<li><span>Contributing</span> · <span>Governance</span> ·
+  <span>Security</span> · <span>Code of Conduct</span> ·
+  <span>Support</span> · <span>AI use policy</span></li>
+</ul>
+    <p class="foot"><code>README.md</code> · changed 2026-12-24</p>
   </main>
 </div>
 

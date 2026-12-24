@@ -8,15 +8,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;600&amp;family=Silkscreen&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="../assets/style.css">
 </head>
-<body data-root="../../">
+<body data-root="../">
 <a class="skip" href="#main">Skip to the page</a>
 
 <header class="bar">
   <div class="bar-in">
-    <a class="brand" href="../../index.html">sndstation <span>docs</span></a>
-    <form class="search" action="../../search.html" role="search">
+    <a class="brand" href="../index.html">sndstation <span>docs</span></a>
+    <form class="search" action="../search.html" role="search">
       <label class="sr-only" for="q">Search the docs</label>
       <input id="q" name="q" type="search" placeholder="Search the docs" autocomplete="off"
              spellcheck="false" aria-controls="search-panel" aria-expanded="false" aria-autocomplete="list">
@@ -29,18 +29,15 @@
 
 <div class="layout">
   <nav class="side" aria-label="Pages">
-<div class="side-group"><ul><li><a href="../../index.html">Home</a></li></ul></div>
-<div class="side-group"><span class="group">Users</span><ul><li><a href="../../users/identify-your-unit.html">Identifying your unit</a></li><li><a href="../../users/peripherals.html">Peripherals: what works on your unit</a></li></ul></div>
-<div class="side-group"><span class="group">Getting started</span><ul><li><a href="getting-started/images.html">Getting an image, and going back</a></li><li><a href="getting-started/installation.html">Installation</a></li><li><a href="getting-started/quickstart.html">Quickstart</a></li></ul></div>
-<div class="side-group"><span class="group">Hardware</span><ul><li><a href="hardware/supported.html">Supported hardware</a></li><li><a href="hardware/known-issues.html">Known issues</a></li><li><a href="hardware/reporting.html">Reporting a hardware result</a></li></ul></div>
-<div class="side-group"><span class="group">Subsystems</span><ul><li><a href="usb-networking.html" aria-current="page">USB networking</a></li><li><a href="launcher.html">The sndstation launcher and session</a></li><li><a href="updates.html">Software packages</a></li><li><a href="rt-bench.html">--rt-bench: measuring the audio thread&#x27;s headroom</a></li><li><a href="audio-page.html">Audio: one model, one decision-maker, a page that shows it</a></li><li><a href="audio-stack.html">The audio stack</a></li><li><a href="audio-device.html">The audio device layer: the mixer, the test signals, the buffer and the card</a></li><li><a href="gamepad-layout.html">Gamepad names, prints and layout</a></li><li><a href="unit-identity.html">Which unit this is</a></li><li><a href="stick-leds.html">The lights around the analog sticks</a></li><li><a href="device-events.html">Device events</a></li><li><a href="midi.html">MIDI devices</a></li><li><a href="audio-levels.html">Audio levels: the system volume and the maximums</a></li></ul></div>
-<div class="side-group"><span class="group">Project</span><ul><li><a href="../SECURITY.html">Security policy</a></li><li><a href="../CODE_OF_CONDUCT.html">Code of Conduct</a></li><li><a href="../SUPPORT.html">Support</a></li><li><a href="../.github/ISSUE_TEMPLATE/hardware-report.yml.html">hardware-report.yml</a></li></ul></div>
+<div class="side-group"><ul><li><a href="../index.html">Home</a></li></ul></div>
+<div class="side-group"><span class="group">Users</span><ul><li><a href="supported-hardware.html">Supported hardware</a></li><li><a href="identify-your-unit.html">Identifying your unit</a></li><li><a href="getting-an-image.html">Getting an image, and going back</a></li><li><a href="installation.html">Installation</a></li><li><a href="usb-networking.html" aria-current="page">USB networking</a></li><li><a href="launcher.html">The sndstation launcher and session</a></li><li><a href="peripherals.html">Peripherals: what works on your unit</a></li><li><a href="known-issues.html">Known issues</a></li><li><a href="reporting-hardware.html">Reporting a hardware result</a></li><li><a href="software-packages.html">Software Updates</a></li></ul></div>
+<div class="side-group"><span class="group">Developers</span><ul><li><a href="../developers/quickstart.html">Quickstart</a></li><li><a href="../developers/sdk-package.html">Getting started with the sndstation SDK</a></li><li><a href="../developers/reference/sndstationd.html">sndstationd</a></li><li><a href="../developers/reference/power-settings.html">Power settings</a></li><li><a href="../developers/platform/audio-page.html">Audio: one model, one decision-maker, a page that shows it</a></li><li><a href="../developers/platform/audio-stack.html">The audio stack</a></li><li><a href="../developers/platform/audio-device.html">The audio device layer: the mixer, the test signals, the buffer and the card</a></li><li><a href="../developers/platform/gamepad-layout.html">Gamepad names, prints and layout</a></li><li><a href="../developers/platform/unit-identity.html">Which unit this is</a></li><li><a href="../developers/platform/stick-leds.html">The lights around the analog sticks</a></li><li><a href="../developers/platform/rt-bench.html">sndstation-rtbench: measuring the audio thread&#x27;s headroom</a></li><li><a href="../developers/platform/daemon-for-apps.html">Writing an app that works with sndstationd</a></li><li><a href="../developers/platform/device-events.html">Device events</a></li><li><a href="../developers/platform/midi.html">MIDI devices</a></li><li><a href="../developers/platform/audio-levels.html">Audio levels: the system volume and the maximums</a></li></ul></div>
 <div class="side-group"><span class="group">Device guide</span><ul><li><a href="https://sndstation.github.io/devices/">Handheld Power Rankings</a></li></ul></div>
   </nav>
   <main id="main" class="prose">
-    <p class="crumb"><a href="../../index.html">Docs</a> / Subsystems</p>
+    <p class="crumb"><a href="../index.html">Docs</a> / Users</p>
 <h1 id="usb-networking">USB networking</h1>
-<p><strong>Part of the sndstation design.</strong> Built and shipping: <code>tools/sndstation-netctl</code>
+<p><strong>Note:</strong> USB networking is built and shipping: <code>tools/sndstation-netctl</code>
 (<code>usb-*</code> commands), the launcher's SETTINGS → Network → USB networking page
 (<code>launcher/settings.cpp</code>, <code>launcher/netctl.cpp</code>), and
 <code>system/sndstation-usbnet.service</code>. The page's own behavior is in
@@ -50,7 +47,7 @@
 plugged into, or several units on one USB hub. On a hub, one unit is the
 host and the others plug into it, directly or through the hub. Units on it
 reach each other at fixed or handed-out addresses, so an app on one can talk
-to an app on another (ssh, a game's TCP connection, anything IP).</p>
+to an app on another (SSH, a game's TCP connection, anything IP).</p>
 <h2 id="the-three-modes">The three modes</h2>
 <div class="table"><table>
 <thead>
@@ -63,19 +60,19 @@ to an app on another (ssh, a game's TCP connection, anything IP).</p>
 </thead>
 <tbody>
 <tr>
-<td>Connected to my PC</td>
+<td><strong>Connected to my PC</strong></td>
 <td>a USB Ethernet device</td>
 <td><code>10.55.0.1</code></td>
 <td>to the computer</td>
 </tr>
 <tr>
-<td>Connected to a hub</td>
+<td><strong>Connected to a hub</strong></td>
 <td>a USB Ethernet device</td>
 <td>from the host, <code>10.56.0.x</code></td>
 <td>no, it asks</td>
 </tr>
 <tr>
-<td>As a host</td>
+<td><strong>As a host</strong></td>
 <td>a USB host with a bridge</td>
 <td><code>10.56.0.1</code></td>
 <td><code>10.56.0.10</code>–<code>254</code></td>
@@ -87,13 +84,40 @@ after a power-on unless <strong>Remember network settings</strong> is on.</p>
 <p><strong>No mode hands out a route or DNS.</strong> Each one reaches the others; nobody's
 own traffic goes through a unit. A wired default route outranks Wi-Fi, so
 one handed out here would quietly take over a laptop's internet. Hub mode
-refuses a route and DNS from whatever answers it, for the same reason.</p>
+refuses a route and DNS from whatever answers it, for the same reason. To
+give a unit the internet through the computer anyway, see
+<a href="#internet-through-the-computer">Internet through the computer</a>.</p>
 <h3 id="connected-to-my-pc">Connected to my PC</h3>
 <p>The port becomes a USB Ethernet gadget with one CDC NCM function (Windows 10
 and later, macOS and Linux drive it with no extra driver; CDC ECM on a kernel
 without NCM). NetworkManager's shared mode runs dnsmasq and gives the
-computer an address. Without dnsmasq in the image, give the computer
-<code>10.55.0.2/24</code> by hand. <code>ssh sst@10.55.0.1</code> reaches the unit once SSH is on.</p>
+computer an address. Without dnsmasq in the image, the computer needs
+<code>10.55.0.2/24</code> set by hand. <code>ssh sndy@10.55.0.1</code> reaches the unit once SSH
+is on. The release images' password is <code>4</code>, which is public, and SSH is on
+in them from the start: change the password with <code>passwd</code> first
+(<a href="launcher.html#ssh-off-unless-turned-on-here">launcher.md</a>).</p>
+<h3 id="internet-through-the-computer">Internet through the computer</h3>
+<p>A unit with no Wi-Fi (an RG28XX, say) still needs the internet for its
+first update. USB networking does not give it a way out by itself, since
+no mode hands out a route or DNS (above). The person sets one up on both
+ends, by hand, in <strong>Connected to my PC</strong>. Nobody has tried these steps on a
+unit yet (TODO(#344)). A USB Wi-Fi or Ethernet adapter on the unit is the simpler
+route where the unit has a host port to spare.</p>
+<p>On a Linux computer, with the computer at <code>10.55.0.2/24</code> (where the unit
+handed it another address, that one takes its place below), forwarding and
+NAT go on toward the interface that has the internet (<code>wlan0</code> here):</p>
+<pre><code class="language-sh">sudo sysctl -w net.ipv4.ip_forward=1
+sudo iptables -t nat -A POSTROUTING -s 10.55.0.0/24 -o wlan0 -j MASQUERADE
+</code></pre>
+<p>Then, over SSH, give the unit's USB connection a gateway and a DNS server:</p>
+<pre><code class="language-sh">sudo nmcli connection modify sndstation-usb ipv4.gateway 10.55.0.2 ipv4.dns 1.1.1.1
+sudo nmcli connection up sndstation-usb
+</code></pre>
+<p>The helper makes that connection with <code>save no</code>, so the next restart, or
+turning the mode off, takes this away. macOS Internet Sharing and Windows Internet
+Connection Sharing give the computer an address of their own on the link
+(<code>192.168.2.1</code> and <code>192.168.137.1</code>), which does not match the unit's fixed
+<code>10.55.0.1</code>; their steps are part of TODO(#344).</p>
 <h3 id="connected-to-a-hub">Connected to a hub</h3>
 <p>The same gadget, but the unit asks for an address and keeps asking: with no
 cable in yet, with no host answering, after an unplug, after the host
@@ -108,7 +132,7 @@ that appears on it (drivers <code>cdc_ether</code>, <code>cdc_ncm</code>, <code>
 ones already plugged in when host mode starts, and hands out addresses. The
 page counts the links on the bridge as <em>joined</em>.</p>
 <p><strong>Any</strong> USB Ethernet joins, not only other units: a USB Ethernet adapter, a
-phone's USB tethering, or a unit left in "connected to my PC". While host mode
+phone's USB tethering, or a unit left in <strong>Connected to my PC</strong>. While host mode
 is on, an adapter on this unit is part of the bridge, not a network of its
 own.</p>
 <h2 id="remembering">Remembering</h2>
@@ -211,9 +235,9 @@ connection autoconnect, so it comes up whenever a host answers.</p>
 <li><strong>Nothing on the host side at all</strong> (<code>lsusb</code> shows nothing, the hub's port
   reads <code>not attached</code> in <code>/sys/bus/usb/devices/&lt;hub&gt;/&lt;hub&gt;-port*/state</code>):
   the cable or the port, or, on RK3326, the overlay above.</li>
-<li><strong>The link is there but no address:</strong> ping every IPv6 node on it,
-  <code>ping -6 ff02::1%br-usb</code> on the host, to see who is on it with no IPv4 at
-  all, then ssh to the answer.</li>
+<li><strong>The link is there but no address:</strong> pinging every IPv6 node on
+  it, <code>ping -6 ff02::1%br-usb</code> on the host, shows who is on it with no IPv4
+  at all, and you can then reach the answer over SSH.</li>
 <li><strong>Who has joined, by name:</strong> <code>ip link show master br-usb</code>, and the leases
   in <code>/var/lib/NetworkManager/dnsmasq-br-usb.leases</code>.</li>
 </ul>
@@ -223,11 +247,11 @@ connection autoconnect, so it comes up whenever a host answers.</p>
   NAT rules also need nftables expressions these kernels lack).</li>
 <li>Showing an address on the page for a gadget the launcher did not make.</li>
 </ul>
-    <p class="foot">From <code>docs/usb-networking.md</code> in sndstation/sndstation, at 3d5c5ed. That repository is private for now.</p>
+    <p class="foot"><code>users/usb-networking.md</code> · changed 2026-12-12</p>
   </main>
 </div>
 
-<script src="../../search-index.js" defer></script>
-<script src="../../assets/search.js" defer></script>
+<script src="../search-index.js" defer></script>
+<script src="../assets/search.js" defer></script>
 </body>
 </html>

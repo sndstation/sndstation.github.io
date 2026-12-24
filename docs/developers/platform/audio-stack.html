@@ -30,15 +30,12 @@
 <div class="layout">
   <nav class="side" aria-label="Pages">
 <div class="side-group"><ul><li><a href="../../index.html">Home</a></li></ul></div>
-<div class="side-group"><span class="group">Users</span><ul><li><a href="../../users/identify-your-unit.html">Identifying your unit</a></li><li><a href="../../users/peripherals.html">Peripherals: what works on your unit</a></li></ul></div>
-<div class="side-group"><span class="group">Getting started</span><ul><li><a href="getting-started/images.html">Getting an image, and going back</a></li><li><a href="getting-started/installation.html">Installation</a></li><li><a href="getting-started/quickstart.html">Quickstart</a></li></ul></div>
-<div class="side-group"><span class="group">Hardware</span><ul><li><a href="hardware/supported.html">Supported hardware</a></li><li><a href="hardware/known-issues.html">Known issues</a></li><li><a href="hardware/reporting.html">Reporting a hardware result</a></li></ul></div>
-<div class="side-group"><span class="group">Subsystems</span><ul><li><a href="usb-networking.html">USB networking</a></li><li><a href="launcher.html">The sndstation launcher and session</a></li><li><a href="updates.html">Software packages</a></li><li><a href="rt-bench.html">--rt-bench: measuring the audio thread&#x27;s headroom</a></li><li><a href="audio-page.html">Audio: one model, one decision-maker, a page that shows it</a></li><li><a href="audio-stack.html" aria-current="page">The audio stack</a></li><li><a href="audio-device.html">The audio device layer: the mixer, the test signals, the buffer and the card</a></li><li><a href="gamepad-layout.html">Gamepad names, prints and layout</a></li><li><a href="unit-identity.html">Which unit this is</a></li><li><a href="stick-leds.html">The lights around the analog sticks</a></li><li><a href="device-events.html">Device events</a></li><li><a href="midi.html">MIDI devices</a></li><li><a href="audio-levels.html">Audio levels: the system volume and the maximums</a></li></ul></div>
-<div class="side-group"><span class="group">Project</span><ul><li><a href="../SECURITY.html">Security policy</a></li><li><a href="../CODE_OF_CONDUCT.html">Code of Conduct</a></li><li><a href="../SUPPORT.html">Support</a></li><li><a href="../.github/ISSUE_TEMPLATE/hardware-report.yml.html">hardware-report.yml</a></li></ul></div>
+<div class="side-group"><span class="group">Users</span><ul><li><a href="../../users/supported-hardware.html">Supported hardware</a></li><li><a href="../../users/identify-your-unit.html">Identifying your unit</a></li><li><a href="../../users/getting-an-image.html">Getting an image, and going back</a></li><li><a href="../../users/installation.html">Installation</a></li><li><a href="../../users/usb-networking.html">USB networking</a></li><li><a href="../../users/launcher.html">The sndstation launcher and session</a></li><li><a href="../../users/peripherals.html">Peripherals: what works on your unit</a></li><li><a href="../../users/known-issues.html">Known issues</a></li><li><a href="../../users/reporting-hardware.html">Reporting a hardware result</a></li><li><a href="../../users/software-packages.html">Software Updates</a></li></ul></div>
+<div class="side-group"><span class="group">Developers</span><ul><li><a href="../quickstart.html">Quickstart</a></li><li><a href="../sdk-package.html">Getting started with the sndstation SDK</a></li><li><a href="../reference/sndstationd.html">sndstationd</a></li><li><a href="../reference/power-settings.html">Power settings</a></li><li><a href="audio-page.html">Audio: one model, one decision-maker, a page that shows it</a></li><li><a href="audio-stack.html" aria-current="page">The audio stack</a></li><li><a href="audio-device.html">The audio device layer: the mixer, the test signals, the buffer and the card</a></li><li><a href="gamepad-layout.html">Gamepad names, prints and layout</a></li><li><a href="unit-identity.html">Which unit this is</a></li><li><a href="stick-leds.html">The lights around the analog sticks</a></li><li><a href="rt-bench.html">sndstation-rtbench: measuring the audio thread&#x27;s headroom</a></li><li><a href="daemon-for-apps.html">Writing an app that works with sndstationd</a></li><li><a href="device-events.html">Device events</a></li><li><a href="midi.html">MIDI devices</a></li><li><a href="audio-levels.html">Audio levels: the system volume and the maximums</a></li></ul></div>
 <div class="side-group"><span class="group">Device guide</span><ul><li><a href="https://sndstation.github.io/devices/">Handheld Power Rankings</a></li></ul></div>
   </nav>
   <main id="main" class="prose">
-    <p class="crumb"><a href="../../index.html">Docs</a> / Subsystems</p>
+    <p class="crumb"><a href="../../index.html">Docs</a> / Developers</p>
 <h1 id="the-audio-stack">The audio stack</h1>
 <p>How sound gets from a program to the speaker on a sndstation unit: who opens the device, who keeps
 it, and how it passes from the launcher to an app and back. This is the overview. The details are
@@ -58,12 +55,45 @@ are built in is the table at the end.</p>
    stream (<code>alsastream</code>). SDL may start its audio subsystem and list devices, but on Linux it
    never plays. SDL's own stream is for macOS and Windows development builds, and for tests that
    use its <code>disk</code> driver.</li>
-<li><strong>Open once, close rarely.</strong> Opening and closing a device is what pops. The owner opens at
-   start and closes only when it must (see "When the device is closed" below). Every open, close
+<li><strong>Opened once, closed rarely.</strong> Opening and closing a device is what pops. The owner opens at
+   start and closes only when it must (listed under "When the device is closed" below). Every open, close
    and reopen fades.</li>
-<li><strong>Leave nothing behind.</strong> A process that started with the device free hands it on free, and
+<li><strong>Nothing left behind.</strong> A process that started with the device free hands it on free, and
    hands on its environment as it found it (<code>AUDIODEV</code>, <code>SDL_AUDIODRIVER</code>).</li>
 </ol>
+<h2 id="why-alsa-alone">Why ALSA alone</h2>
+<p>The SDK plays on ALSA, and a sndstation image runs no sound server: no PipeWire, no PulseAudio,
+no JACK. The maintainers chose this after profiling, for three reasons:</p>
+<ol>
+<li><strong>Only one app runs at a time.</strong> The launcher hands the card to the app, and nothing else
+   plays, so there is nothing for a server to mix. Several instruments at once are meant to be
+   CLAP plugins in one app, sharing its stream, not programs sharing a server.</li>
+<li><strong>A server adds context switches.</strong> Every block would pass through another process on its way
+   to the card, for nothing.</li>
+<li><strong>Cache is scarce on an RK3326.</strong> Its Cortex-A35 cores share 256 KiB of L2 cache, and a
+   server's process and buffers compete with the app for it.</li>
+</ol>
+<p><strong>Installing a sound server yourself</strong> is a person's own choice, at their own risk. Debian has
+them a package away, but the project does not test them, and a fault behind one is not a
+sndstation bug. What then happens:</p>
+<ul>
+<li>A server's ALSA package puts its plugin in ALSA's configuration (in <code>/etc/alsa/conf.d</code>, say).
+  An <code>AudioOut</code> choosing its card automatically finds a system that configures ALSA, and plays
+  to <code>default</code>, through the server's plugin, rather than to the card. The log says
+  <code>this system configures ALSA: &lt;file&gt;</code>.</li>
+<li>A USB card, or a card named in <code>audio.device</code>, is still opened directly. If the server holds
+  that card, the open finds it busy.</li>
+<li>Nobody has measured yet how <code>alsastream</code> behaves behind a server (see The layers, below).</li>
+<li>Every server adds its own buffer to the latency the AUDIO page sets.</li>
+</ul>
+<p><strong>Bluetooth audio</strong> (A2DP) is a work in progress, tracked in
+<span>sndstation#339</span>. Until it lands, nothing in
+sndstation plays to a Bluetooth headset or speaker: there is no <code>bluez-alsa</code> and no server to give
+one an ALSA device, so a headset paired in <strong>SETTINGS</strong> → <strong>Network</strong> → <strong>Bluetooth</strong> plays
+nothing. ALSA itself has no Bluetooth audio. The maintainers have looked at two routes (December
+12, 2026). BlueALSA gives a headset an ALSA device. PipeWire with BlueZ is the main way to LE Audio
+on Linux, and PipeWire would come as a choice on the <strong>AUDIO</strong> page, not in place of ALSA.
+Bluetooth MIDI is separate, and the launcher sets it up (<a href="midi.html">midi.md</a>).</p>
 <h2 id="the-layers">The layers</h2>
 <pre><code>  your sound                 a synth, a sampler, a plugin, a test tone
       │  render(out, frames) on the audio thread
@@ -90,8 +120,8 @@ are built in is the table at the end.</p>
 <li>It applies the system volume, ramped.</li>
 <li>It keeps the callback's health: gaps, underruns and CPU.</li>
 <li>It follows a USB card that is plugged in or pulled.</li>
-<li><strong><code>alsastream</code></strong> is what plays. An <code>AudioOut</code> is handed the unit's settings (rate, period and
-  format, from the AUDIO page) and its realtime priority (<code>rt.h</code>). SDL is not on that path.</li>
+<li><strong><code>alsastream</code></strong> is what plays. An <code>AudioOut</code> is handed the unit's settings (rate and period
+  from the AUDIO page, format from <code>system.json</code>) and its realtime priority (<code>rt.h</code>). SDL is not on that path.</li>
 </ul>
 <p><strong>Now:</strong></p>
 <ul>
@@ -102,8 +132,8 @@ are built in is the table at the end.</p>
   <code>dmix</code>, a sound server's ALSA plugin). SDL's audio is started on its ALSA driver for the log's
   device list, whatever it would pick first (<a href="audio-device.html">audio-device.md</a> §3.0).</li>
 <li><strong>Not yet measured on a unit with a sound server</strong> (KNULLI) or a <code>dmix</code>: <code>alsastream</code> starts with
-  the whole buffer queued and blocks in <code>snd_pcm_writei</code>, as <code>aplay</code> does. Underruns (AUDIO →
-  Diagnostics) and latency through <code>default</code> against <code>SNDSTATION_AUDIO_STREAM=sdl</code> on the same
+  the whole buffer queued and blocks in <code>snd_pcm_writei</code>, as <code>aplay</code> does. Underruns (<strong>AUDIO</strong> →
+  <strong>Diagnostics</strong>) and latency through <code>default</code> against <code>SNDSTATION_AUDIO_STREAM=sdl</code> on the same
   unit settle it; if a server needs it, <code>default</code> alone gets a smaller start threshold.</li>
 </ul>
 <h2 id="opening">Opening</h2>
@@ -117,10 +147,10 @@ AudioOut out;
 out.open(set, &amp;render, &amp;rateChanged, this);           // opened paused
 out.start();                                          // fades in
 </code></pre>
-<p><code>loadSettings()</code> reads the platform's system.json and the unit's audio.json. The AUDIO page
+<p><code>loadSettings()</code> reads the platform's <code>system.json</code> and the unit's <code>audio.json</code>. The AUDIO page
 writes the latter, and every program on the unit opens with the same settings, so an app plays on
 the card, at the rate and period the user set up.</p>
-<p>With no device (a headless run with <code>--shots</code>, or nothing that opens), <code>open()</code> still succeeds,
+<p>With no device (a headless run with <code>sndstation-shots</code>, or nothing that opens), <code>open()</code> still succeeds,
 and the owner calls <code>out.pumpManual(dt)</code> from its own loop. Everything above the device keeps
 running and stays testable.</p>
 <h2 id="while-it-runs">While it runs</h2>
@@ -135,15 +165,15 @@ running and stays testable.</p>
 <tbody>
 <tr>
 <td><code>out.service()</code></td>
-<td>a USB card plugged in or pulled: the stream moves to the card the rules choose now, and the sources are told the new rate</td>
+<td>Moves the stream to the card the rules choose now when a USB card is plugged in or pulled, and tells the sources the new rate</td>
 </tr>
 <tr>
 <td><code>out.followJack()</code></td>
-<td>the headphone socket: the right output's volume and maximum</td>
+<td>Follows the headphone socket: sets the right output's route and volume (no maximum)</td>
 </tr>
 <tr>
 <td><code>out.pumpManual(dt)</code></td>
-<td>only with no device: renders the time that passed</td>
+<td>Renders the time that passed; used only with no device</td>
 </tr>
 </tbody>
 </table></div>
@@ -168,7 +198,7 @@ launcherAudio.mixer().detach(&amp;tone);   // fades out; returns once the audio 
 (<code>ownVolume()</code>): the AUDIO page plays past it while an output's maximum is judged. A source fades
 in when attached and out when detached, and <code>detach()</code> returns once the audio thread has let go,
 so the source may then be destroyed.</p>
-<p><strong>Now:</strong> the AUDIO page and the game are sources on the launcher's stream. Built alone (<code>--shots</code>,
+<p><strong>Now:</strong> the AUDIO page and the game are sources on the launcher's stream. Built alone (<code>sndstation-shots</code>,
 the tests), each has a stream of its own, opened and closed with it, as before.</p>
 <p>A CLAP plugin is played the same way. <code>ClapPlayer</code> opens no device and no MIDI ports:</p>
 <ul>
@@ -181,6 +211,91 @@ the tests), each has a stream of its own, opened and closed with it, as before.<
   A restart the plugin asks for is answered at its next block: silence while it is activated
   again on the main thread (<code>update()</code>).</li>
 </ul>
+<h2 id="recording">Recording</h2>
+<p>An app that records opens an input the way it opens the output: one <code>AudioIn</code> (<code>audioin.h</code>), its
+own, on alsa-lib.</p>
+<pre><code>  the card  →  ALSA  →  AudioIn           which card, its format to float, the built-in card's
+                           │               first channel, the fade-in, the levels
+                           │  BlockFn(data, frames, channels, rate, hostNs) on the capture thread
+                           ▼
+                        your recorder      a buffer, a file, a meter
+</code></pre>
+<ul>
+<li><strong>Which card</strong> is decided as the output's is, from <code>/proc/asound</code> (<code>audiocard::recordPlan</code>): a
+  USB card that records when one is plugged in, else the built-in card. <code>"builtin"</code> and a card's
+  id choose otherwise.</li>
+<li><strong>The built-in card is an input only when one of its controls captures</strong> (a microphone's gain,
+  an ADC's volume). <code>AudioIn::source()</code> reads its mixer to say so. The A100 codec of a TrimUI
+  Brick Pro has such controls, and so does an RK817. The H700's codec (H616, as a mainline kernel
+  names it) lists a capture device and has no ADC behind it, so an H700 unit has no input until a USB card that records is plugged in.</li>
+<li><strong>The built-in card is one channel</strong>, its first: a handheld's microphone is one capsule. A USB
+  card is every channel it has, named by <code>channelGroups()</code>.</li>
+<li><strong>The rate to ask for is the output's</strong> (<code>AudioOut::sampleRate()</code>). A codec whose two directions share
+  one clock runs both at one rate: the A100 codec holds the second stream to the first's. The
+  card may still run at another, and <code>rate()</code> says which.</li>
+<li><strong>The level is the card's</strong>: its capture controls, set by a person in <strong>SYSTEM LEVELS</strong> and held
+  by a calibrated board's preset (<a href="audio-levels.html">audio-levels.md</a>). There is no input volume
+  in software.</li>
+<li><strong>The input is open only while recording.</strong> While it is open on a one-clock codec, the output
+  cannot change its rate, and the microphone's bias and the ADC draw power. What is recorded
+  fades in over 5 ms from the open, so it never starts with a step.</li>
+</ul>
+<pre><code class="language-cpp">if (AudioIn::source().valid) showRecord();     // a RECORD control only where it can work
+
+AudioIn in;
+AudioIn::Settings s;
+s.rate = audioOut.sampleRate();
+in.open(s, [&amp;](const float* data, int frames, int channels, int rate, uint64_t hostNs) {
+    take.append(data, frames, channels);       // the capture thread: do not block
+});
+// ...
+in.close();
+</code></pre>
+<p>The capture thread is an ordinary one, reading periods of 1024 frames from a buffer of 4096. A
+period not read in time is a gap in the recording, counted by <code>overruns()</code>.</p>
+<p><strong>Now:</strong> <code>AudioIn</code> is built. The launcher's USB I/O view meters a USB card's inputs through the
+same reader (<code>InputMeter</code>). Checked on a TrimUI Brick Pro's microphone (a kernel with the
+distribution's a133 patch 0030) and on faked cards (<code>test_audioinput</code>). An RK817 unit's socket
+is not checked through <code>AudioIn</code> yet.</p>
+<p><strong>Not built:</strong> a setting for which card records (the unit's <code>plays_on</code> has no counterpart), an
+input row and a meter for the built-in card on the AUDIO page, and a Bluetooth headset's
+microphone.</p>
+<h3 id="hearing-the-input-audiomixmonitor">Hearing the input: audiomix::Monitor</h3>
+<p>An app that wants the input played through the output as it arrives, to
+play along or to hear what is recorded, does not open a second stream.
+<code>audiomix::Monitor</code> (<code>audiomix.h</code>) is a <code>Source</code> like any other: the app
+attaches it to its <code>Mixer</code> and hands it each block its <code>AudioIn</code> records.</p>
+<pre><code class="language-cpp">audiomix::Monitor monitor;
+in.open(s, [&amp;](const float* data, int frames, int channels, int rate, uint64_t hostNs) {
+    monitor.push(data, frames, channels, rate);   // and record data, if it records
+});
+mixer.attach(&amp;monitor);
+// ...
+mixer.detach(&amp;monitor);
+in.close();
+</code></pre>
+<p>One channel plays on both sides; of two or more, the first two play left
+and right. The system volume applies to it as to any source, and
+<code>setLevel()</code> sets its own gain.</p>
+<ul>
+<li><strong>It is late by what it keeps</strong>: one block of the input (the card's
+  period), and <code>margin()</code> on top, so the output always has the next block to
+  play. The margin is 5 ms by default (<code>setMargin()</code>); less is less delay and
+  more gaps.</li>
+<li><strong>The input's rate need not be the output's.</strong> <code>push()</code> brings each block
+  to the output's rate with straight lines between its frames (linear
+  resampling).</li>
+<li><strong>Two cards do not share a clock, and nothing follows the drift.</strong> When the
+  input runs slow, the monitor runs dry for a moment and fades out and in
+  again, so it is no click (<code>gaps()</code> counts them). When it runs fast, a
+  little is left out, faded the same way (<code>dropped()</code>). One codec recording
+  and playing on one clock does neither.</li>
+<li><strong>A speaker beside its microphone feeds back.</strong> The app decides when a
+  monitor is safe to offer, for instance with headphones in (<code>deviceevents.h</code>,
+  <code>audiounit.h</code>).</li>
+</ul>
+<p>The SDK features example has a page for it
+(<span><code>examples/features/pages/audioin.cpp</code></span>).</p>
 <h2 id="midi">MIDI</h2>
 <p>MIDI follows the same rule. The owner starts it (<code>midi::start()</code>), listens to the unit's inputs
 (<code>midi::listen()</code>), and stops it (<code>midi::stop()</code>) at the same moments it closes the audio device. A
@@ -232,7 +347,7 @@ There is never a launcher and an app at once, so the device always has exactly o
 <p>Nothing else closes it, and it is opened again at the end of each of these but the first two.</p>
 <h3 id="handing-over-to-an-app">Handing over to an app</h3>
 <ol>
-<li><strong>Fade out, then close</strong>, as every close does. The app opens a free card. Two processes can't
+<li><strong>The launcher's stream fades out, then closes</strong>, as every close does. The app opens a free card. Two processes can't
    share a card without a sound server, so the hand-over is a short fade rather than nothing.</li>
 <li><strong>MIDI stopped.</strong> The app opens the ports it wants.</li>
 <li><strong><code>AUDIODEV</code> as the launcher found it.</strong> An <code>AudioOut</code> writes <code>AUDIODEV</code> while it plays and
@@ -249,18 +364,24 @@ session starts the launcher afresh, and the launcher opens the device as at any 
 carried over, so a card that was plugged in while the app ran is the one the launcher opens.</p>
 <h2 id="writing-an-app">Writing an app</h2>
 <ul>
-<li><strong>Open one <code>AudioOut</code> at start, with <code>AudioOut::loadSettings()</code></strong>, and close it at exit. Don't
-  open a second one, and don't close and reopen it to change what plays: mix inside your own
-  render function.</li>
-<li><strong>Call <code>service()</code> and <code>followJack()</code> once a frame.</strong> Leave the volume to the system unless you
-  set <code>appVolume</code> and apply <code>volumeGain()</code> yourself.</li>
-<li><strong>Don't set <code>AUDIODEV</code>, and don't open devices through SDL.</strong> A user who sets <code>AUDIODEV</code> is
+<li><strong>An app opens one <code>AudioOut</code> at start, with <code>AudioOut::loadSettings()</code></strong>, and closes it at
+  exit. It never opens a second one, or closes and reopens it to change what plays; the mixing
+  happens inside its own render function.</li>
+<li><strong>An app calls <code>service()</code> and <code>followJack()</code> once a frame.</strong> The system handles the volume
+  unless the app sets <code>appVolume</code> and applies <code>volumeGain()</code> itself.</li>
+<li><strong>An app makes the volume keys work.</strong> The SDK applies the volume but does not read the keys
+  for an app. In the app, Vol+ and Vol− do nothing until it calls <code>stepVolume(+1)</code> and
+  <code>stepVolume(-1)</code> on its <code>AudioOut</code> when a person presses <code>pad::VolUp</code> and <code>pad::VolDown</code>
+  (<a href="audio-levels.html#the-volume-keys-in-an-app">audio-levels.md</a>).</li>
+<li><strong>An app never sets <code>AUDIODEV</code> or opens devices through SDL.</strong> A user who sets <code>AUDIODEV</code> is
   making a choice, and the SDK honors it.</li>
-<li><strong>With <code>SNDSTATION_SESSION=1</code>, quitting is going back.</strong> Close what you opened, and exit. The
-  session brings the launcher back.</li>
-<li><strong>Hosting plugins:</strong> load them with <code>ClapPlayer</code>, activate them at your stream's rate, and call
-  <code>process()</code> from your own audio thread, or attach them to an <code>audiomix::Mixer</code>. Point your MIDI
-  at them (they are <code>midi::Sink</code>s); never let them open a device.</li>
+<li><strong>To record, an app opens one <code>AudioIn</code></strong> when the recording starts, at the output's rate, and
+  closes it when it ends. An app offers the control only while <code>AudioIn::source()</code> is valid.</li>
+<li><strong>With <code>SNDSTATION_SESSION=1</code>, quitting is going back.</strong> An app closes what it opened and exits,
+  and the session brings the launcher back.</li>
+<li><strong>Hosting plugins:</strong> an app loads them with <code>ClapPlayer</code>, activates them at its stream's rate,
+  and calls <code>process()</code> from its own audio thread, or attaches them to an <code>audiomix::Mixer</code>. Its
+  MIDI points at them (they are <code>midi::Sink</code>s), and a plugin never opens a device.</li>
 </ul>
 <h2 id="rules-for-sdk-contributors">Rules for SDK contributors</h2>
 <ul>
@@ -276,11 +397,13 @@ carried over, so a card that was plugged in while the app ran is the one the lau
 <ul>
 <li><code>audio: driver 'alsa', N playback device(s)</code>: SDL's list, for diagnosis only.</li>
 <li><code>audio: ALSA device '&lt;pcm&gt;' (&lt;why&gt;)</code>: which device, and which rule chose it. <strong><code>(AUDIODEV, set
-  outside)</code> in an app started from the launcher means something leaked</strong>: report it.</li>
+  outside)</code> in an app started from the launcher means something leaked</strong>, and is worth a bug report.</li>
 <li><code>audio: &lt;rate&gt; Hz, &lt;frames&gt; frames, handed &lt;format&gt;</code>: what the device accepted.</li>
+<li><code>audio/in: &lt;name&gt;, &lt;card&gt; (&lt;why&gt;): &lt;rate&gt; Hz, &lt;n&gt; of &lt;m&gt; channel(s), &lt;format&gt;</code>: an app's
+  input, which rule chose its card, and what the card runs at.</li>
 </ul>
-<p>The stream's health (gaps, underruns, clips, CPU) is on AUDIO → Diagnostics. To check that
-nothing holds the card during the screensaver, run <code>fuser -v /dev/snd/*</code>.</p>
+<p>The stream's health (gaps, underruns, clips, CPU) is on <strong>AUDIO</strong> → <strong>Diagnostics</strong>. To check that
+nothing holds the card during the screensaver, <code>fuser -v /dev/snd/*</code> lists whatever does.</p>
 <p><code>SNDSTATION_AUDIO_STREAM=sdl</code> plays through SDL's stream on the same device, to compare the two: a
 developer's switch, and each open through it says so in the log, as does a build that plays through
 SDL's stream for any other reason (<code>audio: SDL's stream, not alsa-lib's: ...</code>).</p>
@@ -336,7 +459,12 @@ SDL's stream for any other reason (<code>audio: SDL's stream, not alsa-lib's: ..
 <td>—</td>
 </tr>
 <tr>
-<td>SETTINGS → POWER: the screensaver's kind and wait, Sleep after</td>
+<td>An app's input (<code>AudioIn</code>): a USB card that records, or the built-in card's microphone</td>
+<td>yes: checked on a TrimUI Brick Pro</td>
+<td>a setting for the card; an input row on the AUDIO page</td>
+</tr>
+<tr>
+<td><strong>SETTINGS</strong> → <strong>POWER</strong>: the screensaver's kind and wait, <strong>Sleep after</strong></td>
 <td>no</td>
 <td>1</td>
 </tr>
@@ -345,9 +473,14 @@ SDL's stream for any other reason (<code>audio: SDL's stream, not alsa-lib's: ..
 <td>—</td>
 <td>not planned: two processes need a sound server</td>
 </tr>
+<tr>
+<td>Bluetooth audio (A2DP)</td>
+<td>no</td>
+<td>in progress: <span>sndstation#339</span></td>
+</tr>
 </tbody>
 </table></div>
-    <p class="foot">From <code>docs/audio-stack.md</code> in sndstation/sndstation, at 3d5c5ed. That repository is private for now.</p>
+    <p class="foot"><code>developers/platform/audio-stack.md</code> · changed 2026-12-14</p>
   </main>
 </div>
 

@@ -30,20 +30,21 @@
 <div class="layout">
   <nav class="side" aria-label="Pages">
 <div class="side-group"><ul><li><a href="../../index.html">Home</a></li></ul></div>
-<div class="side-group"><span class="group">Users</span><ul><li><a href="../../users/identify-your-unit.html">Identifying your unit</a></li><li><a href="../../users/peripherals.html">Peripherals: what works on your unit</a></li></ul></div>
-<div class="side-group"><span class="group">Getting started</span><ul><li><a href="getting-started/images.html">Getting an image, and going back</a></li><li><a href="getting-started/installation.html">Installation</a></li><li><a href="getting-started/quickstart.html">Quickstart</a></li></ul></div>
-<div class="side-group"><span class="group">Hardware</span><ul><li><a href="hardware/supported.html">Supported hardware</a></li><li><a href="hardware/known-issues.html">Known issues</a></li><li><a href="hardware/reporting.html">Reporting a hardware result</a></li></ul></div>
-<div class="side-group"><span class="group">Subsystems</span><ul><li><a href="usb-networking.html">USB networking</a></li><li><a href="launcher.html">The sndstation launcher and session</a></li><li><a href="updates.html">Software packages</a></li><li><a href="rt-bench.html">--rt-bench: measuring the audio thread&#x27;s headroom</a></li><li><a href="audio-page.html">Audio: one model, one decision-maker, a page that shows it</a></li><li><a href="audio-stack.html">The audio stack</a></li><li><a href="audio-device.html">The audio device layer: the mixer, the test signals, the buffer and the card</a></li><li><a href="gamepad-layout.html" aria-current="page">Gamepad names, prints and layout</a></li><li><a href="unit-identity.html">Which unit this is</a></li><li><a href="stick-leds.html">The lights around the analog sticks</a></li><li><a href="device-events.html">Device events</a></li><li><a href="midi.html">MIDI devices</a></li><li><a href="audio-levels.html">Audio levels: the system volume and the maximums</a></li></ul></div>
-<div class="side-group"><span class="group">Project</span><ul><li><a href="../SECURITY.html">Security policy</a></li><li><a href="../CODE_OF_CONDUCT.html">Code of Conduct</a></li><li><a href="../SUPPORT.html">Support</a></li><li><a href="../.github/ISSUE_TEMPLATE/hardware-report.yml.html">hardware-report.yml</a></li></ul></div>
+<div class="side-group"><span class="group">Users</span><ul><li><a href="../../users/supported-hardware.html">Supported hardware</a></li><li><a href="../../users/identify-your-unit.html">Identifying your unit</a></li><li><a href="../../users/getting-an-image.html">Getting an image, and going back</a></li><li><a href="../../users/installation.html">Installation</a></li><li><a href="../../users/usb-networking.html">USB networking</a></li><li><a href="../../users/launcher.html">The sndstation launcher and session</a></li><li><a href="../../users/peripherals.html">Peripherals: what works on your unit</a></li><li><a href="../../users/known-issues.html">Known issues</a></li><li><a href="../../users/reporting-hardware.html">Reporting a hardware result</a></li><li><a href="../../users/software-packages.html">Software Updates</a></li></ul></div>
+<div class="side-group"><span class="group">Developers</span><ul><li><a href="../quickstart.html">Quickstart</a></li><li><a href="../sdk-package.html">Getting started with the sndstation SDK</a></li><li><a href="../reference/sndstationd.html">sndstationd</a></li><li><a href="../reference/power-settings.html">Power settings</a></li><li><a href="audio-page.html">Audio: one model, one decision-maker, a page that shows it</a></li><li><a href="audio-stack.html">The audio stack</a></li><li><a href="audio-device.html">The audio device layer: the mixer, the test signals, the buffer and the card</a></li><li><a href="gamepad-layout.html" aria-current="page">Gamepad names, prints and layout</a></li><li><a href="unit-identity.html">Which unit this is</a></li><li><a href="stick-leds.html">The lights around the analog sticks</a></li><li><a href="rt-bench.html">sndstation-rtbench: measuring the audio thread&#x27;s headroom</a></li><li><a href="daemon-for-apps.html">Writing an app that works with sndstationd</a></li><li><a href="device-events.html">Device events</a></li><li><a href="midi.html">MIDI devices</a></li><li><a href="audio-levels.html">Audio levels: the system volume and the maximums</a></li></ul></div>
 <div class="side-group"><span class="group">Device guide</span><ul><li><a href="https://sndstation.github.io/devices/">Handheld Power Rankings</a></li></ul></div>
   </nav>
   <main id="main" class="prose">
-    <p class="crumb"><a href="../../index.html">Docs</a> / Subsystems</p>
+    <p class="crumb"><a href="../../index.html">Docs</a> / Developers</p>
 <h1 id="gamepad-names-prints-and-layout">Gamepad names, prints and layout</h1>
 <p>Three things about every control on a pad: the one name the project uses
 for it, what is printed on it, and where it is. Built in the SDK, apart
 from choosing among several bodies that share one ID (below, "Which body
-this is").</p>
+this is"). The SDK reads the gamepad database (<code>gamepadmap::loadDatabase()</code>,
+which the window calls as it opens). Learning a pad and writing it back is
+the launcher's <strong>CONTROLS</strong> page, in
+<span><code>launcher/lib/padlearner.*</code></span>,
+and is not SDK.</p>
 <p>In the SDK (<code>pad.h</code>, <code>buttons.h</code>):</p>
 <div class="table"><table>
 <thead>
@@ -119,16 +120,48 @@ letters, and each letter <strong>means a position, whatever is printed there</st
 <p>The rest are named as they are: Up, Down, Left, Right (the d-pad), L1, L2,
 R1, R2, L3, R3 (the stick clicks), Start, Select, Menu, Vol+, Vol−, and the
 sticks LX, LY, RX, RY.</p>
+<p>On an Xbox pad, the triggers LT and RT are <strong>L2 and R2</strong>, and LB and RB
+are L1 and R1. A trigger is a button, not an axis. It goes down past one
+mark and up below a lower one, so a trigger at rest does not chatter. An
+app gets no reading of how far a person pulls it. That is how
+the database lists the Xbox 360 pad, the Xbox One pad and the PowerA Xbox
+Series X pad (<code>"axes": {"2": "KB_2", "5": "KB_3"}</code> in <code>gamepads.json</code>).</p>
+<p>On the TrimUI units (Brick, Brick Pro, Smart Pro), the logo button is
+<strong>Menu</strong>, ▶ (play) is <strong>Start</strong>, and ■ (stop) is <strong>Select</strong>. Some controls
+have no name at all, so the SDK drops them and an app never sees them
+through <code>pad::</code>:</p>
+<ul>
+<li>the TrimUI Brick's two middle buttons (Fn1 and Fn2);</li>
+<li>the TrimUI Brick Pro's home button and its slider.</li>
+</ul>
+<p>They are in no map in <code>gamepads.json</code>, and <code>pad::Button</code> has nothing for
+them. An app that wants them can read SDL's joystick directly, and works
+only on that unit. Whether they get names is
+TODO(<span>sndstation#378</span>).</p>
 <p>So "A" in a doc is the East button on every pad, including an Xbox pad
 that prints A on the South one and a unit that prints something else
 entirely. A doc that tells a person what to press names the position the
 first time: "A (East)".</p>
 <p>This is a name, not a print. <strong>What the screen shows is the print.</strong></p>
+<h3 id="power">POWER</h3>
+<p>The unit's power key has a name, POWER (<code>pad::Power</code>), and it is not a pad
+button. No pad's SDL button is mapped to it, and the gamepad database never
+delivers it. It comes from one place: sndstationd, which has the key. And it
+comes only after the app has called <code>pad::takePowerKey()</code>: from then on a
+tap of the key reaches the app as a press and a release of <code>pad::Power</code>, as a
+tap of the logo button does for Menu, and the app draws its own menu. The SDK
+draws none. An app that never calls it never sees <code>pad::Power</code>, and a tap of
+the key puts the unit to sleep. With no sndstationd (a desk), no tap comes.
+(<span><code>pad.h</code></span>
+has the contract.)</p>
+<p><code>Power</code> sits before <code>pad::COUNT</code>, so <code>COUNT</code> is one larger than it was: a
+table an app sizes by it has one more slot, and a bit mask of every button
+has one more bit.</p>
 <h2 id="prints-what-is-on-the-button">Prints: what is on the button</h2>
 <p>Each control in a layout (below) can say what is printed on or next to
 it, exactly as written, in UTF-8: <code>"A"</code>, <code>"✕"</code>, <code>"△"</code>, <code>"SELECT"</code>, <code>"−"</code>,
 <code>"☰"</code>, <code>"TL"</code>. It cannot give the print's color: <code>Control</code> has no field
-for one (see Open). A control with nothing printed has <code>""</code>.</p>
+for one (listed under Open). A control with nothing printed has <code>""</code>.</p>
 <p><code>pad::label(b)</code> returns the print when the unit's layout is known, and
 the standard name otherwise. The launcher and every app that asks the
 SDK show the right print with no change of their own. An app that
@@ -215,7 +248,7 @@ Measured from photos of each side, scaled to its 130 mm height:</p>
   not assume one.</li>
 <li><strong>A device with no layout</strong> has no geometry: its prints are its SDL
   family's, as above, or the standard names.</li>
-<li><strong>A user's own <code>gamepads.json</code></strong> (the one the CONTROLS mapper writes)
+<li><strong>A user's own <code>gamepads.json</code></strong> (the one the <strong>CONTROLS</strong> mapper writes)
   replaces the shipped file, and one saved before layouts existed has
   none. So the shipped file's layouts are always read too: a device whose
   entry has no <code>"layout"</code> takes the shipped entry's, and a layout name is
@@ -225,18 +258,26 @@ Measured from photos of each side, scaled to its 130 mm height:</p>
 whether Select is close enough to the face buttons that it gets pressed
 by accident, and leave it out of a modifier on such a body.</p>
 <h2 id="which-body-this-is">Which body this is</h2>
-<p>An external pad is its device entry: vid, pid and name.</p>
+<p>An external pad is its device entry: vid, pid and name. An entry names
+the ids, the name, or both. Both is for one device that is several pads:
+a Wii Remote keeps its ids whatever is plugged into it, and SDL's driver
+names that (<code>Nintendo Wii Remote</code>, <code>Nintendo Wii Remote with Nunchuk</code>), so
+the remote alone and with its nunchuk each have their own entry, held a
+different way. An entry with both wins over one with either. It matches
+only a remote that SDL named: the kernel's driver calls the remote
+<code>Nintendo Wii Remote</code> too, numbers its buttons differently, and gets the
+entries that name its ids alone.</p>
 <p>The built-in controls belong to the unit, and one ID does not always mean
 one body: clones share USB IDs and a device tree, and differ in prints
 and placement. Where that is known, the device entry lists the
-candidates, <code>"layout": ["r36s-a", "r36s-b"]</code>. CONTROLS asks once, with a
+candidates, <code>"layout": ["r36s-a", "r36s-b"]</code>. <strong>CONTROLS</strong> asks once, with a
 drawing of each, and keeps the choice for this unit (<code>unit-identity.md</code>),
 as the audio profile is kept.</p>
 <p><strong>Not built yet:</strong> the list is read, and its first layout is used (the
-log says so). The CONTROLS question is still to come.</p>
+log says so). The <strong>CONTROLS</strong> question is still to come.</p>
 <h2 id="clap">CLAP</h2>
 <p>The fields are those of an element in the embedded-hardware draft
-(<code>clap_extensions/embedded-hardware.h</code>, <code>clap.embedded-hardware/1</code>), so a
+(<code>clap/ext/draft/embedded-hardware.h</code>, <code>clap.embedded-hardware/2</code>), so a
 host fills the draft straight from the layout (not done yet: the host
 still reports one panel with no geometry):</p>
 <div class="table"><table>
@@ -291,20 +332,21 @@ still reports one panel with no geometry):</p>
 </table></div>
 <p>The draft places panels on "the device's front" only. It has no word for
 the back or an edge, and the XU-10 has controls on both: a point to
-raise with the draft. The headphone socket is the draft's two-position SWITCH.</p>
+raise with the draft. The headphone socket is the draft's two-position <code>SWITCH</code>.</p>
 <h2 id="open">Open</h2>
 <ul>
-<li>Which unit families need the per-unit choice, and the CONTROLS question
+<li>Which unit families need the per-unit choice, and the <strong>CONTROLS</strong> question
   that makes it.</li>
 <li>The CLAP host describing the device from the layout.</li>
 <li>Layouts for the other units: so far the XU-10 (measured), the
-  PlayStation Classic controller (✕ ○ □ △, placed from its size), and an
-  Xbox pad's prints (the PowerA).</li>
+  TrimUI Smart Pro (placed from the maker's photo), the PlayStation
+  Classic controller (✕ ○ □ △, placed from its size), and an Xbox pad's
+  prints (the PowerA).</li>
 <li>A print's color (the PlayStation symbols' green, red, blue and pink):
   not in the format. <code>Control</code> has no color field, so there is nowhere
   for one to go yet.</li>
 </ul>
-    <p class="foot">From <code>docs/gamepad-layout.md</code> in sndstation/sndstation, at 3d5c5ed. That repository is private for now.</p>
+    <p class="foot"><code>developers/platform/gamepad-layout.md</code> · changed 2026-12-14</p>
   </main>
 </div>
 

@@ -139,3 +139,9 @@ mark { background: var(--mark); color: var(--onmark); border-radius: 2px; paddin
 .prose .listing a { display: grid; gap: 2px; padding: 10px 12px; border: 0; color: var(--text); }
 .prose .listing a:hover { background: var(--panel); box-shadow: inset 3px 0 0 var(--accent); }
 .prose .listing span { color: var(--muted); font-size: 14px; }
+
+/* A vendor's mark (vendors/README.md) is one colour on transparent, white
+   as the launcher's dark theme draws it. On the light theme it is inverted,
+   as the launcher draws it in the text colour. */
+.vendor-mark { width: 32px; height: 32px; vertical-align: middle; border: 0; }
+@media (prefers-color-scheme: light) { .vendor-mark { filter: invert(1); } }

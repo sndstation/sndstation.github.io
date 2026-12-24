@@ -30,15 +30,12 @@
 <div class="layout">
   <nav class="side" aria-label="Pages">
 <div class="side-group"><ul><li><a href="../../index.html">Home</a></li></ul></div>
-<div class="side-group"><span class="group">Users</span><ul><li><a href="../../users/identify-your-unit.html">Identifying your unit</a></li><li><a href="../../users/peripherals.html">Peripherals: what works on your unit</a></li></ul></div>
-<div class="side-group"><span class="group">Getting started</span><ul><li><a href="getting-started/images.html">Getting an image, and going back</a></li><li><a href="getting-started/installation.html">Installation</a></li><li><a href="getting-started/quickstart.html">Quickstart</a></li></ul></div>
-<div class="side-group"><span class="group">Hardware</span><ul><li><a href="hardware/supported.html">Supported hardware</a></li><li><a href="hardware/known-issues.html">Known issues</a></li><li><a href="hardware/reporting.html">Reporting a hardware result</a></li></ul></div>
-<div class="side-group"><span class="group">Subsystems</span><ul><li><a href="usb-networking.html">USB networking</a></li><li><a href="launcher.html">The sndstation launcher and session</a></li><li><a href="updates.html">Software packages</a></li><li><a href="rt-bench.html">--rt-bench: measuring the audio thread&#x27;s headroom</a></li><li><a href="audio-page.html">Audio: one model, one decision-maker, a page that shows it</a></li><li><a href="audio-stack.html">The audio stack</a></li><li><a href="audio-device.html">The audio device layer: the mixer, the test signals, the buffer and the card</a></li><li><a href="gamepad-layout.html">Gamepad names, prints and layout</a></li><li><a href="unit-identity.html">Which unit this is</a></li><li><a href="stick-leds.html">The lights around the analog sticks</a></li><li><a href="device-events.html" aria-current="page">Device events</a></li><li><a href="midi.html">MIDI devices</a></li><li><a href="audio-levels.html">Audio levels: the system volume and the maximums</a></li></ul></div>
-<div class="side-group"><span class="group">Project</span><ul><li><a href="../SECURITY.html">Security policy</a></li><li><a href="../CODE_OF_CONDUCT.html">Code of Conduct</a></li><li><a href="../SUPPORT.html">Support</a></li><li><a href="../.github/ISSUE_TEMPLATE/hardware-report.yml.html">hardware-report.yml</a></li></ul></div>
+<div class="side-group"><span class="group">Users</span><ul><li><a href="../../users/supported-hardware.html">Supported hardware</a></li><li><a href="../../users/identify-your-unit.html">Identifying your unit</a></li><li><a href="../../users/getting-an-image.html">Getting an image, and going back</a></li><li><a href="../../users/installation.html">Installation</a></li><li><a href="../../users/usb-networking.html">USB networking</a></li><li><a href="../../users/launcher.html">The sndstation launcher and session</a></li><li><a href="../../users/peripherals.html">Peripherals: what works on your unit</a></li><li><a href="../../users/known-issues.html">Known issues</a></li><li><a href="../../users/reporting-hardware.html">Reporting a hardware result</a></li><li><a href="../../users/software-packages.html">Software Updates</a></li></ul></div>
+<div class="side-group"><span class="group">Developers</span><ul><li><a href="../quickstart.html">Quickstart</a></li><li><a href="../sdk-package.html">Getting started with the sndstation SDK</a></li><li><a href="../reference/sndstationd.html">sndstationd</a></li><li><a href="../reference/power-settings.html">Power settings</a></li><li><a href="audio-page.html">Audio: one model, one decision-maker, a page that shows it</a></li><li><a href="audio-stack.html">The audio stack</a></li><li><a href="audio-device.html">The audio device layer: the mixer, the test signals, the buffer and the card</a></li><li><a href="gamepad-layout.html">Gamepad names, prints and layout</a></li><li><a href="unit-identity.html">Which unit this is</a></li><li><a href="stick-leds.html">The lights around the analog sticks</a></li><li><a href="rt-bench.html">sndstation-rtbench: measuring the audio thread&#x27;s headroom</a></li><li><a href="daemon-for-apps.html">Writing an app that works with sndstationd</a></li><li><a href="device-events.html" aria-current="page">Device events</a></li><li><a href="midi.html">MIDI devices</a></li><li><a href="audio-levels.html">Audio levels: the system volume and the maximums</a></li></ul></div>
 <div class="side-group"><span class="group">Device guide</span><ul><li><a href="https://sndstation.github.io/devices/">Handheld Power Rankings</a></li></ul></div>
   </nav>
   <main id="main" class="prose">
-    <p class="crumb"><a href="../../index.html">Docs</a> / Subsystems</p>
+    <p class="crumb"><a href="../../index.html">Docs</a> / Developers</p>
 <h1 id="device-events">Device events</h1>
 <p><code>&lt;sndstation/deviceevents.h&gt;</code> reports what the unit's body says about
 itself: a clamshell's lid, the headphone and line-out sockets, a
@@ -63,7 +60,7 @@ for (const sndstation::DeviceEvent&amp; e : dev.poll()) {
 whose state differs from the last call. A switch that flips and flips back
 within one call is no change: the app only learns where it ended up.
 <code>on(Switch)</code> is the state now. A switch carried by two nodes counts as on
-while either holds it. <code>timestamp_ns</code> is CLOCK_MONOTONIC, which does not
+while either holds it. <code>timestamp_ns</code> is <code>CLOCK_MONOTONIC</code>, which does not
 advance across a system suspend.</p>
 <p>The open itself is not news: <code>poll()</code> reports changes from then on. A node
 that arrives later by hotplug is news, and its switches that are on are
@@ -146,7 +143,7 @@ measured, and <code>scanned()</code> lists it as <code>not configured</code>. Th
 empty: the SP on the sndstation rootfs runs a mainline kernel, and its lid
 is evdev <code>gpio-keys-lid</code> (value 1 = closed), with no hallkey at all.</p>
 <p><code>hallkeyFromProfile()</code> is that lookup through <code>appcfg::platform</code>.
-<code>hallkeyFor(json, board, unit)</code> is the same thing on a file already read.</p>
+<code>hallkeyForText(text, board, unit)</code> is the same thing on a file's text, already read.</p>
 <h2 id="motion-the-accelerometer-the-gyro-and-which-edge-is-up">Motion: the accelerometer, the gyro, and which edge is up</h2>
 <p>Motion is the second kind of source. It is read as state, not reported as
 events: an accelerometer changes every frame, and the app wants the latest
@@ -185,8 +182,8 @@ RG Rotate reports its rotation hasn't been looked at. The test hook is
 <code>addIio(dir)</code>, which the test points at a fake IIO tree.</p>
 <h2 id="the-lid-policy-what-closing-the-lid-does">The lid policy: what closing the lid does</h2>
 <p>What a shut lid does is the platform's setting, shared by every app on the
-unit, in <code>system.json</code>:</p>
-<pre><code class="language-json">&quot;system&quot;: { &quot;lid&quot;: &quot;suspend&quot; }
+unit, in <code>system.json</code>'s <code>"power"</code> section (SETTINGS → Power → Lid closed):</p>
+<pre><code class="language-json">&quot;power&quot;: { &quot;lid&quot;: &quot;sleep&quot; }
 </code></pre>
 <div class="table"><table>
 <thead>
@@ -198,162 +195,94 @@ unit, in <code>system.json</code>:</p>
 </thead>
 <tbody>
 <tr>
-<td><code>"suspend"</code> (shipped)</td>
+<td><code>"sleep"</code> (shipped)</td>
 <td>sleeps when the lid shuts and wakes when it opens. This is logind's own default.</td>
 <td>gets the Lid event a moment before the freeze. On the SP that window was about 3.6 s, measured, so it should only get ready (stop the audio, darken the lights).</td>
 </tr>
 <tr>
 <td><code>"keep-playing"</code></td>
-<td>stays awake</td>
+<td>stays awake while a program holds the playing lease, and sleeps otherwise: when the lid shuts with nothing playing, and when what played stops under a shut lid</td>
 <td>keeps playing, and may blank the panel</td>
 </tr>
 <tr>
-<td><code>"off"</code></td>
+<td><code>"nothing"</code></td>
 <td>stays awake</td>
 <td>takes no notice of the lid</td>
 </tr>
 </tbody>
 </table></div>
-<p>Any other value reads as <code>"suspend"</code>, with a warning on stderr, so a typo
-can't leave a unit awake in a bag.</p>
-<p><strong>An app never suspends the unit itself.</strong> logind does the suspending, and
-the platform tells logind what to do:</p>
+<p>A value that is none of these reads as the first, <code>"sleep"</code>, so a typo can't
+leave a unit awake in a bag. <code>"keep-playing"</code> used to mean awake whatever
+happened. An app that wants the unit awake under a shut lid holds the
+playing lease, <code>sysrequests::setPlaying(true)</code>
+(<span><code>sysrequests.h</code></span>;
+<a href="daemon-for-apps.html">the daemon, for apps</a>). The other keys of the
+<code>"power"</code> section are in <a href="../reference/power-settings.html">Power settings</a>.
+The old spelling, <code>"system": { "lid": "suspend" | "keep-playing" | "off" }</code>,
+is still read where <code>"power"</code> has no <code>lid</code>.</p>
+<p><strong>An app never suspends the unit itself.</strong> logind does the suspending (for
+<code>"keep-playing"</code>, sndstationd does it, since it knows what plays), and
+sndstationd tells logind what to do:</p>
 <ol>
-<li>At boot, <code>sndstation-lid.service</code> runs before <code>systemd-logind</code>. It's a
-   oneshot, linked into <code>/etc/systemd/system</code> on a handheld by the package.</li>
-<li>It runs <code>sndstation-lid-apply</code>. That runs <code>sndstation --logind-lid</code> as
-   the user tty1 logs in, so the user's <code>~/.config/sndstation/system.json</code>
-   is merged over the shipped one. With no such user, it uses the shipped
-   policy alone.</li>
-<li>The launcher prints a logind drop-in and exits before touching the
-   display. <code>sndstation-lid-apply</code> writes it to
+<li>sndstationd reads <code>system.json</code> itself, as root: the platform's file with
+   the session user's copy over it, the layering the SDK uses. It takes only
+   the named values, never follows a link to the user's file, and logs
+   nothing of what the file holds.</li>
+<li>When it starts, after logind, it writes
    <code>/etc/systemd/logind.conf.d/sndstation-lid.conf</code>:</li>
 </ol>
 <p><code>ini
    [Login]
-   HandleLidSwitch=suspend              # ignore for keep-playing and off
+   HandleLidSwitch=suspend              # ignore for keep-playing and nothing
    HandleLidSwitchExternalPower=suspend # likewise
    HandleLidSwitchDocked=ignore         # logind's default, whatever the policy</code></p>
 <p>It replaces only a drop-in that carries its own marker line. One that
-   someone else wrote is left alone, and the script says so.
-4. logind starts and reads it.</p>
-<p><strong>A change applies from the next boot.</strong> logind is never restarted under a
-running session. <code>sndstation-lid-apply --print</code> shows what would be
-written. Removing the package removes the unit, its link and the drop-in.</p>
-<p>In code: <code>lidPolicy()</code> reads the merged setting, <code>lidPolicyFrom(json)</code> does
-the same on a file already read, <code>lidPolicyName()</code> gives the string, and
-<code>logindLidDropIn(policy)</code> gives the drop-in text.</p>
+   someone else wrote is left alone, and the daemon says so in its log.
+3. It tells logind to read its configuration again (<code>SIGHUP</code>), which ends no
+   session.</p>
+<p><strong>A change applies at once.</strong> The daemon reads the user's copy again
+whenever it is saved and rewrites the drop-in, with no restart and no
+reboot. Removing the package removes the drop-in. The boot service that did
+this (<code>sndstation-lid.service</code> and <code>sndstation-lid-apply</code>), the launcher's
+<code>--logind-lid</code>, and <code>lidPolicy()</code>, <code>lidPolicyFromText()</code>, <code>lidPolicyName()</code>
+and <code>logindLidDropIn()</code> are gone.</p>
+<p>An app reads the policy from the daemon's <code>lid switch</code> message, not from the
+file: <code>state=open|closed|none policy=sleep|keep-playing|nothing</code>
+(<span><code>sysevents.h</code></span>).</p>
 <h2 id="who-else-reads-it">Who else reads it</h2>
-<p>The audio socket's input door (<code>audiodev::readSocket()</code>, see
+<p>The audio socket's input door (<code>audiodev::readSocket()</code>, described in
 <a href="audio-device.html#4-where-plug-detection-is-read-four-doors">audio-device.md §4</a>)
-does a one-shot scan: <code>open(dir, psDir, HallkeyConfig{}, false)</code>, with no
-hallkey and no hotplug watch. It takes its answer from the rows. Each row
+does a one-shot scan: <code>open(dir, psDir, HallkeyConfig{}, false, false)</code>,
+with no hallkey, no hotplug watch and no motion sensors. It takes its answer from the rows. Each row
 carries <code>has</code> and <code>on</code> (the switches the door carries and which are on,
 kept current by <code>poll()</code>) and <code>error</code> (the errno when it couldn't be
 opened), so a consumer never parses <code>note</code>.</p>
-<h2 id="proposal-events-not-polling-for-discussion">Proposal: events, not polling (for discussion)</h2>
-<p>Not built. Today the app calls <code>poll()</code> once a frame, as above. This is
-how the SDK could tell every program about switches, cards, the battery and
-the network without anyone polling, and it is what the system volume in
-<a href="audio-levels.html"><code>audio-levels.md</code></a> needs to follow a headphone plug while
-an app runs (today it follows a card change, and an app can call
-<code>AudioOut::refreshEndpoint()</code>).</p>
-<p>The SDK already has the pieces. They are apart, and two of them poll:</p>
-<div class="table"><table>
-<thead>
-<tr>
-<th>What</th>
-<th>Today</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>lid, headphone and line-out sockets, other switches</td>
-<td><code>DeviceEvents::poll()</code>, called by the program once a frame. No program calls it yet</td>
-</tr>
-<tr>
-<td>battery</td>
-<td><code>sysfacts::readBattery()</code>, re-read by each program on a timer of its own (the launcher: every 30 s)</td>
-</tr>
-<tr>
-<td>the card played to (a USB interface coming or going)</td>
-<td><code>AudioOut::service()</code>, which reads <code>/proc/asound</code> every half second</td>
-</tr>
-<tr>
-<td>network</td>
-<td>the launcher's alone</td>
-</tr>
-</tbody>
-</table></div>
-<p>Every one of these has a kernel source that wakes a reader when, and only
-when, something changes:</p>
-<div class="table"><table>
-<thead>
-<tr>
-<th>What</th>
-<th>Woken by</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>switches</td>
-<td>the evdev nodes <code>DeviceEvents</code> already holds open, and inotify for nodes coming and going (already there)</td>
-</tr>
-<tr>
-<td>a socket whose only detect is an ALSA control</td>
-<td>ALSA control events (<code>snd_ctl_subscribe_events</code> on <code>/dev/snd/controlC*</code>, alsa-lib, already linked for MIDI). No amixer, no polling</td>
-</tr>
-<tr>
-<td>cards coming and going</td>
-<td>the kernel's uevent netlink socket (<code>sound</code> subsystem)</td>
-</tr>
-<tr>
-<td>battery: charging, full, plugged</td>
-<td>the same uevent socket (<code>power_supply</code> change events)</td>
-</tr>
-<tr>
-<td>network</td>
-<td>rtnetlink: links and addresses</td>
-</tr>
-</tbody>
-</table></div>
-<p>So:</p>
+<h2 id="events-not-polling">Events, not polling</h2>
+<p>This began as a proposal. <code>&lt;sndstation/sysevents.h&gt;</code>
+(<span>header</span>,
+from sndstation/sndstation#384) now builds it, with one platform process
+where the proposal weighed a thread in each program: sndstationd watches
+the kernel once for every program and tells it over a socket,
+<code>/run/sndstationd-events.sock</code>, open to every user.</p>
 <ul>
-<li><strong>One SDK thread sleeps in <code>epoll_wait</code> on all of them.</strong> While nothing
-  happens it costs nothing: it does not run, and it has no timer.</li>
-<li><strong>What it learns arrives as an SDL event</strong>, in the event loop every app
-  already has, beside a gamepad being plugged in. That is one event type,
-  registered once (<code>SDL_RegisterEvents</code>), with the kind in <code>user.code</code>:
-  Switch, Battery, Audio, Network. An app that ignores the type is unchanged.
-  It is an event, not a callback, so the app decides when to act: it
-  handles the event where its loop gets to it, on its own thread. A
-  callback would run app code on the SDK's thread, and every app would
-  need locks for it.</li>
-<li><strong>It does the platform's part first</strong>:</li>
-<li>on a headphone plug, the profile's route and mute (one amixer fork, on
-    a plug only, and never on the audio thread);</li>
-<li>on a card coming or going, <code>AudioOut</code>'s move to it;</li>
-<li>in both cases, the switch of endpoint and volume.</li>
+<li><strong>The SDK keeps one connection</strong> on a thread of its own, started by the
+  first call. A program subscribes by category (<code>subscribe()</code>) and asks when
+  it likes, once a frame being fine: <code>next()</code> for what came, <code>last()</code> for
+  the state now, <code>generation()</code> to see whether anything is new.</li>
+<li><strong>The messages</strong> cover the battery, the sound cards, the headphone socket,
+  the lid (<code>lid switch</code>), the USB port's mode, the network, Bluetooth, and
+  what the unit has and what the programs have asked for. The header lists
+  them by category and kind.</li>
+<li><strong>It is not an SDL event.</strong> A program reads messages with <code>next()</code> and
+  <code>last()</code>; nothing is called back.</li>
+<li><strong>With no daemon</strong> (a desktop) nothing arrives and <code>generation()</code> is 0.
+  A program does what it did without one: <code>sysfacts::readBattery()</code> and
+  <code>AudioOut</code> read the system themselves.</li>
+<li><strong><code>DeviceEvents::poll()</code> and <code>AudioOut::service()</code> stay</strong>, so a program
+  that calls them today keeps working. Where the daemon runs,
+  <code>AudioOut::service()</code> takes the sound cards from its messages and
+  <code>sysfacts::readBattery()</code> takes the battery from them.</li>
 </ul>
-<p>Then it posts the event. An app that leaves the volume to the SDK needs
-  to do nothing at all. An app that shows the volume, or wants to fade
-  rather than jump, looks at the Audio event.
-- <strong><code>DeviceEvents::poll()</code> and <code>AudioOut::service()</code> stay</strong>, as no-ops
-  once the thread runs, so a program that calls them today keeps working.</p>
-<p><strong>The one thing the kernel does not announce everywhere</strong> is the battery
-percentage: some fuel gauges send a change event as it drops, others only
-on charging and full. On those, "low" can only be found by reading
-<code>capacity</code>, and the question is how rarely (question 2 below).</p>
-<h3 id="open-questions">Open questions</h3>
-<ol>
-<li><strong>The thread in each SDK program, or one platform process</strong> that
-   sleeps on the same sources for every program? Either costs nothing
-   while nothing happens. The process also covers ports and programs
-   outside the SDK, but it is one more thing beside a real-time app, and
-   it still has to tell the app.</li>
-<li><strong>Battery percentage on a gauge that sends no change event</strong>: read
-   <code>capacity</code> how rarely, or only report charging, full and plugged?</li>
-</ol>
 <h2 id="other-operating-systems">Other operating systems</h2>
 <p>Evdev and inotify are Linux's (<code>src/deviceevents_linux.cpp</code>). Any other
 build gets <code>src/deviceevents_null.cpp</code>, the way MIDI has <code>midi_null.cpp</code>.
@@ -372,7 +301,7 @@ There, only the hallkey door can answer, and <code>scanned()</code> says
   and not, through <code>open(..., HallkeyConfig)</code> and <code>addHallkey(path,
   closedValue)</code>.</li>
 </ul>
-    <p class="foot">From <code>docs/device-events.md</code> in sndstation/sndstation, at 3d5c5ed. That repository is private for now.</p>
+    <p class="foot"><code>developers/platform/device-events.md</code> · changed 2026-12-14</p>
   </main>
 </div>
 
