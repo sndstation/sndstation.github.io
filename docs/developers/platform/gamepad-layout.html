@@ -249,10 +249,19 @@ Measured from photos of each side, scaled to its 130 mm height:</p>
 <li><strong>A device with no layout</strong> has no geometry: its prints are its SDL
   family's, as above, or the standard names.</li>
 <li><strong>A user's own <code>gamepads.json</code></strong> (the one the <strong>CONTROLS</strong> mapper writes)
-  replaces the shipped file, and one saved before layouts existed has
-  none. So the shipped file's layouts are always read too: a device whose
-  entry has no <code>"layout"</code> takes the shipped entry's, and a layout name is
-  looked up in the user's file first, then the shipped one.</li>
+  holds only the user's maps, layouts and device entries, and is read over
+  the shipped file, so a later fix to the shipped file still reaches every
+  pad the user has not mapped.</li>
+<li>A user map or layout replaces the shipped one of the same name. The
+    user's <code>fallback</code> wins when it names one.</li>
+<li>A user device entry replaces the shipped entry for the same device (the
+    same name, ids, or both), and takes from it whatever it does not say
+    itself, such as its <code>"layout"</code>; <code>null</code> removes a field. A pad that a
+    user entry matches is never matched by a shipped one.</li>
+<li><code>"blacklist": true</code> hides a shipped device.</li>
+<li>A file saved before this, a full copy of the shipped one, is read as
+    what differs from today's shipped file, and <strong>CONTROLS</strong> writes it in
+    the new shape at its next save.</li>
 </ul>
 <p>An app can then ask what it needs. For example, a music app can ask
 whether Select is close enough to the face buttons that it gets pressed
@@ -346,7 +355,7 @@ raise with the draft. The headphone socket is the draft's two-position <code>SWI
   not in the format. <code>Control</code> has no color field, so there is nowhere
   for one to go yet.</li>
 </ul>
-    <p class="foot"><code>developers/platform/gamepad-layout.md</code> · changed 2026-12-14</p>
+    <p class="foot"><code>developers/platform/gamepad-layout.md</code> · changed 2026-12-24</p>
   </main>
 </div>
 

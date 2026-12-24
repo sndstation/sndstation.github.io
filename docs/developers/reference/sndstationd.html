@@ -156,11 +156,42 @@ why</code>.</p>
 <td><code>ok NAME=STATE ...</code>, as <code>ctl task list</code></td>
 </tr>
 <tr>
+<td><code>bt scan on</code> or <code>off</code></td>
+<td>looks for devices for 30 s at most; asked again, 30 s more. Held by the connection, and it waits while something plays</td>
+</tr>
+<tr>
+<td><code>bt power on</code> or <code>off</code></td>
+<td>turns the adapter on or off</td>
+</tr>
+<tr>
+<td><code>bt pair ADDR</code></td>
+<td>pairs, trusts and connects the device</td>
+</tr>
+<tr>
+<td><code>bt connect ADDR</code> or <code>disconnect ADDR</code></td>
+<td>connects or disconnects; an unpaired device is paired first</td>
+</tr>
+<tr>
+<td><code>bt forget ADDR</code></td>
+<td>removes the pairing</td>
+</tr>
+<tr>
+<td><code>bt trust ADDR on</code> or <code>off</code></td>
+<td>whether it may connect by itself</td>
+</tr>
+<tr>
+<td><code>bt volume ADDR 0..127</code></td>
+<td>a Bluetooth speaker's own volume</td>
+</tr>
+<tr>
 <td><code>sleep</code>, <code>poweroff</code>, <code>restart</code></td>
 <td>asks the daemon to do it once. It runs <code>systemctl suspend</code>, <code>poweroff</code> or <code>reboot</code></td>
 </tr>
 </tbody>
 </table></div>
+<p>A <code>bt</code> request is answered at once. What happens after is told in the
+<a href="#bluetooth-messages">Bluetooth messages</a>. The one pairing at a time means a
+second <code>pair</code> gets <code>error busy ...</code>.</p>
 <p>What a program asked for lasts as long as its connection. When the program
 ends, or crashes, the kernel closes the connection and the daemon takes
 everything back: the lease, the CPU level and the tasks. Nothing depends on
@@ -168,6 +199,45 @@ the program or the launcher cleaning up. With several programs, the lease is
 held while any holds it, the CPU level is the highest any asked for, and a
 category is off while any wants it off. The result is said as the kept
 message <code>system requests</code>.</p>
+<h3 id="bluetooth-messages">Bluetooth messages</h3>
+<p>The <code>bluetooth</code> category, from the <code>bluetooth</code> task:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Message</th>
+<th>Fields</th>
+<th>It says</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bluetooth adapter</code></td>
+<td><code>present</code>, <code>powered</code>, <code>address</code>, <code>scanning=page\|no</code>, <code>left_s</code>, <code>paused</code></td>
+<td>the adapter, the seconds left of a scan, and why a scan waits (<code>no</code> when it does not)</td>
+</tr>
+<tr>
+<td><code>bluetooth devices</code></td>
+<td><code>text</code></td>
+<td>every device BlueZ knows, one record a line, fields split by tabs: <code>dev ADDR PAIRED CONNECTED NAME</code>, then <code>trusted</code>, <code>pad</code>, <code>midi</code>, <code>audio</code>, <code>phone</code> or <code>seen</code> for that address, <code>rssi ADDR DBM</code>, and <code>pcm</code> with a bluez-alsa device's ALSA name. A reader skips a record it does not know</td>
+</tr>
+<tr>
+<td><code>bluetooth pairing</code></td>
+<td><code>addr</code>, <code>step=pairing\|trusting\|connecting\|done\|failed</code>, <code>error</code></td>
+<td>the pairing under way</td>
+</tr>
+<tr>
+<td><code>bluetooth found</code></td>
+<td><code>addr</code></td>
+<td>news: the scan found a device</td>
+</tr>
+<tr>
+<td><code>bluetooth error</code></td>
+<td><code>what</code>, <code>addr</code>, <code>text</code></td>
+<td>news: a request failed, in one sentence</td>
+</tr>
+</tbody>
+</table></div>
+<p>The first three are kept. <code>found</code> and <code>error</code> are news.</p>
 <h3 id="the-log-socket">The log socket</h3>
 <p>A client sends <code>from NAME</code> on a first line, then its lines. The daemon
 writes each to the log under that name. The socket takes lines and nothing
@@ -217,7 +287,7 @@ the user is not root.</p>
 </tr>
 <tr>
 <td><code>ctl usb ...</code></td>
-<td>the USB port: <code>status</code>, <code>off</code>, <code>pc [FUNCTIONS]</code>, <code>hub [FUNCTIONS]</code>, <code>host</code>, <code>rebind</code>, <code>remember on\|off</code></td>
+<td>the USB port: <code>status</code>, <code>off</code>, <code>pc [FUNCTIONS]</code>, <code>hub [FUNCTIONS]</code>, <code>host</code>, <code>rebind</code>, <code>remember on\|off</code>, <code>internet on\|off</code> (to a computer, <a href="../../users/usb-networking.html#internet-through-the-computer">use its internet</a>)</td>
 </tr>
 <tr>
 <td><code>ctl env [refresh]</code></td>
@@ -385,6 +455,11 @@ running task the events it asked for and stops it when told to.</p>
 <td>mounts again the cards the person mounted in SETTINGS, Storage</td>
 </tr>
 <tr>
+<td><code>bluetooth</code></td>
+<td><code>bluetooth</code></td>
+<td>the adapter, over D-Bus: scans, pairing, connections and Bluetooth audio devices, for the <code>bt</code> requests</td>
+</tr>
+<tr>
 <td><code>net-status</code></td>
 <td>nothing</td>
 <td>reads Wi-Fi, Bluetooth, SSH and USB networking when they change, and tells</td>
@@ -484,8 +559,16 @@ family that has the hardware.</p>
 <td>a MUSB device controller (H700)</td>
 </tr>
 <tr>
+<td><code>bluetooth</code></td>
+<td>a Bluetooth controller the kernel registered</td>
+</tr>
+<tr>
 <td><code>bt-h5</code></td>
 <td>a UART Bluetooth controller on the H5 driver</td>
+</tr>
+<tr>
+<td><code>form-handheld</code>, <code>form-pad</code>, <code>form-phone</code>, <code>form-tvbox</code></td>
+<td>the kind of unit, one at most: a gamepad of its own makes a handheld; else the device tree says tablet or phone; else, with no touchscreen and no battery, a TV box</td>
 </tr>
 <tr>
 <td><code>lid</code></td>
@@ -652,7 +735,7 @@ root, so it trusts nothing in it: it follows no link, takes a file of 256 KiB
 at most, takes only the named choices, and logs and runs nothing it holds.
 <span>What the <code>.deb</code> sets up as root</span> lists the rest of what the
 daemon writes, including sysfs.</p>
-    <p class="foot"><code>developers/reference/sndstationd.md</code> · changed 2026-12-14</p>
+    <p class="foot"><code>developers/reference/sndstationd.md</code> · changed 2026-12-24</p>
   </main>
 </div>
 

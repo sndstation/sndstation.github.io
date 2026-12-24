@@ -744,7 +744,7 @@ each opening its own page:</p>
 </tr>
 <tr>
 <td>USB networking</td>
-<td>the mode and the unit's address on it, and how to log in over it. <strong>Connected to my PC</strong>, <strong>Connected to a hub</strong>, <strong>As a host</strong> (each where the port can do it), off while one is on, and <strong>Remember network settings</strong></td>
+<td>the mode and the unit's address on it, and how to log in over it. <strong>To a computer</strong> (with <strong>Use the computer's internet</strong> under it), <strong>Join a lead console</strong>, <strong>Lead linked consoles</strong> (each where the port can do it), <strong>Turn off</strong> while one is on, and <strong>Keep after a restart</strong></td>
 </tr>
 <tr>
 <td>SSH</td>
@@ -812,43 +812,48 @@ Wi-Fi: if they drop, turn <strong>Power saving</strong> off.</p>
 <p>A network over a USB cable, with no Wi-Fi, in one of three modes. Picking
 one turns off whichever was on first.</p>
 <ul>
-<li><strong>Connected to my PC.</strong> The unit's USB port becomes a USB Ethernet device
-  (a configfs gadget with one CDC NCM function, which Windows 10 and later,
-  macOS and Linux drive with no extra driver; CDC ECM, which Windows cannot,
-  on a kernel without NCM), and the unit takes <code>10.55.0.1/24</code> on it. With
-  <code>dnsmasq</code> in the image, NetworkManager hands the computer an address too;
-  without it, the computer needs <code>10.55.0.2/24</code> set by hand. Then
+<li><strong>To a computer.</strong> The unit's USB port becomes a USB Ethernet device
+  (CDC NCM, which Windows 10 and later, macOS and Linux drive with no extra
+  driver; CDC ECM, which Windows cannot, on a kernel without NCM), and the
+  unit takes <code>10.55.0.1/24</code> on it. With <code>dnsmasq</code> in the image,
+  NetworkManager hands the computer an address too; without it, the computer
+  needs <code>10.55.0.2/24</code> set by hand, and the page says so. Then
   <code>ssh sndy@10.55.0.1</code> reaches the unit, once SSH is on; change the
   image's password, <code>4</code>, first (below). The usual choice, so it is listed
   first.</li>
-<li><strong>Connected to a hub.</strong> The same USB Ethernet device, but the unit asks
-  for an address rather than giving one, and keeps asking until a unit in
-  host mode answers. Plugged into that unit, or into a hub on it, it gets a
+<li><strong>Use the computer's internet</strong>, under it, off until turned on. The unit
+  asks the computer for an address instead of giving one, and the computer
+  shares its connection
+  (<a href="usb-networking.html#internet-through-the-computer">how</a>).</li>
+<li><strong>Join a lead console.</strong> The same USB Ethernet device, but the unit asks
+  for an address rather than giving one, and keeps asking until a lead
+  console answers. Plugged into that unit, or into a hub on it, it gets a
   <code>10.56.0.x</code> address; until then the page says it is waiting. Its MAC
   addresses come from the unit's machine-id, so units on one hub differ.</li>
-<li><strong>As a host.</strong> The port is a USB host, and a bridge (<code>br-usb</code>) takes in
-  every USB Ethernet link on it and hands out <code>10.56.0.10</code>–<code>254</code>, with the
-  unit at <code>10.56.0.1</code>. Units connected to a hub join it, and so does any
-  other USB Ethernet plugged in: a USB Ethernet adapter on this unit joins
-  the bridge rather than working on its own while host mode is on. The page
-  says how many have joined.</li>
+<li><strong>Lead linked consoles.</strong> The port is a USB host, and a bridge (<code>br-usb</code>)
+  takes in every USB Ethernet link on it and hands out <code>10.56.0.10</code>–<code>254</code>,
+  with the unit at <code>10.56.0.1</code>. Units connected to a hub join it, and so does
+  any other USB Ethernet plugged in: a USB Ethernet adapter on this unit
+  joins the bridge rather than working on its own while this mode is on. The
+  page says how many have joined.</li>
 </ul>
-<p>No mode hands out a route or DNS: a computer or another unit reaches this
-one, but its own traffic never goes through it (a wired route outranks
-Wi-Fi, so one would take over a laptop's internet). A unit with no Wi-Fi
-can still reach the internet through the computer, set up by hand:
-<a href="usb-networking.html#internet-through-the-computer">usb-networking.md</a>.</p>
+<p>A unit never hands out a route or DNS: a computer or another unit reaches
+this one, but its own traffic never goes through it (a wired route outranks
+Wi-Fi, so one would take over a laptop's internet). How it all works:
+<a href="usb-networking.html">usb-networking.md</a>.</p>
 <p>The device modes need a port with a device mode (a UDC under
 <code>/sys/class/udc</code>, or a USB role switch under <code>/sys/class/usb_role</code> that can
-make one) and the kernel's <code>libcomposite</code>. Host mode needs a host port of
+make one) and the kernel's <code>libcomposite</code>. The RG351P, RG351M and RG351V
+have neither: <a href="usb-networking.html#which-units-can-do-which-mode">their port is host only</a>.
+Host mode needs a host port of
 its own beside the UDC's, or a role switch. A mode the unit cannot do is
 not listed, and with none the page says what is missing. On a role switch
 (RK3326) the port is told to be a device in the device modes, and so is no
 host: a USB Wi-Fi or Ethernet adapter on that port stops working, and the
 page says so. Host mode on such a port refuses while another USB gadget
 holds it. Turning a mode off, or a failure, puts the port back as it was.</p>
-<p>Every mode is off again at the next restart unless <strong>Remember network
-settings</strong> is on (it is off until turned on). Then the mode in use comes
+<p>Every mode is off again at the next restart unless <strong>Keep after a
+restart</strong> is on (it is off until turned on). Then the mode in use comes
 back at boot: <code>sndstation-usbnet.service</code> runs the helper's <code>usb-boot</code>,
 which reads <code>/etc/sndstation/usb-network</code>. A remembered mode the unit can
 no longer do is left off, and the reason goes to the journal. How it all
@@ -920,11 +925,12 @@ image already has:</p>
   for firmware that failed to load, and <code>/sys/bus/sdio</code> and
   <code>/sys/bus/usb</code> for hardware with no driver bound.</li>
 </ul>
-<p><strong>Note:</strong> The release images have NetworkManager and OpenSSH,
-but not yet BlueZ (<code>bluez</code>) or a USB gadget set up, and <code>dnsmasq-base</code> is
-needed for USB networking to hand out an address. Until the distribution
-adds them, Bluetooth says it is not installed and USB networking says what
-is missing; Wi-Fi and SSH work as they are.</p>
+<p><strong>Note:</strong> The <code>sndstation</code> package depends on <code>bluez</code>, <code>bluez-alsa-utils</code>
+and <code>libasound2-plugin-bluez</code>, so installing or updating it brings Bluetooth
+with it. An image with an older package may lack them, and Bluetooth then
+says it is not installed. <code>dnsmasq-base</code> is needed for USB networking to
+hand out an address; without it the page says so. Wi-Fi and SSH work either
+way.</p>
 <p>A call that runs too long is given up on: 40 s, or 75 s for joining a
 network or pairing a device. The helper and anything it started are killed,
 and the page says the helper did not answer in time; its own calls to
@@ -1020,7 +1026,9 @@ the CLAP plugin folders, as at start, and reads APPS again. <strong>Updates</str
 whose row names the sources its updates come from, installs the unit's updates: <code>apt-get update</code>, then what <code>apt
 upgrade</code> does, with every update listed by where it comes from (Security,
 each supplemental source, the base system, Kept back), its versions, size
-and changelog, and apt's own progress and log while it installs. The kernel
+and changelog, and apt's own progress and log while it installs. Y opens
+<strong>apt status</strong>, apt's own output, where a broken apt is repaired
+(<a href="software-packages.html#when-apt-is-broken">when apt is broken</a>). The kernel
 and boot loader are held; an install refuses a battery under 30% that is
 not charging; nothing is ever installed unasked. A background check, at
 most daily, lets the row say how many there are. <strong>sndstation</strong> lists the
@@ -1410,7 +1418,7 @@ is a bar of that page's own keys, each in its box and then what it does,
 SEL's in the middle where there is room and B's at the right
 (<code>page::keyBar()</code> in <code>launcher/viewer.h</code>), as a playing plugin's pages
 have theirs. On APPS, CLAP, SHOP, SETTINGS, and ABOUT, the version
-(v0.23.0) is at the right, and [L1] page [R1] just left of it, in the
+(v0.23.1) is at the right, and [L1] page [R1] just left of it, in the
 same place on every one.</p>
 <p>Opening it is the deliberate step, so an item acts at once, with no second
 question. The cursor starts on <strong>Sleep</strong>, the harmless one, so a stray A
@@ -1577,7 +1585,7 @@ desktop keyboard (arrows, Z/A, Return) work as they do in any app.</p>
   showing the unit's host key fingerprint, so a first SSH login can be
   checked. Bluetooth devices that need a PIN.</li>
 </ul>
-    <p class="foot"><code>users/launcher.md</code> · changed 2026-12-21</p>
+    <p class="foot"><code>users/launcher.md</code> · changed 2026-12-24</p>
   </main>
 </div>
 

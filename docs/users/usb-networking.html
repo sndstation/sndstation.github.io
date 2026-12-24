@@ -60,19 +60,19 @@ to an app on another (SSH, a game's TCP connection, anything IP).</p>
 </thead>
 <tbody>
 <tr>
-<td><strong>Connected to my PC</strong></td>
+<td><strong>To a computer</strong></td>
 <td>a USB Ethernet device</td>
-<td><code>10.55.0.1</code></td>
-<td>to the computer</td>
+<td><code>10.55.0.1</code>, or one from the computer with <strong>Use the computer's internet</strong> on</td>
+<td>to the computer, unless <strong>Use the computer's internet</strong> is on</td>
 </tr>
 <tr>
-<td><strong>Connected to a hub</strong></td>
+<td><strong>Join a lead console</strong></td>
 <td>a USB Ethernet device</td>
-<td>from the host, <code>10.56.0.x</code></td>
+<td>from the lead console, <code>10.56.0.x</code></td>
 <td>no, it asks</td>
 </tr>
 <tr>
-<td><strong>As a host</strong></td>
+<td><strong>Lead linked consoles</strong></td>
 <td>a USB host with a bridge</td>
 <td><code>10.56.0.1</code></td>
 <td><code>10.56.0.10</code>–<code>254</code></td>
@@ -80,63 +80,69 @@ to an app on another (SSH, a game's TCP connection, anything IP).</p>
 </tbody>
 </table></div>
 <p>Picking a mode turns off whichever was on first. Every unit starts <strong>off</strong>
-after a power-on unless <strong>Remember network settings</strong> is on.</p>
-<p><strong>No mode hands out a route or DNS.</strong> Each one reaches the others; nobody's
-own traffic goes through a unit. A wired default route outranks Wi-Fi, so
-one handed out here would quietly take over a laptop's internet. Hub mode
-refuses a route and DNS from whatever answers it, for the same reason. To
-give a unit the internet through the computer anyway, see
-<a href="#internet-through-the-computer">Internet through the computer</a>.</p>
-<h3 id="connected-to-my-pc">Connected to my PC</h3>
-<p>The port becomes a USB Ethernet gadget with one CDC NCM function (Windows 10
+after a power-on unless <strong>Keep after a restart</strong> is on.</p>
+<p><strong>A unit never hands out a route or DNS.</strong> Units and computers reach each
+other; nobody's own traffic goes through a unit. A wired default route
+outranks Wi-Fi, so one handed out here would quietly take over a laptop's
+internet. A unit that joins a lead console refuses a route and DNS from
+whatever answers it, for the same reason. The other direction is a choice:
+a unit can <a href="#internet-through-the-computer">use the computer's internet</a>.</p>
+<h3 id="to-a-computer">To a computer</h3>
+<p>The port becomes a USB Ethernet gadget with a CDC NCM function (Windows 10
 and later, macOS and Linux drive it with no extra driver; CDC ECM on a kernel
-without NCM). NetworkManager's shared mode runs dnsmasq and gives the
-computer an address. Without dnsmasq in the image, the computer needs
-<code>10.55.0.2/24</code> set by hand. <code>ssh sndy@10.55.0.1</code> reaches the unit once SSH
-is on. The release images' password is <code>4</code>, which is public, and SSH is on
-in them from the start: change the password with <code>passwd</code> first
+without NCM, which Windows has no driver for), beside USB MIDI 2.0.
+NetworkManager's shared mode runs dnsmasq and gives the computer an address.
+Without dnsmasq in the image, the computer needs <code>10.55.0.2/24</code> set by hand.
+<code>ssh sndy@10.55.0.1</code> reaches the unit once SSH is on. The release images'
+password is <code>4</code>, which is public, and SSH is on in them from the start:
+change the password with <code>passwd</code> first
 (<a href="launcher.html#ssh-off-unless-turned-on-here">launcher.md</a>).</p>
+<p>The page says <strong>waiting for a computer</strong> until a computer has taken the
+gadget. If it stays there with the cable in, try another cable or port: the
+cable has to carry data.</p>
 <h3 id="internet-through-the-computer">Internet through the computer</h3>
 <p>A unit with no Wi-Fi (an RG28XX, say) still needs the internet for its
-first update. USB networking does not give it a way out by itself, since
-no mode hands out a route or DNS (above). The person sets one up on both
-ends, by hand, in <strong>Connected to my PC</strong>. Nobody has tried these steps on a
-unit yet (TODO(#344)). A USB Wi-Fi or Ethernet adapter on the unit is the simpler
-route where the unit has a host port to spare.</p>
-<p>On a Linux computer, with the computer at <code>10.55.0.2/24</code> (where the unit
-handed it another address, that one takes its place below), forwarding and
-NAT go on toward the interface that has the internet (<code>wlan0</code> here):</p>
-<pre><code class="language-sh">sudo sysctl -w net.ipv4.ip_forward=1
-sudo iptables -t nat -A POSTROUTING -s 10.55.0.0/24 -o wlan0 -j MASQUERADE
-</code></pre>
-<p>Then, over SSH, give the unit's USB connection a gateway and a DNS server:</p>
-<pre><code class="language-sh">sudo nmcli connection modify sndstation-usb ipv4.gateway 10.55.0.2 ipv4.dns 1.1.1.1
-sudo nmcli connection up sndstation-usb
-</code></pre>
-<p>The helper makes that connection with <code>save no</code>, so the next restart, or
-turning the mode off, takes this away. macOS Internet Sharing and Windows Internet
-Connection Sharing give the computer an address of their own on the link
-(<code>192.168.2.1</code> and <code>192.168.137.1</code>), which does not match the unit's fixed
-<code>10.55.0.1</code>; their steps are part of TODO(#344).</p>
-<h3 id="connected-to-a-hub">Connected to a hub</h3>
+first update. <strong>Use the computer's internet</strong>, under <strong>To a computer</strong>, is
+how it gets it over the cable. It is off until turned on, and it is kept
+across restarts.</p>
+<p>With it on, the unit asks the computer for an address, a route and DNS
+instead of handing it one, so the computer has to share its connection with
+that link:</p>
+<ul>
+<li><strong>Linux:</strong> the wired connection's IPv4 method set to <strong>Shared to other
+  computers</strong>. On Linux Mint that choice is only in Advanced Network
+  Configuration, not in Network Settings.</li>
+<li><strong>macOS:</strong> <strong>Sharing</strong> → <strong>Internet Sharing</strong> → <strong>To devices using:</strong> the
+  unit.</li>
+<li><strong>Windows:</strong> the properties of the adapter that has the internet →
+  <strong>Sharing</strong> → <strong>Allow</strong>.</li>
+</ul>
+<p>Until the computer shares, the page says <strong>no lease</strong> and nothing reaches
+the unit over the cable, not even SSH. The unit plugs itself in again and
+asks afresh every 20 s (every minute after five minutes), so the cable stays
+where it is. Once the unit has the computer's address, the page shows it,
+<code>ssh</code> goes to that address, and the unit counts as online for Software
+Updates. Turning the choice off brings <code>10.55.0.1</code> back.</p>
+<p>The automatic retry has not been tried on a unit yet.</p>
+<h3 id="join-a-lead-console">Join a lead console</h3>
 <p>The same gadget, but the unit asks for an address and keeps asking: with no
-cable in yet, with no host answering, after an unplug, after the host
-restarts. The page says it is waiting until a host answers. Its gadget MACs
-come from the unit's <code>/etc/machine-id</code> (host side <code>02:…</code>, device side
-<code>06:…</code>), the same every time and different on every unit, so several units
-on one hub never collide. Release images ship an empty machine-id, so each
-card makes its own at first boot.</p>
-<h3 id="as-a-host">As a host</h3>
+cable in yet, with no lead console answering, after an unplug, after the
+lead console restarts. The page says it is waiting until one answers. Its
+gadget MACs come from the unit's <code>/etc/machine-id</code> (host side <code>02:…</code>, device
+side <code>06:…</code>), the same every time and different on every unit, so several
+units on one hub never collide. Release images ship an empty machine-id, so
+each card makes its own at first boot.</p>
+<h3 id="lead-linked-consoles">Lead linked consoles</h3>
 <p>The port is a USB host. A bridge, <code>br-usb</code>, takes in every USB Ethernet link
 that appears on it (drivers <code>cdc_ether</code>, <code>cdc_ncm</code>, <code>rndis_host</code>), including
-ones already plugged in when host mode starts, and hands out addresses. The
+ones already plugged in when the mode starts, and hands out addresses. The
 page counts the links on the bridge as <em>joined</em>.</p>
 <p><strong>Any</strong> USB Ethernet joins, not only other units: a USB Ethernet adapter, a
-phone's USB tethering, or a unit left in <strong>Connected to my PC</strong>. While host mode
+phone's USB tethering, or a unit left in <strong>To a computer</strong>. While this mode
 is on, an adapter on this unit is part of the bridge, not a network of its
 own.</p>
 <h2 id="remembering">Remembering</h2>
-<p><strong>Remember network settings</strong> is off until the user turns it on. While it is
+<p><strong>Keep after a restart</strong> is off until the user turns it on. While it is
 on, the mode in use comes back at boot: <code>sndstation-usbnet.service</code> (a
 oneshot after NetworkManager) runs <code>sndstation-netctl usb-boot</code>, which reads
 <code>/etc/sndstation/usb-network</code> and sets that mode. Changing mode while
@@ -146,7 +152,7 @@ journal. Wi-Fi and SSH are not part of it: NetworkManager already keeps Wi-Fi
 networks, and SSH stays on through restarts on its own.</p>
 <h2 id="which-units-can-do-which-mode">Which units can do which mode</h2>
 <ul>
-<li><strong>The device modes</strong> (PC, hub) need a port with a device mode: a UDC under
+<li><strong>The device modes</strong> (to a computer, joining a lead console) need a port with a device mode: a UDC under
   <code>/sys/class/udc</code>, or a USB role switch under <code>/sys/class/usb_role</code> that can
   make one, and the kernel's <code>libcomposite</code>.</li>
 <li><strong>Host mode</strong> needs a USB host controller with a port of its own beside the
@@ -161,17 +167,27 @@ modes and a host for host mode, and put back as it was afterward. A device
 port is no host: a USB Wi-Fi or Ethernet adapter on it stops working, and the
 page says so. Host mode refuses on a role-switch port while another gadget
 holds it.</p>
-<p><strong>RK3326 cards need a device-tree overlay.</strong> The harvested RK3326 device trees
+<p><strong>RG351P, RG351M and RG351V: host only.</strong> On these units the OTG controller
+is wired only to a hub chip inside the unit, which carries the gamepad (and,
+on the RG351V, both USB-C connectors and the Wi-Fi). The port has no device
+mode, so <strong>To a computer</strong> and <strong>Join a lead console</strong> are not there. Images
+built since
+<a class="ext" href="https://github.com/sndstation/distribution/pull/102">sndstation/distribution#102</a>
+(December 22, 2026) say so. On an older image, choosing either one
+disconnects the hub, and the unit looks frozen.</p>
+<p><strong>Other RK3326 cards need a device-tree overlay.</strong> The harvested RK3326 device trees
 (all but the GKD Pixel 2's) leave the USB PHY's OTG port disabled, so the
 device modes bind but nothing reaches the cable. The fix is an overlay that
 sets <code>/syscon@ff2c0000/usb2phy@100/otg-port</code> to <code>okay</code>, applied from the
 card's <code>config.txt</code> (<code>overlays=</code>). It belongs to the card image, not to this
 package.</p>
 <h2 id="underneath">Underneath</h2>
-<p>Everything runs through the root helper, as the launcher is never root:</p>
+<p>The launcher is never root, so it runs the root helper, and the helper asks
+<a href="../developers/reference/sndstationd.html">sndstationd</a>, which owns the port:</p>
 <pre><code>sndstation-netctl usb-status                 the usb section of `status`, alone
 sndstation-netctl usb-mode off|pc|hub|host   usb-on and usb-off are pc and off
 sndstation-netctl usb-remember on|off
+sndstation-netctl usb-internet on|off       to a computer: use its internet
 sndstation-netctl usb-boot                   the remembered mode, at boot
 </code></pre>
 <p><code>usb-status</code> (and the <code>usb</code> section of <code>status</code>) says:</p>
@@ -197,7 +213,23 @@ sndstation-netctl usb-boot                   the remembered mode, at boot
 </tr>
 <tr>
 <td><code>active</code>, <code>ip</code></td>
-<td>on, and the unit's address (empty while a hub waits)</td>
+<td>on, and the unit's address (empty while it waits for one)</td>
+</tr>
+<tr>
+<td><code>link</code></td>
+<td>the port's own state; <code>configured</code> once a computer or lead console has taken the gadget</td>
+</tr>
+<tr>
+<td><code>function</code></td>
+<td>the network function bound, <code>ncm</code> or <code>ecm</code></td>
+</tr>
+<tr>
+<td><code>dhcp</code></td>
+<td>to a computer: whether it is handed an address</td>
+</tr>
+<tr>
+<td><code>internet</code></td>
+<td><code>yes</code> or <code>no</code>, <strong>Use the computer's internet</strong></td>
 </tr>
 <tr>
 <td><code>joined</code></td>
@@ -221,15 +253,17 @@ sndstation-netctl usb-boot                   the remembered mode, at boot
   <code>sndstation-usbhost</code> and its port profile <code>sndstation-usbhost-port</code>
   (<code>match.driver</code>, <code>multi-connect multiple</code>)</li>
 <li>dnsmasq's drop-in <code>/etc/NetworkManager/dnsmasq-shared.d/sndstation-usb.conf</code>
-  (<code>dhcp-option=3</code>, <code>dhcp-option=6</code>: no router, no DNS) in PC and host mode</li>
+  (<code>dhcp-option=3</code>, <code>dhcp-option=6</code>: no router, no DNS), where the unit hands
+  out addresses</li>
 <li><code>/run/sndstation-usb-mode</code> (the mode in use) and
   <code>/run/sndstation-usb-role</code> (a role switch's old role)</li>
 <li><code>/etc/sndstation/usb-network</code> while remembering, removed on purge</li>
+<li><code>/etc/sndstation/usb-internet</code> while the computer's internet is asked for</li>
 </ul>
 <p><strong>NetworkManager leaves USB gadget interfaces unmanaged</strong> (its udev rule
-expects whoever made the gadget to set it up). PC mode activates its
-connection explicitly. Hub mode also sets the device managed and makes its
-connection autoconnect, so it comes up whenever a host answers.</p>
+expects whoever made the gadget to set it up). Both device modes set the
+interface managed and make its connection autoconnect, so it comes up
+whenever the other end answers.</p>
 <h2 id="when-it-does-not-come-up">When it does not come up</h2>
 <ul>
 <li><strong>Nothing on the host side at all</strong> (<code>lsusb</code> shows nothing, the hub's port
@@ -247,7 +281,7 @@ connection autoconnect, so it comes up whenever a host answers.</p>
   NAT rules also need nftables expressions these kernels lack).</li>
 <li>Showing an address on the page for a gadget the launcher did not make.</li>
 </ul>
-    <p class="foot"><code>users/usb-networking.md</code> · changed 2026-12-12</p>
+    <p class="foot"><code>users/usb-networking.md</code> · changed 2026-12-24</p>
   </main>
 </div>
 

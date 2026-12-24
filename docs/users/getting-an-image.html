@@ -325,7 +325,9 @@ small test system instead, and it draws the bands. There are three causes:</p>
 <p><strong>Over the USB cable.</strong> The test system runs USB networking and gives the
 computer an address, as the unit does in
 <a href="usb-networking.html">USB networking</a>. With the unit plugged into a computer,
-<code>telnet 10.55.0.1</code> opens a shell on it. This line shows what Linux found:</p>
+<code>telnet 10.55.0.1</code> opens a shell on it. (Not on an RG351P, RG351M or
+RG351V, whose <a href="usb-networking.html#which-units-can-do-which-mode">port is host only</a>:
+use the next check.) This line shows what Linux found:</p>
 <pre><code class="language-sh">dmesg | grep -E &quot;Run /init|mmc0|mmcblk0|EXT4&quot; ; for u in /sys/class/block/mmcblk0p*/uevent; do grep -H PARTNAME &quot;$u&quot;; done ; mkdir -p /m &amp;&amp; mount -o ro /dev/mmcblk0p3 /m &amp;&amp; ls -l /m/sbin/init /m/usr/sbin/init
 </code></pre>
 <p>No <code>PARTNAME</code> lines means Linux found no partitions: something rewrote the
@@ -342,7 +344,7 @@ A third partition named <code>linuxroot</code> that does not mount, or that has 
 </ul>
 <p>If every check comes back clean, the cause is the card's timing under
 Linux. Another card confirms it.</p>
-    <p class="foot"><code>users/getting-an-image.md</code> · changed 2026-12-20</p>
+    <p class="foot"><code>users/getting-an-image.md</code> · changed 2026-12-24</p>
   </main>
 </div>
 
