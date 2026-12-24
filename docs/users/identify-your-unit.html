@@ -162,7 +162,9 @@ RK3326:</p>
 <li><strong>The USB OTG overlay.</strong> The RK3326 device trees, all but the GKD Pixel 2's,
   leave the OTG port switched off. Without the overlay,
   <a href="usb-networking.html">USB networking</a>
-  binds but nothing reaches the cable. USB networking needs it.</li>
+  binds but nothing reaches the cable. USB networking needs it. The RG351P,
+  RG351M and RG351V are not helped by it:
+  <a href="usb-networking.html#which-units-can-do-which-mode">their port is host only</a>.</li>
 </ul>
 <h2 id="rk3326-finding-the-device-tree-before-flashing">RK3326: finding the device tree before flashing</h2>
 <h3 id="why-rk3326-is-different">Why RK3326 is different</h3>
@@ -313,7 +315,7 @@ needs it has not been recorded yet, so your report needs to say what you used.</
 <p>The launcher's <strong>ABOUT</strong> page shows the unit's own identity, read from the chip:
 the <strong>SOC ID</strong> row. Two units of one model get different ids. <a href="../developers/platform/unit-identity.html">Which unit this is</a>
 explains the id.</p>
-    <p class="foot"><code>users/identify-your-unit.md</code> · changed 2026-12-13</p>
+    <p class="foot"><code>users/identify-your-unit.md</code> · changed 2026-12-24</p>
   </main>
 </div>
 

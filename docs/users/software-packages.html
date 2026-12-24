@@ -470,11 +470,27 @@ description; and, when it is already installed, which version. Then:</p>
 <ul>
 <li><strong>refused</strong>: not one of the platform's (no <code>Sndstation-Kind</code>), or built
   for another architecture;</li>
-<li>otherwise A installs it, with <code>apt-get install /path/to/file.deb</code>, so
-  what it needs comes from the sources.</li>
+<li>otherwise A installs it, with <code>apt-get -f install /path/to/file.deb</code>, so
+  what it needs comes from the sources, and a broken apt is fixed on the
+  way. An interrupted dpkg is finished first. The install is refused if it
+  would remove a package the file does not conflict with, break or replace.</li>
 </ul>
 <p>A package's scripts run as root, like the system's own: the card says so,
 and says to install only a file from a vendor you trust.</p>
+<h3 id="when-apt-is-broken">When apt is broken</h3>
+<p>An install cut off, or a <code>.deb</code> with dependencies nothing provides, leaves
+apt unable to plan anything. The list then says <strong>apt is broken: Y status
+and repair</strong>. <strong>apt status</strong> is also on Y at the Software Updates home, and A
+after a failed install. Its A runs the repair and shows apt's output as it
+runs.</p>
+<p>A unit broken this way still takes a newer sndstation <code>.deb</code> from a card or a
+stick, and is fixed by it.</p>
+<h3 id="updating-sndstation-from-a-deb-file">Updating sndstation from a .deb file</h3>
+<p>The <code>sndstation</code> package says <code>Sndstation-Kind: platform</code>, so <strong>Install a .deb
+file</strong> installs a newer one from a card or a stick. Afterward it asks for a
+restart, because the running launcher is still the old one. The platform is
+never offered, listed as installed or removed on this page; it updates with
+the system.</p>
 <h2 id="publishing-a-source">Publishing a source</h2>
 <p><code>tools/apt-repo.sh</code>, on the publisher's own machine (the signing key stays
 there; nothing publishes from CI):</p>
@@ -555,11 +571,15 @@ behalf. Its safeguards are the handheld's (below), not hidden choices.</p>
 <tbody>
 <tr>
 <td><strong>the list</strong></td>
-<td>the updates, grouped by where they come from (below), each with its versions, size, one-line description and tags: <em>security</em>, <em>new</em> (another update needs it), <em>held</em>, <em>restart</em>. The header says when it was checked and how many sources answered. A opens a package; START installs; Y holds or releases it; X checks again; SELECT opens the sources.</td>
+<td>the updates, grouped by where they come from (below), each with its versions, size, one-line description and tags: <em>security</em>, <em>new</em> (another update needs it), <em>held</em>, <em>restart</em>. The header says when it was checked and how many sources answered. A opens a package; START installs; Y opens <strong>apt status</strong>; X checks again; SELECT opens the sources.</td>
 </tr>
 <tr>
 <td><strong>a package</strong></td>
-<td>its versions, source, sizes, what its tags mean, and its changelog (<code>apt-get changelog</code>, fetched from its source).</td>
+<td>its versions, source, sizes, what its tags mean, and its changelog (<code>apt-get changelog</code>, fetched from its source). Y holds or releases it.</td>
+</tr>
+<tr>
+<td><strong>apt status</strong></td>
+<td>apt's console, every line as apt prints it, each command first: <code>apt-get update</code> (live, as it fetches), <code>dpkg --audit</code>, <code>apt-get check</code> and, when apt is broken, <code>apt-get -s -f install</code>. A repairs when broken; X fetches again; up scrolls back; B returns.</td>
 </tr>
 <tr>
 <td><strong>sources</strong></td>
@@ -622,8 +642,13 @@ through <code>sudo -n</code> by the same sudo rule as Network's and Storage's:</
 </tr>
 <tr>
 <td><code>repair</code></td>
-<td><code>dpkg --configure -a</code>, then <code>apt-get -f install</code></td>
+<td><code>dpkg --configure -a</code>, then <code>apt-get -f install</code> (<code>apt --fix-broken install</code>), also when the first failed over unmet dependencies</td>
 <td>root</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td><code>dpkg --audit</code>, <code>apt-get check</code> and, when broken, <code>apt-get -s -f install</code>: every line, plus <code>broken=yes\|no</code> and <code>held=N</code>. Changes nothing</td>
+<td>the user</td>
 </tr>
 <tr>
 <td><code>changelog PKG</code></td>
@@ -657,7 +682,7 @@ through <code>sudo -n</code> by the same sudo rule as Network's and Storage's:</
 </tr>
 <tr>
 <td><code>install-file FILE</code></td>
-<td><code>apt-get install FILE</code>, when it is one of the platform's</td>
+<td><code>apt-get -f install FILE</code>, when it is one of the platform's, after <code>dpkg --configure -a</code> if dpkg was interrupted. Refused if <code>-f</code> would remove a package the file does not conflict with, break or replace</td>
 <td>root</td>
 </tr>
 <tr>

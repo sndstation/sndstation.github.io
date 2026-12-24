@@ -230,8 +230,8 @@ app:</p>
 </tr>
 <tr>
 <td><code>system capabilities</code></td>
-<td><code>lid</code>, <code>battery</code> (<code>yes\|no</code>), <code>cpu=LEVEL,...</code>, <code>powerkey=yes\|no</code></td>
-<td>what the unit has. <code>cpu</code> is the levels to choose from, empty where there is no choice</td>
+<td><code>lid</code>, <code>battery</code> (<code>yes\|no</code>), <code>cpu=LEVEL,...</code>, <code>powerkey=yes\|no</code>, <code>form=handheld\|pad\|phone\|tvbox</code></td>
+<td>what the unit has. <code>cpu</code> is the levels to choose from, empty where there is no choice. <code>form</code> is the kind of unit, empty when nothing tells</td>
 </tr>
 <tr>
 <td><code>system requests</code></td>
@@ -268,6 +268,13 @@ app:</p>
 <p><code>system powerkey</code>, <code>wake</code> and <code>poweroff</code> are news and not kept, so <code>last()</code>
 has nothing for them. The others are states, kept: a program that subscribes
 late hears the last of each first.</p>
+<h2 id="bluetooth">Bluetooth</h2>
+<p><code>sysrequests::bt</code> asks the daemon for what the launcher's Bluetooth page
+does: <code>scan()</code>, <code>power()</code>, <code>pair()</code>, <code>connect()</code>, <code>disconnect()</code>, <code>forget()</code>,
+<code>trust()</code> and <code>volume()</code>. None of them waits. A refusal is in <code>lastError()</code>,
+and what happens after arrives in the <code>bluetooth</code> category of <code>sysevents</code>
+(<a href="../reference/sndstationd.html#bluetooth-messages">the messages</a>). A scan ends
+after 30 seconds, or when your app does.</p>
 <h2 id="the-example">The example</h2>
 <p><span><code>examples/features</code></span> is one page for each part of the SDK,
 through its public headers alone. Two pages are this one's:</p>
@@ -288,7 +295,7 @@ through its public headers alone. Two pages are this one's:</p>
 <li><a href="device-events.html">Device events</a>: the lid and the headphone socket</li>
 <li><a href="gamepad-layout.html">Gamepad layout</a>: the controls' names</li>
 </ul>
-    <p class="foot"><code>developers/platform/daemon-for-apps.md</code> · changed 2026-12-14</p>
+    <p class="foot"><code>developers/platform/daemon-for-apps.md</code> · changed 2026-12-24</p>
   </main>
 </div>
 
