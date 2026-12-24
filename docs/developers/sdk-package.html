@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Getting started with the sndstation SDK · sndstation docs</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;600&amp;family=Silkscreen&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="../">
+<a class="skip" href="#main">Skip to the page</a>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="../index.html">sndstation <span>docs</span></a>
+    <form class="search" action="../search.html" role="search">
+      <label class="sr-only" for="q">Search the docs</label>
+      <input id="q" name="q" type="search" placeholder="Search the docs" autocomplete="off"
+             spellcheck="false" aria-controls="search-panel" aria-expanded="false" aria-autocomplete="list">
+      <kbd class="key" aria-hidden="true">/</kbd>
+      <div id="search-panel" class="panel" role="listbox" aria-label="Pages found" hidden></div>
+    </form>
+    <a class="out" href="https://sndstation.github.io/">sndstation.github.io</a>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="side" aria-label="Pages">
+<div class="side-group"><ul><li><a href="../index.html">Home</a></li></ul></div>
+<div class="side-group"><span class="group">Users</span><ul><li><a href="../users/supported-hardware.html">Supported hardware</a></li><li><a href="../users/identify-your-unit.html">Identifying your unit</a></li><li><a href="../users/getting-an-image.html">Getting an image, and going back</a></li><li><a href="../users/installation.html">Installation</a></li><li><a href="../users/usb-networking.html">USB networking</a></li><li><a href="../users/launcher.html">The sndstation launcher and session</a></li><li><a href="../users/peripherals.html">Peripherals: what works on your unit</a></li><li><a href="../users/known-issues.html">Known issues</a></li><li><a href="../users/reporting-hardware.html">Reporting a hardware result</a></li><li><a href="../users/software-packages.html">Software Updates</a></li></ul></div>
+<div class="side-group"><span class="group">Developers</span><ul><li><a href="quickstart.html">Quickstart</a></li><li><a href="sdk-package.html" aria-current="page">Getting started with the sndstation SDK</a></li><li><a href="reference/sndstationd.html">sndstationd</a></li><li><a href="reference/power-settings.html">Power settings</a></li><li><a href="platform/audio-page.html">Audio: one model, one decision-maker, a page that shows it</a></li><li><a href="platform/audio-stack.html">The audio stack</a></li><li><a href="platform/audio-device.html">The audio device layer: the mixer, the test signals, the buffer and the card</a></li><li><a href="platform/gamepad-layout.html">Gamepad names, prints and layout</a></li><li><a href="platform/unit-identity.html">Which unit this is</a></li><li><a href="platform/stick-leds.html">The lights around the analog sticks</a></li><li><a href="platform/rt-bench.html">sndstation-rtbench: measuring the audio thread&#x27;s headroom</a></li><li><a href="platform/daemon-for-apps.html">Writing an app that works with sndstationd</a></li><li><a href="platform/device-events.html">Device events</a></li><li><a href="platform/midi.html">MIDI devices</a></li><li><a href="platform/audio-levels.html">Audio levels: the system volume and the maximums</a></li></ul></div>
+<div class="side-group"><span class="group">Device guide</span><ul><li><a href="https://sndstation.github.io/devices/">Handheld Power Rankings</a></li></ul></div>
+  </nav>
+  <main id="main" class="prose">
+    <p class="crumb"><a href="../index.html">Docs</a> / Developers</p>
+<h1 id="getting-started-with-the-sndstation-sdk">Getting started with the sndstation SDK</h1>
+<p>A sndstation app is a C++ program that links <code>libsndstation</code> and is started
+from the unit's launcher. This page takes you from nothing to your own app in
+the launcher's list, with the SDK prebuilt (<code>libsndstation-dev</code>). It takes
+about ten minutes.</p>
+<h2 id="whether-you-need-the-sdk">Whether you need the SDK</h2>
+<p>The SDK is for a program the launcher starts: an app with a screen of its
+own, or a host that loads plugins. It gives that program the unit's screen,
+pad, audio, and MIDI the platform's way, and the CLAP plugin database.</p>
+<p>A CLAP plugin does not need it. A plugin built for Linux arm64 loads on a
+unit as it is: the launcher finds it, checks it, and rates it
+(<span>CLAP plugins</span>). To use the unit's panel and controls,
+the plugin implements <code>clap.embedded-hardware</code>, a draft extension in CLAP's
+own headers, and depends on nothing of sndstation's
+(<span>embedded-hardware.md</span>). If you are
+writing a plugin, the rest of this page is not for you.</p>
+<p>The SDK is at 0.x and is still changing. Its API can change between minor
+versions (<span>stability</span>), and the maintainers expect
+it to keep moving, the CLAP hosting code most of all.</p>
+<h2 id="getting-the-sdk">Getting the SDK</h2>
+<p>The SDK is not published yet. TODO(#367): when, and where, it will be.</p>
+<ul>
+<li>The sndstation repository is private, so its releases page, its source,
+  and <code>examples/hello</code> are open only to people given access. The
+  maintainers share the SDK with developers who ask.</li>
+<li>No GitHub release carries <code>libsndstation-dev</code> or the example zip. The
+  release workflow has built the package since November 25, 2026 (#277),
+  and the zip since November 28 (#289). The last release, <code>v0.17.0</code>, was
+  cut on November 24 (checked December 12, 2026). Every release up to it
+  holds only the platform (<code>sndstation_&lt;v&gt;_arm64.deb</code>) and the vendor list
+  (<code>sndstation-vendors_&lt;v&gt;_all.deb</code>).</li>
+<li>With access to the repository, you build both packages from a checkout:
+  <code>packaging/make-deb.sh</code>, then <code>packaging/make-dev-deb.sh</code>. Each writes
+  into <code>dist/</code>, and the second writes the example zip there too. The
+  checkout's version is the SDK's: on December 12, 2026, <code>CMakeLists.txt</code>
+  had <code>set(SNDSTATION_VERSION 0.22.0)</code>.</li>
+</ul>
+<h2 id="1-installing-the-two-packages">1. Installing the two packages</h2>
+<p>You need both, from the same release, for the machine you build on: <code>arm64</code>
+on a unit, <code>amd64</code> on a desktop.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Package</th>
+<th>What it is</th>
+<th>Why you need it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sndstation</code></td>
+<td>the platform: the launcher, the shared config, the fonts</td>
+<td>your app reads its config and fonts when it runs</td>
+</tr>
+<tr>
+<td><code>libsndstation-dev</code></td>
+<td>the SDK: the library, its headers, and the CMake and pkg-config files</td>
+<td>to build your app</td>
+</tr>
+</tbody>
+</table></div>
+<p>Once you have both (<a href="#getting-the-sdk">Getting the SDK</a>), this installs
+them:</p>
+<pre><code class="language-sh">sudo apt install ./sndstation_*_amd64.deb ./libsndstation-dev_*_amd64.deb
+</code></pre>
+<p><code>apt</code> also installs what the SDK builds against (SDL2, SDL2_ttf, alsa-lib).</p>
+<p>To check the install:</p>
+<pre><code class="language-sh">pkg-config --modversion sndstation
+</code></pre>
+<p>It prints the SDK's version, for example <code>0.22.0</code>.</p>
+<h2 id="2-building-the-example">2. Building the example</h2>
+<p>The example, <code>hello</code>, is a complete app in a zip of its own,
+<code>sndstation-hello-&lt;version&gt;.zip</code>, which <code>make-dev-deb.sh</code> writes into
+<code>dist/</code> beside the package. Its guide is hello's own <code>README.md</code>. You can
+unzip it wherever you keep your code; these commands build it:</p>
+<pre><code class="language-sh">unzip sndstation-hello-*.zip
+cd hello
+cmake -S . -B build
+cmake --build build
+</code></pre>
+<p>With no CMake, <code>make</code> builds it too: its <code>Makefile</code> asks <code>pkg-config</code> for the
+flags.</p>
+<h2 id="3-running-it">3. Running it</h2>
+<pre><code class="language-sh">./build/hello
+</code></pre>
+<p>On a desktop it opens a 640×480 window, the size every screen is designed
+at. The keyboard stands in for the gamepad:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Pad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>arrow keys</td>
+<td>the d-pad</td>
+</tr>
+<tr>
+<td>Z</td>
+<td>A</td>
+</tr>
+<tr>
+<td>X</td>
+<td>B</td>
+</tr>
+<tr>
+<td>Return</td>
+<td>START</td>
+</tr>
+<tr>
+<td>Backspace</td>
+<td>SELECT</td>
+</tr>
+</tbody>
+</table></div>
+<p>Every control is drawn and lights up while held. Holding A (Z) plays the test
+tone. START (Return) quits.</p>
+<p><code>./build/hello --shots out</code> draws one frame into <code>out/hello.bmp</code> without a
+display, which is handy over SSH or in CI.</p>
+<h2 id="4-putting-it-on-the-unit">4. Putting it on the unit</h2>
+<p>It builds on the unit itself: with the <code>arm64</code> packages installed there over
+SSH, step 2 works unchanged. That is slow on a handheld's cores and memory,
+so developers in the community build on a desktop instead
+(<a href="#building-for-a-unit-on-a-desktop">Building for a unit on a desktop</a>) and
+copy the program over. A manifest pointing at your build then adds it to
+the launcher:</p>
+<pre><code class="language-sh">mkdir -p ~/.local/share/sndstation/apps
+sed &quot;s|\&quot;exec\&quot;: *\[\&quot;hello\&quot;\]|\&quot;exec\&quot;: [\&quot;$PWD/build/hello\&quot;]|&quot; hello.json \
+    &gt; ~/.local/share/sndstation/apps/hello.json
+</code></pre>
+<p>The launcher reads its list when it starts, and again each time an app
+quits back to it, so restarting it picks up the manifest. <strong>Hello</strong> is on it: A starts it, and
+START in hello brings the launcher back.</p>
+<h2 id="5-making-it-yours">5. Making it yours</h2>
+<ul>
+<li><strong>Renaming it.</strong> A copy of the directory becomes your app once
+  <code>project(hello …)</code> and <code>add_executable(hello …)</code> in <code>CMakeLists.txt</code>, and
+  <code>"name"</code> in the manifest, are changed.</li>
+<li><strong>Pinning the SDK's version.</strong> <code>find_package(sndstation 0.22 REQUIRED)</code>
+  names the minor version you build against. The SDK is at 0.x: its API can
+  change between minor versions, and <code>CHANGELOG.md</code> says how each time.</li>
+<li><strong>Reading <code>main.cpp</code>.</strong> It is the whole app in three parts: opening the
+  window (the screen, the pad and the UI kit, set up the platform's way),
+  opening the audio with the unit's own settings, then a loop of your own
+  that reads the pad and draws.</li>
+<li><strong>The API is in the headers</strong>, <code>/usr/include/sndstation/</code>.
+  <code>&lt;sndstation/sndstation.h&gt;</code> includes most of them, and everything is in
+  namespace <code>sndstation</code>. The
+  <span>API reference</span>
+  lists every header.</li>
+<li><strong>Keeping your settings</strong> in <code>~/.config/&lt;your app&gt;</code>: your app calls
+  <code>appcfg::setAppName("yourapp")</code> first thing in <code>main</code>, then uses the
+  <code>appcfg::</code> functions. They take and give JSON as text, so any JSON library
+  parses it. If you use nlohmann/json, <code>&lt;sndstation/nlohmann.h&gt;</code> gives you
+  the same calls on parsed objects; your app links its own copy of nlohmann.</li>
+<li><strong>Shipping it as a package.</strong> Your package installs your program and its
+  manifest as <code>/usr/share/sndstation/apps/&lt;your app&gt;.json</code>, and depends on
+  <code>sndstation (&gt;= 0.22)</code>.</li>
+</ul>
+<h2 id="building-for-a-unit-on-a-desktop">Building for a unit on a desktop</h2>
+<p>A unit is Linux on arm64 (<code>aarch64</code>), and its images are Debian trixie. A
+desktop builds for it in a container, and two are in use:</p>
+<ul>
+<li><strong>The project's own, on Ubuntu 22.04.</strong>
+  <span>Building on macOS with Docker</span> makes it and builds an
+  app or a plugin in it. Built there, a program needs no newer glibc than
+  22.04's own, 2.35, so it runs on Ubuntu 22.04 and later and on Debian
+  bookworm and later, the unit's trixie included. sndstation's own release builds the same way.</li>
+<li><strong>A community Dockerfile, on Debian trixie.</strong>
+  <a class="ext" href="https://framagit.org/Simon-L/rocknix-arm64-crosscompile-docker">rocknix-arm64-crosscompile-docker</a>
+  cross-compiles for a unit despite its name: its <code>Dockerfile.debian</code>
+  starts from <code>debian:trixie</code> and installs <code>g++-aarch64-linux-gnu</code>, with a
+  CMake toolchain file beside it. Its author tested it with <code>clap-info</code>, a
+  CLAP host, and a plugin. It is community-maintained, not part of
+  sndstation; check the repository for its license. A program built on
+  trixie can need trixie's newer glibc: sndstation's launcher, built there,
+  asked for 2.38, which Ubuntu 22.04 and Debian bookworm do not have
+  (<span>Which container</span>). The unit's own
+  images are trixie, so it runs there.</li>
+</ul>
+<p>Faust code works the same way: the Faust compiler runs on the desktop and
+turns the DSP into C++, the container compiles that C++ for arm64, and the
+program runs on the unit.</p>
+<p>A cross build reads its compiler flags from a CMake toolchain file, and a
+flag left out there does not show until the program runs on the unit. One
+plugin went from near the limit of an RK3566 to 3 percent of it once its
+toolchain file's flags changed.
+<span>Checks before optimizing</span>
+says how to see what reached the compiler.</p>
+<h2 id="good-to-know">Good to know</h2>
+<ul>
+<li>The library is static, so your program carries the SDK inside it. At run
+  time it needs only the <code>sndstation</code> package.</li>
+<li>It is position-independent, so a CLAP plugin, which is a shared object, can
+  link it too.</li>
+<li>You can build the SDK from source alongside your app instead of installing
+  it, as the
+  <a href="quickstart.html">quickstart</a> describes.</li>
+</ul>
+<h2 id="when-it-does-not-build">When it does not build</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>CMake says</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Could not find a package configuration file provided by "sndstation"</td>
+<td><code>libsndstation-dev</code> is not installed. Installing it, or pointing <code>CMAKE_PREFIX_PATH</code> at where it is, fixes this</td>
+</tr>
+<tr>
+<td>version 0.22.0 is not compatible with requested version "0.21"</td>
+<td>your app asks for another minor version of the SDK: installing that one, or updating the app, fixes this (the CHANGELOG says what changed)</td>
+</tr>
+<tr>
+<td>Package 'sdl2' … not found</td>
+<td>the SDK's build dependencies are missing: <code>sudo apt install -f</code> installs what <code>libsndstation-dev</code> depends on</td>
+</tr>
+</tbody>
+</table></div>
+    <p class="foot"><code>developers/sdk-package.md</code> · changed 2026-12-12</p>
+  </main>
+</div>
+
+<script src="../search-index.js" defer></script>
+<script src="../assets/search.js" defer></script>
+</body>
+</html>

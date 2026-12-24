@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Installation · sndstation docs</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;600&amp;family=Silkscreen&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="../">
+<a class="skip" href="#main">Skip to the page</a>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="../index.html">sndstation <span>docs</span></a>
+    <form class="search" action="../search.html" role="search">
+      <label class="sr-only" for="q">Search the docs</label>
+      <input id="q" name="q" type="search" placeholder="Search the docs" autocomplete="off"
+             spellcheck="false" aria-controls="search-panel" aria-expanded="false" aria-autocomplete="list">
+      <kbd class="key" aria-hidden="true">/</kbd>
+      <div id="search-panel" class="panel" role="listbox" aria-label="Pages found" hidden></div>
+    </form>
+    <a class="out" href="https://sndstation.github.io/">sndstation.github.io</a>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="side" aria-label="Pages">
+<div class="side-group"><ul><li><a href="../index.html">Home</a></li></ul></div>
+<div class="side-group"><span class="group">Users</span><ul><li><a href="supported-hardware.html">Supported hardware</a></li><li><a href="identify-your-unit.html">Identifying your unit</a></li><li><a href="getting-an-image.html">Getting an image, and going back</a></li><li><a href="installation.html" aria-current="page">Installation</a></li><li><a href="usb-networking.html">USB networking</a></li><li><a href="launcher.html">The sndstation launcher and session</a></li><li><a href="peripherals.html">Peripherals: what works on your unit</a></li><li><a href="known-issues.html">Known issues</a></li><li><a href="reporting-hardware.html">Reporting a hardware result</a></li><li><a href="software-packages.html">Software Updates</a></li></ul></div>
+<div class="side-group"><span class="group">Developers</span><ul><li><a href="../developers/quickstart.html">Quickstart</a></li><li><a href="../developers/sdk-package.html">Getting started with the sndstation SDK</a></li><li><a href="../developers/reference/sndstationd.html">sndstationd</a></li><li><a href="../developers/reference/power-settings.html">Power settings</a></li><li><a href="../developers/platform/audio-page.html">Audio: one model, one decision-maker, a page that shows it</a></li><li><a href="../developers/platform/audio-stack.html">The audio stack</a></li><li><a href="../developers/platform/audio-device.html">The audio device layer: the mixer, the test signals, the buffer and the card</a></li><li><a href="../developers/platform/gamepad-layout.html">Gamepad names, prints and layout</a></li><li><a href="../developers/platform/unit-identity.html">Which unit this is</a></li><li><a href="../developers/platform/stick-leds.html">The lights around the analog sticks</a></li><li><a href="../developers/platform/rt-bench.html">sndstation-rtbench: measuring the audio thread&#x27;s headroom</a></li><li><a href="../developers/platform/daemon-for-apps.html">Writing an app that works with sndstationd</a></li><li><a href="../developers/platform/device-events.html">Device events</a></li><li><a href="../developers/platform/midi.html">MIDI devices</a></li><li><a href="../developers/platform/audio-levels.html">Audio levels: the system volume and the maximums</a></li></ul></div>
+<div class="side-group"><span class="group">Device guide</span><ul><li><a href="https://sndstation.github.io/devices/">Handheld Power Rankings</a></li></ul></div>
+  </nav>
+  <main id="main" class="prose">
+    <p class="crumb"><a href="../index.html">Docs</a> / Users</p>
+<h1 id="installation">Installation</h1>
+<blockquote>
+<p><strong>Note:</strong> This page is a draft for #169. Placeholders marked
+TODO(#236/#…) wait on a decision.
+#236 tracks each one, and the second number is the decision's closed issue.</p>
+</blockquote>
+<h2 id="from-flashing-a-card-to-the-launcher">From flashing a card to the launcher</h2>
+<p>For private-beta testers. You need a supported unit
+(<a href="supported-hardware.html">Supported hardware</a>) and an SD card.</p>
+<ol>
+<li><strong>Getting the image.</strong> <a href="getting-an-image.html">Getting an image</a> says
+   where the image for your unit comes from; the stock card stays as it is.</li>
+<li><strong>Flashing the card.</strong> Rufus on Windows, or Raspberry Pi Imager on macOS and Linux,
+   writes the image (<a href="getting-an-image.html#flashing-a-card">Flashing a card</a>).</li>
+<li><strong>Setting up the card.</strong>
+   <a class="ext" href="https://sndstation.github.io/setup/">sndstation.github.io/setup</a> sets
+   up the card for the handheld you choose. The card then goes in the unit
+   (<a href="getting-an-image.html#setting-up-the-card">Setting up the card</a>).</li>
+<li><strong>Switching on.</strong> The unit boots into the launcher on its own screen: the
+   install sets tty1 to log the user in and run <code>sndstation-session</code>
+   (<a href="launcher.html">launcher.md</a>, "Booting into it").</li>
+<li><strong>Checking it.</strong> <a href="#verifying">Verifying</a> lists what a working install
+   shows.</li>
+<li>On the first run, the launcher asks to map the pad if it does not know
+   it, and to set up the sound by ear. Both can be skipped and done later
+   from <strong>Controls</strong> and <strong>Audio</strong>.</li>
+<li><strong>Reporting what you see.</strong> A result, good or bad, goes to
+   <a href="reporting-hardware.html">Reporting a hardware result</a>.</li>
+</ol>
+<p>If the image already carries sndstation, you are done. If you started from
+a plain Debian or Ubuntu image, the package installs as in
+<a href="#installing-on-a-handheld">Installing on a handheld</a>. What the install
+does as root is listed in <span>deb-root.md</span>. Going
+back to the stock firmware is in <a href="getting-an-image.html">Getting an image</a>.</p>
+<p>Whether a given image carries sndstation already is TODO(#236/#124).</p>
+<h2 id="building-from-source">Building from source</h2>
+<p>For developers.</p>
+<p>The third-party libraries in <code>third_party/</code> are git submodules, so a new clone
+takes them along, and a checkout you already have fetches them (and again
+after a pull that moves one):</p>
+<pre><code class="language-sh">git clone --recurse-submodules &lt;url&gt;
+git submodule update --init --recursive   # in an existing checkout
+</code></pre>
+<p>Debian or Ubuntu, on the handheld itself or a desktop:</p>
+<pre><code class="language-sh">sudo apt install build-essential cmake pkg-config libsdl2-dev libsdl2-ttf-dev libsdl2-image-dev libasound2-dev
+cmake -S . -B build
+cmake --build build -j4
+./build/sndstation            # the launcher, in a 640x480 window on a desktop
+</code></pre>
+<p>Tested with SDL 2.0.20 (Ubuntu 22.04, the oldest it is built on) and SDL 2.30
+(Ubuntu 24.04). alsa-lib (<code>libasound2-dev</code>, which <code>libsdl2-dev</code> pulls in
+anyway) gives the audio stream, the mixer, and MIDI their ALSA side; built
+without it, sound is SDL's and MIDI has no devices.</p>
+<p>On macOS, for development: <code>brew install pkg-config sdl2 sdl2_ttf sdl2_image</code>, then the
+same cmake lines.</p>
+<p>A desktop build is fully usable for development. The keyboard stands in for
+the gamepad (arrows, Z/X, Return, Backspace), and <code>--fake-audio rk817</code>
+answers as a handheld's sound card. <code>--fake-net</code> gives <strong>SETTINGS</strong> → <strong>Network</strong> and <strong>Bluetooth</strong> an in-memory
+unit: networks to join, Bluetooth devices to pair, and USB networking and
+SSH to turn on. <code>./build/sndstation-shots DIR</code> writes every screen of the
+launcher as a BMP without a display (<code>tests/shots.cpp</code>; <code>--skin ID</code> draws
+them in a skin). ctest runs it as <code>test_shots</code>.</p>
+<p>Tests, git hooks, and the pre-push checks are in
+<span>CONTRIBUTING</span>.</p>
+<h2 id="installing-on-a-handheld">Installing on a handheld</h2>
+<p>A tagged release (<code>v0.12.0</code>, …) carries two packages for arm64 units, built
+on Ubuntu 22.04. They install on Ubuntu 22.04 and later and Debian bookworm
+and later. Releases up to 0.15.0 were built on Debian trixie and need trixie
+or later:</p>
+<ul>
+<li><code>sndstation_&lt;version&gt;_arm64.deb</code>, the platform;</li>
+<li><code>sndstation-vendors_&lt;version&gt;_all.deb</code>, the unit's vendors.</li>
+</ul>
+<p>How an invitee downloads them is TODO(#236/#120/#122). Both go onto the unit
+and install together:</p>
+<pre><code class="language-sh">sudo apt install ./sndstation_*_arm64.deb ./sndstation-vendors_*_all.deb
+</code></pre>
+<p>To package a checkout instead, <code>packaging/make-deb.sh</code> runs on the unit. It
+builds for the system it runs on and writes both packages to <code>dist/</code>:</p>
+<pre><code class="language-sh">packaging/make-deb.sh           # builds, then packages both into dist/
+sudo apt install ./dist/sndstation_*.deb ./dist/sndstation-vendors_*.deb
+</code></pre>
+<p>The <code>sndstation</code> package recommends <code>sndstation-vendors</code> but does not need
+it. That package holds the vendors the launcher's SHOP page lists, and
+installing it adds each one's apt source (<a href="software-packages.html">Software Updates</a>,
+"Vendors"). Without it the launcher works, and SHOP lists no vendors.</p>
+<p>On a recognized handheld the install also sets the unit up to boot into
+the launcher:
+- a realtime allowance for the audio thread;
+- udev rules for the stick lights and the backlight;
+- tty1 autologin into the session;
+- a sudo rule that lets <strong>SETTINGS</strong> run its network, storage, and updates
+  helpers as root, and lets the unit shut down, restart, and sleep.</p>
+<p>Anywhere else it changes nothing outside <code>/usr/share/sndstation</code>.
+<a href="launcher.html">The launcher</a> has the details and the switches
+(<code>SNDSTATION_BOOT=no</code>, <code>SNDSTATION_USER=…</code>).</p>
+<h2 id="installing-apps-and-plugins">Installing apps and plugins</h2>
+<p>Installing the platform is the only install done at a shell. Everything
+after that comes from the launcher:</p>
+<ul>
+<li><strong>SHOP</strong> has each vendor's apps, instruments, and effects. A on a
+  vendor lists its packages, and A on a package gets it or updates it. A
+  vendor with a beta suite offers it as a second channel: <em>Betas</em>, on the
+  vendor's page, turns it on for that vendor alone.</li>
+<li><strong>SETTINGS</strong> → <strong>Software Updates</strong> → <strong>SNDSTATION</strong> has the sndstation
+  source's own apps, plugins, sounds, and skins.</li>
+<li><strong>SETTINGS</strong> → <strong>Software Updates</strong> → <strong>FROM FILES</strong> installs a full
+  version bought from a vendor, as a <code>.deb</code> file on a card or a stick.</li>
+<li><strong>SETTINGS</strong> → <strong>Software Updates</strong> → <strong>UPDATES</strong> updates everything
+  installed, the platform included.</li>
+</ul>
+<p><a href="software-packages.html">Software Updates</a> describes each of these pages.</p>
+<h2 id="installing-on-a-raspberry-pi">Installing on a Raspberry Pi</h2>
+<p>A Raspberry Pi needs no sndstation image: the two packages install on
+Raspberry Pi OS Lite (trixie), and the install sets the Pi up as a unit
+because Lite has no desktop. Beta slot 8 is the Pi 4. A Pi Zero 2 W
+(November 21, 2026) and a Pi 3B+ (December 4, 2026) were reported working the same way.</p>
+<p>Lite leaves out the GL libraries the launcher draws with. They install
+before the packages:</p>
+<pre><code class="language-sh">sudo apt install libgl1-mesa-dri libegl1 libgles2
+sudo apt install ./sndstation_*_arm64.deb ./sndstation-vendors_*_all.deb
+</code></pre>
+<p>A Pi with a desktop installed is left alone (<code>packaging/make-deb.sh</code>,
+<code>handheld()</code>): the packages install, but it does not boot into the
+launcher. A USB gamepad or keyboard drives it, and HDMI is its screen,
+which makes a Pi the unit to use for a demo on a TV or a stream
+(<a href="known-issues.html">Known issues</a>, HDMI).</p>
+<h2 id="verifying">Verifying</h2>
+<p>A working install on a handheld:</p>
+<ul>
+<li><strong>The unit boots to the launcher on tty1</strong>, with no login prompt, showing the
+  <strong>APPS</strong> page. L1 and R1 change the page: <strong>APPS</strong>, <strong>CLAP</strong>, <strong>SHOP</strong>,
+  <strong>SETTINGS</strong>, <strong>ABOUT</strong>.</li>
+<li><strong>ABOUT shows the unit.</strong> It lists the platform's version, the board, the
+  SOC ID, the kernel, CPU, memory, SDL, the display, and the input device. The
+  SOC ID is how the unit is told from another of its model
+  (<a href="../developers/platform/unit-identity.html">unit-identity.md</a>).</li>
+<li><strong>The pad works.</strong> A unit whose pad is not in the gamepad database opens
+  Controls on a first-run card. With no pad found at all the launcher says "No
+  gamepad found" and leaves to a shell: after five seconds on a handheld, or
+  after thirty on a phone, a tablet or a TV box with Bluetooth on, while it
+  pairs a gamepad in pairing mode by itself (<a href="launcher.html">launcher.md</a>, "No
+  gamepad at all").</li>
+<li><strong>Exit to shell</strong> ends the session and leaves a prompt. It is the last
+  item of the power menu, which MENU (the unit's FN, Home, or MENU key)
+  opens, as does START with SELECT held (<a href="launcher.html">launcher.md</a>, "The
+  power menu"). Logging out logs in again, and the launcher returns. At the
+  prompt a tap of the power key powers the unit off (SETTINGS → Power
+  changes it).</li>
+</ul>
+<p>From a shell on the unit (SSH works), after logging in again so that
+<code>pam_limits</code> has run:</p>
+<pre><code class="language-sh">dpkg -s sndstation | head -3   # the package is installed, and its version
+groups                         # audio, video, input (and dialout for the stick lights)
+ulimit -r                      # 95: the audio thread may run realtime
+</code></pre>
+<p>The install script says which user it set up and warns if that user is
+missing from <code>audio</code>, <code>video</code> or <code>input</code>
+(<a href="launcher.html">launcher.md</a>, "Booting into it"). A realtime refusal is
+said on stderr and shown on <strong>AUDIO</strong> / <strong>DIAGNOSTICS</strong>, row <strong>Thread</strong>
+(<a href="../developers/platform/rt-bench.html">rt-bench.md</a>, "Allowing it").</p>
+<p>On a unit with stick lights, <code>sndstation --led-test</code> lights the rings in
+turn (<a href="../developers/platform/stick-leds.html">stick-leds.md</a>).</p>
+<p>On a desktop, <code>./build/sndstation</code> opens a 640x480 window, and <code>ctest
+--test-dir build</code> runs the tests
+(<span>CONTRIBUTING</span>). Nothing
+else is installed, and nothing boots into it.</p>
+<p>If something is wrong, <a href="known-issues.html">Known issues</a> lists what is known
+so far.</p>
+    <p class="foot"><code>users/installation.md</code> · changed 2026-12-24</p>
+  </main>
+</div>
+
+<script src="../search-index.js" defer></script>
+<script src="../assets/search.js" defer></script>
+</body>
+</html>

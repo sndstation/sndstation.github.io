@@ -30,21 +30,18 @@
 <div class="layout">
   <nav class="side" aria-label="Pages">
 <div class="side-group"><ul><li><a href="../../index.html">Home</a></li></ul></div>
-<div class="side-group"><span class="group">Users</span><ul><li><a href="../../users/identify-your-unit.html">Identifying your unit</a></li><li><a href="../../users/peripherals.html">Peripherals: what works on your unit</a></li></ul></div>
-<div class="side-group"><span class="group">Getting started</span><ul><li><a href="getting-started/images.html">Getting an image, and going back</a></li><li><a href="getting-started/installation.html">Installation</a></li><li><a href="getting-started/quickstart.html">Quickstart</a></li></ul></div>
-<div class="side-group"><span class="group">Hardware</span><ul><li><a href="hardware/supported.html">Supported hardware</a></li><li><a href="hardware/known-issues.html">Known issues</a></li><li><a href="hardware/reporting.html">Reporting a hardware result</a></li></ul></div>
-<div class="side-group"><span class="group">Subsystems</span><ul><li><a href="usb-networking.html">USB networking</a></li><li><a href="launcher.html">The sndstation launcher and session</a></li><li><a href="updates.html">Software packages</a></li><li><a href="rt-bench.html">--rt-bench: measuring the audio thread&#x27;s headroom</a></li><li><a href="audio-page.html" aria-current="page">Audio: one model, one decision-maker, a page that shows it</a></li><li><a href="audio-stack.html">The audio stack</a></li><li><a href="audio-device.html">The audio device layer: the mixer, the test signals, the buffer and the card</a></li><li><a href="gamepad-layout.html">Gamepad names, prints and layout</a></li><li><a href="unit-identity.html">Which unit this is</a></li><li><a href="stick-leds.html">The lights around the analog sticks</a></li><li><a href="device-events.html">Device events</a></li><li><a href="midi.html">MIDI devices</a></li><li><a href="audio-levels.html">Audio levels: the system volume and the maximums</a></li></ul></div>
-<div class="side-group"><span class="group">Project</span><ul><li><a href="../SECURITY.html">Security policy</a></li><li><a href="../CODE_OF_CONDUCT.html">Code of Conduct</a></li><li><a href="../SUPPORT.html">Support</a></li><li><a href="../.github/ISSUE_TEMPLATE/hardware-report.yml.html">hardware-report.yml</a></li></ul></div>
+<div class="side-group"><span class="group">Users</span><ul><li><a href="../../users/supported-hardware.html">Supported hardware</a></li><li><a href="../../users/identify-your-unit.html">Identifying your unit</a></li><li><a href="../../users/getting-an-image.html">Getting an image, and going back</a></li><li><a href="../../users/installation.html">Installation</a></li><li><a href="../../users/usb-networking.html">USB networking</a></li><li><a href="../../users/launcher.html">The sndstation launcher and session</a></li><li><a href="../../users/peripherals.html">Peripherals: what works on your unit</a></li><li><a href="../../users/known-issues.html">Known issues</a></li><li><a href="../../users/reporting-hardware.html">Reporting a hardware result</a></li><li><a href="../../users/software-packages.html">Software Updates</a></li></ul></div>
+<div class="side-group"><span class="group">Developers</span><ul><li><a href="../quickstart.html">Quickstart</a></li><li><a href="../sdk-package.html">Getting started with the sndstation SDK</a></li><li><a href="../reference/sndstationd.html">sndstationd</a></li><li><a href="../reference/power-settings.html">Power settings</a></li><li><a href="audio-page.html" aria-current="page">Audio: one model, one decision-maker, a page that shows it</a></li><li><a href="audio-stack.html">The audio stack</a></li><li><a href="audio-device.html">The audio device layer: the mixer, the test signals, the buffer and the card</a></li><li><a href="gamepad-layout.html">Gamepad names, prints and layout</a></li><li><a href="unit-identity.html">Which unit this is</a></li><li><a href="stick-leds.html">The lights around the analog sticks</a></li><li><a href="rt-bench.html">sndstation-rtbench: measuring the audio thread&#x27;s headroom</a></li><li><a href="daemon-for-apps.html">Writing an app that works with sndstationd</a></li><li><a href="device-events.html">Device events</a></li><li><a href="midi.html">MIDI devices</a></li><li><a href="audio-levels.html">Audio levels: the system volume and the maximums</a></li></ul></div>
 <div class="side-group"><span class="group">Device guide</span><ul><li><a href="https://sndstation.github.io/devices/">Handheld Power Rankings</a></li></ul></div>
   </nav>
   <main id="main" class="prose">
-    <p class="crumb"><a href="../../index.html">Docs</a> / Subsystems</p>
+    <p class="crumb"><a href="../../index.html">Docs</a> / Developers</p>
 <h1 id="audio-one-model-one-decision-maker-a-page-that-shows-it">Audio: one model, one decision-maker, a page that shows it</h1>
 <p>How the unit's audio is set, kept and decided, and why the AUDIO page is
 built the way it is: <code>launcher/audiosetup.cpp</code> and the files beside it, on
 the SDK's <code>audiounit</code>, <code>audiodev</code> and <code>mixerio</code>. The overview, who opens the
 device and when, is <a href="audio-stack.html"><code>audio-stack.md</code></a>. The device layer
-underneath (the card, the buffer, the test signals, MDFourier) is
+underneath (the card, the buffer, and the launcher's test signals and MDFourier) is
 <a href="audio-device.html"><code>audio-device.md</code></a>; the volume and the maximum are
 <a href="audio-levels.html"><code>audio-levels.md</code></a>.</p>
 <h2 id="the-rule">The rule</h2>
@@ -91,7 +88,7 @@ dts somewhere and the string stayed put. Whether the headphone detect bit
 means what it says, and which mux item reaches which physical output, are
 facts you establish by plugging something in and listening.</p>
 <p>So <strong>nothing is guessed</strong>: one unit's answer given to another would take a
-working box and silence it. A board the team has calibrated itself, on our
+working box and silence it. A board we have calibrated ourselves, on our
 own image, has a preset
 (<a href="#system-defaults-a-calibrated-boards-preset">below</a>); every other unit
 has only what was heard on it. The user's <code>audio.json</code> is keyed by
@@ -156,7 +153,7 @@ M8                        while plugged in
 HDMI                      while connected
 </code></pre>
 <ul>
-<li><strong>Automatic</strong>: a USB interface when one is plugged in; else the
+<li><strong>Automatic:</strong> Plays to a USB interface when one is plugged in; else the
   headphones when they are in and the unit can tell; else the speaker.
   HDMI is never chosen automatically.</li>
 <li>There is no "off": "neither speaker nor headphones" is choosing another
@@ -202,10 +199,10 @@ HDMI                      while connected
   second stream and drift correction.</li>
 </ul>
 <h2 id="set-up-by-ear">Set up by ear</h2>
-<p><code>AUDIO / Set up by ear</code> derives the whole profile by asking, at each
+<p><strong>AUDIO</strong> / <strong>Set up by ear</strong> derives the whole profile by asking, at each
 step, the one question a person holding the box can answer: <strong>where do you
 hear it</strong> — speaker, headphones, both, or nothing. Short beeps play
-throughout: 440 Hz, 120 ms in every 600, at −18 dBFS (<code>TestTone::Beeps</code>,
+throughout: 440 Hz, 120 ms in every 600, at −18 dBFS (the launcher's <code>TestTone::Beeps</code>,
 <code>BEEP_LEVEL</code>), never a held tone. The page's volume is not applied to them,
 so a turned-down volume cannot make "nothing" a wrong answer; their level
 and their gaps are what keep a small speaker safe meanwhile.</p>
@@ -228,7 +225,7 @@ different theory, without going back to the hardware.</p>
 <li><code>detect: "mechanical"</code> — some sockets have no detect bit at all and
   switch the speaker themselves. That is a fourth state, not a broken
   version of one of the other three.</li>
-<li><code>speaker_switch</code> — on rk817_ext the speaker mute is factored out into a
+<li><code>speaker_switch</code> — on <code>rk817_ext</code> the speaker mute is factored out into a
   second control (<code>Internal Speakers</code>), so setting the mux alone leaves
   both outputs playing. Empty where the mux suffices. It is also what
   makes "speaker + headphones" a choice there: the headphones' route with
@@ -248,34 +245,34 @@ different theory, without going back to the hardware.</p>
                MDFourier     measurement, for a recorder
 </code></pre>
 <ul>
-<li><strong>Device</strong>: where sound comes out (it was Plays on). ◂▸ steps through the
+<li><strong>Device:</strong> Chooses where sound comes out (it was <strong>Plays on</strong>). ◂▸ steps through the
   choices; A lists every card (CARDS).</li>
-<li><strong>Sample rate</strong> and <strong>Buffer size</strong>: the playing card's, live, offering
+<li><strong>Sample rate</strong> and <strong>Buffer size:</strong> Show the playing card's, live, offering
   only what the device answered when asked; kept per card.</li>
-<li><strong>An output</strong> (A on its row): its user level, Play on it; for the
+<li><strong>An output</strong> (A on its row): Opens its user level, <strong>Play on it</strong>; for the
   built-in card, Set up by ear and, once set up, Corrections (plug
   detection, swap, the speaker switch).</li>
-<li><strong>User level</strong>: a gain on the samples, in software, before the chip;
+<li><strong>User level:</strong> Sets a gain on the samples, in software, before the chip;
   every app plays through it (<a href="audio-levels.html">audio-levels.md</a>).</li>
-<li><strong>System levels</strong>: the chip's own controls. Its playback levels are the
+<li><strong>System levels:</strong> Opens the chip's own controls. Its playback levels are the
   playing output's ceiling, and nothing else sets it: see below.</li>
-<li><strong>TOOLS</strong>: USB interface (while one is plugged in), Diagnostics,
-  MDFourier, each a view of its own.</li>
+<li><strong>TOOLS:</strong> Lists <strong>USB interface</strong> (while one is plugged in), <strong>Diagnostics</strong>
+  and <strong>MDFourier</strong>, each a view of its own.</li>
 </ul>
 <p>The <strong>test sound</strong> is pings peaking at full scale, played at the volume:
 what a loud app does at this volume. The steady sine stays at -12 dBFS (a
-continuous sine is the signal that cooks a small speaker), and so does the
-set-up by ear, which runs before any maximum exists.</p>
+continuous sine is the signal that cooks a small speaker), and the set-up
+by ear, which runs before any maximum exists, beeps at -18 dBFS.</p>
 <p>The page plays into the launcher's stream (<code>launcher/audio.h</code>), opened when
 the launcher starts: its test sounds are a source on that stream's mixer from
 the page's open to its close, at the user level, or past it in System
 levels, where an output's ceiling is judged (on headphones, at the user
 level there too). It is also the one place that reopens that stream:
 a card, a rate, a buffer size (<a href="audio-stack.html"><code>audio-stack.md</code></a>). Built
-alone (<code>--shots</code>, the tests), it has a stream of its own, opened and closed
+alone (<code>sndstation-shots</code>, the tests), it has a stream of its own, opened and closed
 with the page.</p>
 <h3 id="what-holds-across-the-views">What holds across the views</h3>
-<p>The views are also listed in <a href="launcher.html#audio"><code>launcher.md</code></a>. What holds
+<p>The views are also listed in <a href="../../users/launcher.html#audio"><code>launcher.md</code></a>. What holds
 across them:</p>
 <ul>
 <li><strong>The title line answers the question people open an audio page
@@ -285,15 +282,15 @@ across them:</p>
   for a choice, what <em>that choice</em> does. A message takes its place while it
   lasts. There is no help box: the list has the room.</li>
 <li><strong>Nothing waits to be saved.</strong> Every change is written as it is made, and
-  "✓ Saved" shows in the title bar for a moment. <code>--shots</code> writes the
+  "✓ Saved" shows in the title bar for a moment. <code>sndstation-shots</code> writes the
   caption as <code>09a-audio-saved</code>.</li>
 <li><strong>Rows that cannot mean anything are not offered</strong>: a unit not set up has
   no Corrections.</li>
 <li>Choices take ◂▸ and show arrows when selected; rows that open a view take
   A and say so.</li>
 </ul>
-<p>Every <em>reading</em> is in <code>DIAGNOSTICS</code>, with a one-sentence verdict at the top
-and the figures underneath. Every <em>control</em> is in <code>SYSTEM LEVELS</code>.</p>
+<p>Every <em>reading</em> is in <strong>DIAGNOSTICS</strong>, with a one-sentence verdict at the top
+and the figures underneath. Every <em>control</em> is in <strong>SYSTEM LEVELS</strong>.</p>
 <h3 id="plays-on-and-cards-which-card-plays">Plays on and Cards: which card plays</h3>
 <ul>
 <li><strong><code>Device</code></strong> chooses where sound comes out: Automatic, an output of the
@@ -317,13 +314,13 @@ and the figures underneath. Every <em>control</em> is in <code>SYSTEM LEVELS</co
   headphone socket, and Plays on picks <code>vc4hdmi</code> for a screen with speakers.</li>
 </ul>
 <p><code>--fake-audio m8</code> answers as an RG35XX SP with a Dirtywave M8 plugged in
-(<code>Codec</code> plus an S24_3LE-only, 44.1 kHz <code>M8</code>). <code>--shots</code> writes the list as
+(<code>Codec</code> plus an S24_3LE-only, 44.1 kHz <code>M8</code>). <code>sndstation-shots</code> writes the list as
 <code>11b-audio-cards</code>.</p>
 <h3 id="usb-io-is-it-there-and-does-each-output-and-input-work">USB I/O: is it there, and does each output and input work</h3>
-<p>While a USB card is plugged in, MORE has a <strong>USB interface</strong> row: its id,
+<p>While a USB card is plugged in, TOOLS has a <strong>USB interface</strong> row: its id,
 and how many channels it plays and records (<code>M8 · 2 ch out · 24 ch in</code>).
-The row appears and goes with the card, and the page says so in its help
-box wherever it is ("USB interface M8 plugged in: 2 ch out, 24 ch in.").
+The row appears and goes with the card, and the page says so wherever
+it is ("USB interface M8 plugged in: 2 ch out, 24 ch in.").
 A on the row opens <strong>USB I/O</strong>:</p>
 <pre><code> USB I/O                                             M8 · plugged in
  Dirtywave M8 at usb-5101000.usb-1, high speed
@@ -335,19 +332,19 @@ A on the row opens <strong>USB I/O</strong>:</p>
  MAIN T1  T2  T3  T4  T5  T6  T7  T8  MOD DLY REV
 </code></pre>
 <ul>
-<li><strong>What it is:</strong> name, and the format, channel counts and rates of each
+<li><strong>What it is:</strong> Shows the card's name, and the format, channel counts and rates of each
   direction, from the card's own stream file (<a href="audio-device.html">audio-device.md</a> §3.3), as AudioOut's choice
   reads them.</li>
 <li><strong>Play through it:</strong> A makes the card what Plays on chooses. Left goes
   back to the built-in card, since Automatic would land on the USB card
   again.</li>
-<li><strong>Test output:</strong> Off, Out 1 (left), Out 2 (right), Outs 1 + 2. The tone is
-  the page's test tone (<code>testtone.h</code>): a steady 440 Hz at -12 dBFS, held by
+<li><strong>Test output:</strong> Chooses the test tone's output: Off, Out 1 (left), Out 2 (right), or Outs 1 + 2. The tone is
+  the page's test tone (the launcher's, <code>launcher/lib/testtone.h</code>): a steady 440 Hz at -12 dBFS, held by
   a lease, so leaving the view, the page or the launcher silences it.
   Testing moves the sound to the card first, because the tone plays where
   the sound goes. AudioOut plays stereo, so a card's first two outputs are
   the ones offered.</li>
-<li><strong>Inputs:</strong> a meter on every capture channel, 0 to -60 dBFS, falling at
+<li><strong>Inputs:</strong> Shows a meter on every capture channel, 0 to -60 dBFS, falling at
   20 dB a second, teal, then amber from -6 dBFS, and orange at full scale.
   A mark over a meter counts samples at full scale; X clears them. Channels
   that come in pairs are grouped, named under the pair. An M8 recording 24
@@ -361,7 +358,7 @@ S24_LE or S16_LE), on <code>hw</code>, so a level read is the level the card sen
 is open only while USB I/O is on screen. Pulled out, the view says nothing
 is plugged in and the inputs close; plugged in again, they reopen.
 <code>--fake-audio m8multi</code> and the tests make up levels instead of opening a
-device. <code>--shots</code> writes the view as <code>11c-audio-usb</code>.</p>
+device. <code>sndstation-shots</code> writes the view as <code>11c-audio-usb</code>.</p>
 <h3 id="editing-the-mixer">Editing the mixer</h3>
 <p>Every control the card publishes is editable in place, live, and <strong>nothing
 about which controls exist is hardcoded</strong>: a level steps in the card's own
@@ -380,7 +377,7 @@ reason below.</p>
 cannot be one.</strong> Seventeen rk817 units with the same codec and the same
 board string behaved three different ways; any curated list would be wrong
 on some unit within a week, and nothing about a board predicts which. What
-ALSA <em>does</em> say on every card is what KIND each control is — <code>pvolume</code>,
+ALSA <em>does</em> say on every card is what <em>kind</em> each control is — <code>pvolume</code>,
 <code>pswitch</code>, <code>penum</code> — and that is all an editor needs. Which ones matter is
 a per-unit fact, established the way every other per-unit fact here is: a
 person listens, and the file remembers. That is what makes an H700, a USB
@@ -410,36 +407,36 @@ line, where there is no unit to step in.</p>
 <ul>
 <li><strong>A control with both <code>pvolume</code> and <code>cvolume</code> carries two independent
   values</strong>, and <code>amixer sset 'Master' 84%</code> sets <em>both</em> — so adjusting
-  output would drag the capture gain along with it (on rk817_ext, playback
+  output would drag the capture gain along with it (on <code>rk817_ext</code>, playback
   79% and capture 100% collapsing onto one number). Writes to those name
   <code>playback</code>. amixer itself applies a value <em>before</em> it reads a direction
-  word after it, so <code>sset 'Master' 84% playback</code> still set both; the
+  word after it, so <code>sset 'Master' 84% playback</code> still sets both; the
   in-process <code>sset</code> (<a href="audio-device.html">audio-device.md</a> §1) honors it. An undirected <code>volume</code> is one value
   serving both, and is written undirected.</li>
 <li><strong><code>amixer</code> cost about 230 ms per call on an RG351V</strong>: a fork, an exec,
-  and an ALSA config parse off slow storage. See <a href="audio-device.html">audio-device.md</a> §1.</li>
+  and an ALSA config parse off slow storage. <a href="audio-device.html">audio-device.md</a> §1 has the details.</li>
 </ul>
 <h2 id="the-maximum-and-the-signal-that-sets-it">The maximum, and the signal that sets it</h2>
 <p>An output's <strong>maximum</strong> is the set of hardware levels it plays at: its
 0 dB. The volume only turns down from it, so nothing an app does goes
 louder.</p>
-<p>It is defined as what a <strong>full-scale</strong> sample produces, so it is set with
+<p>The maximum is defined as what a <strong>full-scale</strong> sample produces, so it is set with
 one. Judged with pings at -12 dBFS (as the first ceilings were), an app
 reaching full scale plays 12 dB louder than anything heard while setting
 it: four times the amplitude, sixteen times the power, enough to clip the
 amplifier or rattle the speaker. The SDK clips anything past full scale, so
 full scale is the most the analog stages ever see.</p>
-<p><strong>System levels</strong> is where it is set, by ear: turn on the test sound
-(<strong>pings at 0 dBFS</strong>), open System levels, and the pings play past the user
-level, so what is heard is the ceiling itself. Raise the playback levels
-until it distorts, rattles, or is too loud, and back off; each move is kept
-as it is made. On headphones the pings stay at the user level. MDFourier
-finds it by measurement instead: record it on the line output at each
-setting, the highest that does not clip. It measures these levels, as it
+<p><strong>System levels</strong> is where it is set, by ear: with the test sound on
+(<strong>pings at 0 dBFS</strong>) and <strong>System levels</strong> open, the pings play past the user
+level, so what is heard is the ceiling itself. Raising the playback levels
+until the output distorts, rattles, or is too loud, then backing off, sets
+the maximum; each move is kept as it is made. On headphones the pings stay at the user level. MDFourier
+finds it by measurement instead: a recording on the line output at each
+setting shows the highest that does not clip. It measures these levels, as it
 plays past the user level.</p>
 <h2 id="system-defaults-a-calibrated-boards-preset">System defaults: a calibrated board's preset</h2>
-<p><code>config/audiopresets.json</code>, shipped, holds one entry for each board the team
-has calibrated on our own image: what the set-up by ear concluded there, the
+<p><code>config/audiopresets.json</code>, shipped, holds one entry for each board we
+have calibrated on our own image: what the set-up by ear concluded there, the
 speaker's maximum from SYSTEM LEVELS, the card's rate and buffer size, and
 the card as it was. A unit an entry applies to starts set up, at those
 levels. It is not offered the set-up by ear, and the first start's bring-up
@@ -448,7 +445,7 @@ never runs on it.</p>
 <ul>
 <li>the board's model (<code>/proc/device-tree/model</code>);</li>
 <li>the built-in card's ALSA name: <code>A100 Audio Codec</code>, not its id, which the
-  A100 and H616 codecs share;</li>
+  A133's A100 codec and the H700's H616 codec share;</li>
 <li>every control of the card: the same ones, each with the same capabilities,
   range and items. A control the card has and the entry does not is a miss;</li>
 <li>the control the socket is read from, where the set-up follows the plug.</li>
@@ -471,15 +468,15 @@ with <code>amixer</code> or by another program, does not stay moved.</p>
 <p>An entry has no maximum for headphones: a speaker is the board's, headphones
 are not, and the first plug's volume of -18 dB
 (<a href="audio-levels.html#the-value">audio-levels.md</a>) is what covers them.</p>
-<p><strong>Making an entry.</strong> Calibrate the unit: Set up by ear, then SYSTEM LEVELS.
+<p><strong>Making an entry.</strong> The unit is calibrated first: <strong>Set up by ear</strong>, then <strong>SYSTEM LEVELS</strong>.
 <code>sndstation --audio-preset</code> prints its entry, from its <code>audio.json</code> and the
 card as read. A person reads it over, fills in who calibrated it and on
 which image, and adds it to the file. The file's own comment has the format.</p>
 <p>The match cannot see a driver that changes what a control does without
 renaming it: the entry still applies, and is wrong. When a card's driver
 changes, its boards are calibrated again.</p>
-<p><strong>Not built yet:</strong> the page saying whether the unit is on its board's
-defaults, and going back to them (#268). Until then, removing the unit's
+<p><strong>Note:</strong> The page saying whether the unit is on its board's defaults, and
+going back to them, is planned (#268). Until then, removing the unit's
 entry from <code>audio.json</code> does it.</p>
 <h2 id="kept-audiojson-version-3">Kept: audio.json, version 3</h2>
 <p>The user's <code>~/.config/sndstation/audio.json</code>, one entry per machine, under
@@ -550,7 +547,7 @@ unit has not changed.</p>
 <li><strong>A range can change with the kernel</strong>: hence the range kept beside each
   level.</li>
 <li>amixer applies a value <strong>before</strong> it reads a direction word after it, so
-  <code>amixer sset 'PCM' 50 playback</code> set the capture level too. <code>mixerio</code>
+  <code>amixer sset 'PCM' 50 playback</code> sets the capture level too. <code>mixerio</code>
   honors the direction
   (<a href="#two-alsa-details-that-bite-on-real-cards">Two ALSA details</a>, above).</li>
 </ul>
@@ -558,11 +555,10 @@ unit has not changed.</p>
 <p>Built and tested on the fakes (<code>--fake-audio</code>), SDL's disk driver, and an
 alsa-lib control plugin made to answer like the handhelds' cards (mixerio
 against amixer, byte for byte). Still to try on hardware: the in-process
-mixer on each family, "speaker + headphones" on an rk817_ext and an H700,
-SYSTEM LEVELS' full-scale pings on a speaker, the startup apply on a
-unit with a chip ID, and a board's preset on a unit (<code>test_audiopreset</code>
-checks it on the H616 fake).</p>
-    <p class="foot">From <code>docs/audio-page.md</code> in sndstation/sndstation, at 3d5c5ed. That repository is private for now.</p>
+mixer on each family, "speaker + headphones" on an <code>rk817_ext</code> and an H700,
+SYSTEM LEVELS' full-scale pings on a speaker, and the startup apply on a
+unit with a chip ID.</p>
+    <p class="foot"><code>developers/platform/audio-page.md</code> · changed 2026-12-14</p>
   </main>
 </div>
 

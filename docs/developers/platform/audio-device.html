@@ -30,21 +30,21 @@
 <div class="layout">
   <nav class="side" aria-label="Pages">
 <div class="side-group"><ul><li><a href="../../index.html">Home</a></li></ul></div>
-<div class="side-group"><span class="group">Users</span><ul><li><a href="../../users/identify-your-unit.html">Identifying your unit</a></li><li><a href="../../users/peripherals.html">Peripherals: what works on your unit</a></li></ul></div>
-<div class="side-group"><span class="group">Getting started</span><ul><li><a href="getting-started/images.html">Getting an image, and going back</a></li><li><a href="getting-started/installation.html">Installation</a></li><li><a href="getting-started/quickstart.html">Quickstart</a></li></ul></div>
-<div class="side-group"><span class="group">Hardware</span><ul><li><a href="hardware/supported.html">Supported hardware</a></li><li><a href="hardware/known-issues.html">Known issues</a></li><li><a href="hardware/reporting.html">Reporting a hardware result</a></li></ul></div>
-<div class="side-group"><span class="group">Subsystems</span><ul><li><a href="usb-networking.html">USB networking</a></li><li><a href="launcher.html">The sndstation launcher and session</a></li><li><a href="updates.html">Software packages</a></li><li><a href="rt-bench.html">--rt-bench: measuring the audio thread&#x27;s headroom</a></li><li><a href="audio-page.html">Audio: one model, one decision-maker, a page that shows it</a></li><li><a href="audio-stack.html">The audio stack</a></li><li><a href="audio-device.html" aria-current="page">The audio device layer: the mixer, the test signals, the buffer and the card</a></li><li><a href="gamepad-layout.html">Gamepad names, prints and layout</a></li><li><a href="unit-identity.html">Which unit this is</a></li><li><a href="stick-leds.html">The lights around the analog sticks</a></li><li><a href="device-events.html">Device events</a></li><li><a href="midi.html">MIDI devices</a></li><li><a href="audio-levels.html">Audio levels: the system volume and the maximums</a></li></ul></div>
-<div class="side-group"><span class="group">Project</span><ul><li><a href="../SECURITY.html">Security policy</a></li><li><a href="../CODE_OF_CONDUCT.html">Code of Conduct</a></li><li><a href="../SUPPORT.html">Support</a></li><li><a href="../.github/ISSUE_TEMPLATE/hardware-report.yml.html">hardware-report.yml</a></li></ul></div>
+<div class="side-group"><span class="group">Users</span><ul><li><a href="../../users/supported-hardware.html">Supported hardware</a></li><li><a href="../../users/identify-your-unit.html">Identifying your unit</a></li><li><a href="../../users/getting-an-image.html">Getting an image, and going back</a></li><li><a href="../../users/installation.html">Installation</a></li><li><a href="../../users/usb-networking.html">USB networking</a></li><li><a href="../../users/launcher.html">The sndstation launcher and session</a></li><li><a href="../../users/peripherals.html">Peripherals: what works on your unit</a></li><li><a href="../../users/known-issues.html">Known issues</a></li><li><a href="../../users/reporting-hardware.html">Reporting a hardware result</a></li><li><a href="../../users/software-packages.html">Software Updates</a></li></ul></div>
+<div class="side-group"><span class="group">Developers</span><ul><li><a href="../quickstart.html">Quickstart</a></li><li><a href="../sdk-package.html">Getting started with the sndstation SDK</a></li><li><a href="../reference/sndstationd.html">sndstationd</a></li><li><a href="../reference/power-settings.html">Power settings</a></li><li><a href="audio-page.html">Audio: one model, one decision-maker, a page that shows it</a></li><li><a href="audio-stack.html">The audio stack</a></li><li><a href="audio-device.html" aria-current="page">The audio device layer: the mixer, the test signals, the buffer and the card</a></li><li><a href="gamepad-layout.html">Gamepad names, prints and layout</a></li><li><a href="unit-identity.html">Which unit this is</a></li><li><a href="stick-leds.html">The lights around the analog sticks</a></li><li><a href="rt-bench.html">sndstation-rtbench: measuring the audio thread&#x27;s headroom</a></li><li><a href="daemon-for-apps.html">Writing an app that works with sndstationd</a></li><li><a href="device-events.html">Device events</a></li><li><a href="midi.html">MIDI devices</a></li><li><a href="audio-levels.html">Audio levels: the system volume and the maximums</a></li></ul></div>
 <div class="side-group"><span class="group">Device guide</span><ul><li><a href="https://sndstation.github.io/devices/">Handheld Power Rankings</a></li></ul></div>
   </nav>
   <main id="main" class="prose">
-    <p class="crumb"><a href="../../index.html">Docs</a> / Subsystems</p>
+    <p class="crumb"><a href="../../index.html">Docs</a> / Developers</p>
 <h1 id="the-audio-device-layer-the-mixer-the-test-signals-the-buffer-and-the-card">The audio device layer: the mixer, the test signals, the buffer and the card</h1>
 <p>How sound gets from <code>AudioOut</code> to the card, and what the platform measures on
 the way: the hardware mixer, read and written in-process; the test signal and
 MDFourier; the buffer and the rate; which card plays; and where plug
 detection is read. The code is the SDK's <code>audiodev</code>, <code>mixerio</code>, <code>audioout</code>,
-<code>alsastream</code> and <code>audiocard</code>, and the test tone <code>testtone</code>.</p>
+<code>alsastream</code> and <code>audiocard</code>. The test tone (<code>testtone</code>) and MDFourier
+(<code>mdfourier</code>) are the launcher's, in
+<span><code>launcher/lib/</code></span>;
+that library is not installed and is not API, so an app does not use them.</p>
 <p>The overview, who opens the device and when, is
 <a href="audio-stack.html"><code>audio-stack.md</code></a>. The unit's profile, the set-up by ear and
 the AUDIO page are <a href="audio-page.html"><code>audio-page.md</code></a>; the volume and the
@@ -69,11 +69,14 @@ every write form the code uses landing on the same state. A read is about
 <p>The reads still run on the poller (<code>audiodev::poll</code>) for the page, behind
 generation counters (<code>mixerGen()</code>, <code>socketGen()</code>), and
 <code>poll::setSynchronous(headless)</code> puts them on the calling thread under
-<code>--shots</code>. alsa-lib's configuration-parser noise goes through the same
+<code>sndstation-shots</code>. alsa-lib's configuration-parser noise goes through the same
 filter as SDL's (<code>rt::hookAlsaErrors</code>).</p>
 <h2 id="2-the-test-signal">2. The test signal</h2>
-<p><code>AUDIO</code> has a <code>Test sound</code> row, so where sound comes out and how loud can
-be checked without leaving for an instrument.</p>
+<p><strong>AUDIO</strong> has a <strong>Test sound</strong> row (Off, Pings, Steady tone), so where sound
+comes out and how loud can be checked without leaving for an instrument.
+The generator (<code>TestTone</code>, <span><code>launcher/lib/testtone.h</code></span>)
+is the launcher's. An app has no test tone to call, and plays what it makes.
+It has these signals:</p>
 <div class="table"><table>
 <thead>
 <tr>
@@ -88,11 +91,11 @@ be checked without leaving for an instrument.</p>
 </tr>
 <tr>
 <td><strong>SINE</strong></td>
-<td>the steady 440 the wizard uses. Still right for "does this socket carry sound at all", still the wrong thing to walk away from.</td>
+<td>the steady 440 (<code>Steady tone</code>). Still right for "does this socket carry sound at all", still the wrong thing to walk away from.</td>
 </tr>
 <tr>
 <td><strong>BURSTS</strong></td>
-<td>the pings' notes, sparser: 150 ms in every 600. The same peaks at a quarter of the heat (<code>TestTone::Signal::Bursts</code>).</td>
+<td>the pings' notes, sparser: 150 ms in every 600. The same peaks at a quarter of the heat (<code>TestTone::Signal::Bursts</code>). Not on the row.</td>
 </tr>
 <tr>
 <td><strong>MDFOURIER</strong></td>
@@ -100,7 +103,7 @@ be checked without leaving for an instrument.</p>
 </tr>
 </tbody>
 </table></div>
-<p>A continuous sine at a working level is the one signal that will cook a
+<p>A continuous sine at a working level is the one signal that cooks a
 1-watt handheld speaker, because it is the only one with no duty cycle to
 hide behind — hence bursts by default and a warn color on the constant
 one.</p>
@@ -109,15 +112,15 @@ a moment on each. A small driver rolling off, a cabinet buzzing at one
 note, or an analog stage distorting only at the top all announce themselves
 in a sequence and hide in a single tone.</p>
 <p>The steady sine sits at <strong>−12 dBFS</strong> — the reference MDFourier's sweeps and
-noise share — and so does everything the set-up by ear plays. The pings and
-bursts play at <strong>full scale</strong> where a maximum is judged (SYSTEM LEVELS, past
+noise share. The set-up by ear plays beeps at −18 dBFS
+(<code>TestTone::BEEP_LEVEL</code>). The pings play at <strong>full scale</strong> where a maximum is judged (<strong>SYSTEM LEVELS</strong>, past
 the volume, but not on headphones) and as the main page's test sound (at
 the volume): an output's
 maximum is what a full-scale sample produces (<a href="audio-levels.html#maximums">audio-levels.md</a>). Every constant is in milliseconds converted at the running
 rate, so the sequence sounds the same on a card that came back at 44100 as
 on one that gave 48000.</p>
 <h3 id="21-the-sequence-is-a-function-of-the-sample-clock-and-holds-no-state">2.1 The sequence is a function of the sample clock and holds no state</h3>
-<p><code>m_samplePos</code> advances by <code>frames</code> every callback whether the tone plays or
+<p><code>m_pos</code> advances by <code>frames</code> every callback whether the tone plays or
 not, so <strong>which burst is sounding, how far into it, and what the sine is
 doing there are all derived from the sample's number</strong>. Two runs at the
 same sample position are bit-identical. <code>off == 0</code> gives <code>sin(0)</code>, so every
@@ -141,7 +144,7 @@ cut one. A deliberate choice of signal rewinds to the bottom octave;
 nothing else does.</p>
 <p>A dropped burst stays dropped rather than being replayed, which is the
 better answer for a test signal: a dropout you can hear as a missing ping
-is a dropout you know about. The page and the mixer show a <strong>dropout
+is a dropout you know about. The <strong>Test sound</strong> row shows a <strong>dropout
 count</strong> beside the signal name when it is not zero, which turns "it stutters" into a
 number.</p>
 <h3 id="23-the-fixtures">2.3 The fixtures</h3>
@@ -167,7 +170,7 @@ slot calls for:</p>
  @2.40s slot 8  ~217 Hz  180ms
 </code></pre>
 <p>A fixture that cannot fail is not evidence. That is also where the
-MDFourier sequence gets checked when it arrives. <code>test_testtone</code> checks the
+MDFourier run is checked (<code>--tone-wav mdfourier</code>, above). <code>test_testtone</code> checks the
 same property without anyone listening: a run whose lease lapses twice must
 be, wherever it plays, sample for sample the run that never lapsed — and
 fails when the generator is made to rewind.</p>
@@ -175,12 +178,17 @@ fails when the generator is made to rewind.</p>
 <p><a class="ext" href="https://junkerhq.net/MDFourier/">MDFourier</a> compares a recording of a known
 signal against the signal itself, so the samples have to reach the DAC
 exactly as rendered. The signal is pinobatch's <code>mdfourier-dac</code>, as a C++
-port (<code>src/mdfourier/</code>, zlib) that is bit-exact with the Python original,
+port (<code>launcher/lib/mdfourier/</code>, zlib) that is bit-exact with the Python original,
 run under the NumPy 1.x it was written for, at 44.1, 48, 88.2, 96, 176.4 and
 192 kHz. Under NumPy 2 the script's pink noise overflows int16 and wraps;
 the port renders that reading too, on a switch (below), and
-<code>src/mdfourier/README.md</code> has the detail. <code>MDFourierRun</code>
-(<code>include/sndstation/mdfourier.h</code>) plays it:</p>
+<code>launcher/lib/mdfourier/README.md</code> has the detail. <code>MDFourierRun</code>
+(<span><code>launcher/lib/mdfourier.h</code></span>)
+plays it. It is the launcher's, not an SDK class. It needs the exact path,
+which skips the volume the person set and the dither, and which is why it
+stays out of the SDK: nothing an app plays should skip them. <code>AudioOut</code> keeps
+the path private and names one friend, <code>AudioOutExact</code>
+(<code>launcher/lib/audioexact.h</code>), which only the launcher's library defines.</p>
 <div class="table"><table>
 <thead>
 <tr>
@@ -195,7 +203,7 @@ the port renders that reading too, on a switch (below), and
 </tr>
 <tr>
 <td>Exact</td>
-<td>the int16 samples go to the device through <code>AudioOut::setExact</code>: after the app's render, in place of it; no dither, no gain, no clip. S16 is a copy and S32 the sample shifted up 16 bits. F32 is converted again after this program, so it is refused.</td>
+<td>the int16 samples go to the device through <code>AudioOutExact</code> (the private <code>AudioOut::setExact</code>): after the app's render, in place of it; no dither, no gain, no clip. S16 is a copy and S32 the sample shifted up 16 bits. F32 is converted again after this program, so it is refused.</td>
 </tr>
 <tr>
 <td>Once</td>
@@ -215,7 +223,7 @@ the port renders that reading too, on a switch (below), and
 type, with what the device is handed and what the card runs, and refuses to
 start, saying why, when:</p>
 <ul>
-<li>the rate is not one of the six (choose one in <code>Sample rate</code>);</li>
+<li>the rate is not one of the six (you can choose one in <strong>Sample rate</strong>);</li>
 <li>the card runs at another rate, i.e. ALSA is resampling;</li>
 <li>the output format is f32;</li>
 <li>the sound is going to the speaker (a USB card has none; on a desktop the
@@ -223,14 +231,14 @@ start, saying why, when:</p>
 </ul>
 <p>The first start each time the page is opened asks once: full scale at the
 end, line output to a recorder, nobody's headphones. While it plays the
-page forks nothing (no <code>amixer</code> reads, as for the test tones), and the run
+page forks nothing (its mixer reads are in-process, §1), and the run
 ends if the device under it changes (a card plugged in, a rate or size
 moved): that is a gap the recorder heard. <code>B</code> stops it; leaving the page
 does too.</p>
 <p>A run that completes says so, and that it had no underruns; the recording
 is then the one to analyze, at the rate shown.</p>
 <p><strong>The reference file.</strong> Preparing the run also writes the whole signal as a
-16-bit .wav on the unit, for the recording to be compared with, and the view
+16-bit <code>.wav</code> on the unit, for the recording to be compared with, and the view
 shows where and whether it is there:</p>
 <pre><code>~/.local/share/sndstation/mdfourier/mdfourier-dac-48000-numpy1.wav
 </code></pre>
@@ -238,7 +246,7 @@ shows where and whether it is there:</p>
 and NumPy reading, written once, on the worker, to a temporary name and
 renamed, so a file under the name is always whole; a later prepare finds it
 and leaves it. It is the very render the run plays (<code>test_mdfourier</code> reads
-one back and checks it against the script's checksum), so <code>scp</code> it off, or
+one back and checks it against the script's checksum), so you can <code>scp</code> it off, or
 pull the card. <code>sndstation --tone-wav mdfourier[:RATE][:numpy2] out.wav</code>
 writes the same file on a desk.</p>
 <p><strong>Which NumPy.</strong> <code>system.json</code>'s <code>audio.mdfourier_numpy</code> picks how the
@@ -267,7 +275,7 @@ line, and the file is named for it.</p>
 run in uneven blocks and compares with the reference checksums, writes and
 reads back a reference file, and checks an underrun's stop;
 <code>test_mdfourier_ref</code> renders each rate with the Python original
-(<code>tests/reference/</code>, needs numpy) and <code>cmp</code>s the files, for NumPy 1.x's
+(<code>tests/reference/</code>, needs <code>numpy</code>) and <code>cmp</code>s the files, for NumPy 1.x's
 reading and, where NumPy 2 is installed, for NumPy 2's; <code>test_audiosetup</code>
 opens the view on SDL's disk device and finds the reference file where the
 view says, for each value of the switch; <code>test_audioout</code>
@@ -297,7 +305,7 @@ on and the app rendering underneath, and checks what the device was handed.</p>
 </tr>
 <tr>
 <td>sample rate</td>
-<td><strong>ours, from the page.</strong> <code>Sample rate</code> changes it live (§3.2), saved in the unit's <code>audio.json</code> beside the period size; <code>0</code> is Default. <code>audio.sample_rate</code> in <code>system.json</code> is only the default a unit has not changed.</td>
+<td><strong>ours, from the page.</strong> <code>Sample rate</code> changes it live (§3.2), saved in the unit's <code>audio.json</code> beside the period size; <code>0</code> is <strong>Default</strong>. <code>audio.sample_rate</code> in <code>system.json</code> is only the default a unit has not changed.</td>
 </tr>
 <tr>
 <td>format, access</td>
@@ -326,13 +334,13 @@ DMA. On an H700 under PREEMPT_RT that storm is a kernel panic
 (<code>sun6i_dma_interrupt</code>, racing a stop), while <code>aplay</code>, which fills the
 whole buffer before it starts again, came through 200 forced underruns at
 32 frames on the same kernel without a mark.</p>
-<p>So the stream does what aplay does:</p>
+<p>So the stream does what <code>aplay</code> does:</p>
 <ul>
 <li><strong>start threshold = the buffer</strong>: nothing plays until the buffer is
   full, at the first start and after every underrun;</li>
 <li>an underrun is recovered with <code>snd_pcm_recover</code> (prepared again, then
-  refilled), which also reports it, so the click count on DIAGNOSTICS is the same;</li>
-<li>the writer <strong>blocks</strong> in <code>snd_pcm_writei</code>, as aplay and SDL do: the
+  refilled), which also reports it, so the click count on <strong>DIAGNOSTICS</strong> is the same;</li>
+<li>the writer <strong>blocks</strong> in <code>snd_pcm_writei</code>, as <code>aplay</code> and SDL do: the
   kernel waits for exactly the frames still to be written. A non-blocking
   writer that waits with <code>snd_pcm_wait</code> does not work: a write takes the
   few frames free between two interrupts, the writes stop lining up with
@@ -350,7 +358,7 @@ said in the log, for the first five then every hundred: whether the writer
 was late (more time since its last write than that write left queued) or
 the card ran dry with audio still queued.</p>
 <p>The callback is the same one SDL called: the same conversion, metering,
-timing and realtime raise; a change the callback reads (<code>setExact</code>) is
+timing and realtime raise; a change the callback reads (the exact path's function) is
 made under the stream's fill lock instead of SDL's device lock.</p>
 <h3 id="31-the-sizes-offered-are-the-sizes-the-device-gave">3.1 The sizes offered are the sizes the device gave</h3>
 <p>How finely the period can be set is a property of the driver <em>and</em> the
@@ -371,7 +379,7 @@ hardware, and none of it can be looked up:</p>
   sndstation asks for powers of two only, at startup as well (a
   <code>buffer_frames</code> of 1000 in <code>system.json</code> used to reach that bug).</li>
 </ul>
-<p>So the first press on <code>Buffer size</code> <strong>asks</strong>: the running device is closed,
+<p>So the first press on <strong>Buffer size</strong> <strong>asks</strong>: the running device is closed,
 fifteen sizes — the powers of two from 32 to 4096 and the halfway points
 between them, or just the powers of two where those are all it is safe to
 ask — are each opened paused and closed again, and the distinct sizes that
@@ -419,21 +427,21 @@ wrong.</p>
 <p>Measured through the real callback on SDL's disk backend: the test sine
 reads 440.00 Hz at 22.05, 44.1, 48 and 96 kHz after every sequence of
 changes tried, at -12 dBFS throughout.</p>
-<p>Which is why <code>DIAGNOSTICS</code> prints <strong>ASKED FOR</strong> and <strong>GOT</strong> on adjacent
+<p>Which is why <strong>DIAGNOSTICS</strong> prints <strong>ASKED FOR</strong> and <strong>GOT</strong> on adjacent
 lines.
 The numbers come from <code>/proc/asound/cardN/pcmNp/subN/hw_params</code> and
 <code>status</code> — <strong>no device is opened to ask</strong>, so nothing is disturbed, and the
 stream is found by looking for the one that is not <code>closed</code>, on whichever
 card it turned out to be.</p>
-<p>The row worth watching is <strong>WORST MARGIN</strong>: <code>buffer_size - avail_max</code>.
+<p>The row worth watching is <strong>Safety margin</strong>: <code>buffer_size - avail_max</code>.
 <code>avail_max</code> is the high-water mark of how empty the buffer ever got, so
 this is the distance from an xrun the run has <em>actually survived</em>, as
 opposed to the nominal figure. It turns warn-colored below one period,
 which is one late wakeup from a dropout.</p>
-<p><code>DIAGNOSTICS</code> also measures the callback itself — gap, render time, and a
+<p><strong>DIAGNOSTICS</strong> also measures the callback itself — gap, render time, and a
 count of late arrivals (&gt;1.5 periods) — with <code>SDL_GetPerformanceCounter</code>,
 which is a vDSO read and safe from a callback.</p>
-<p>What it calls a <strong>click</strong>, there and on the Buffer size row, is an
+<p>What it calls a <strong>click</strong>, there and on the <strong>Buffer size</strong> row, is an
 <strong>underrun</strong> as alsa-lib reports it: the stream (§3.0, or SDL's ALSA
 backend) recovers every one with <code>snd_pcm_recover</code>, which reports it, and the program counts those
 reports for the whole run (<code>rt::alsaRecoveries</code>). Late callbacks are kept
@@ -451,9 +459,9 @@ iec958…) against every card, complaining about each that does not fit: a
 two-card RGB30 printed dozens of <code>Unknown parameter CARD</code> a scan, none
 about anything playing. One line says they are hidden;
 <code>SNDSTATION_ALSA_VERBOSE=1</code> shows them, for debugging an <code>asound.conf</code>
-of one's own. Everything else alsa-lib says, <code>underrun occurred</code>
+of your own. Everything else alsa-lib says, <code>underrun occurred</code>
 included, prints as before.</p>
-<p><strong>Raise <code>Buffer size</code> first</strong> if it reports underruns. 512
+<p>If it reports underruns, we recommend raising <strong>Buffer size</strong> first. 512
 doubles the margin and costs 5 ms; on a box where the UI, Mesa and a forked
 <code>amixer</code> all compete for four cores, that is usually the difference between
 clicking and not.</p>
@@ -461,9 +469,9 @@ clicking and not.</p>
 0 = an ordinary thread), raised by the thread itself on its first
 callback, and may be pinned to a core (<code>audio.cpu</code>). It needs an rtprio
 allowance, which the package grants the <code>audio</code> group on a handheld; without one the raise
-is refused and DIAGNOSTICS shows the thread as ordinary, in the warning
-color. What it changes was measured, not assumed: see
-<a href="rt-bench.html"><code>rt-bench.md</code></a>.</p>
+is refused and <strong>DIAGNOSTICS</strong> shows the thread as ordinary, in the warning
+color. What it changes was measured, not assumed;
+<a href="rt-bench.html"><code>rt-bench.md</code></a> has the measurements.</p>
 <h3 id="33-which-alsa-device-the-card-itself-not-default">3.3 Which ALSA device: the card itself, not <code>default</code></h3>
 <p>sndstation opens <strong><code>hw:&lt;card&gt;,0</code></strong> rather than <code>default</code>. The stream run
 here (§3.0) opens the device it is named; for SDL, which reads <code>AUDIODEV</code>
@@ -474,8 +482,7 @@ same device.</p>
 it. So the last <code>AudioOut</code> to close puts it back as the process found it:
 unset, or what was set outside. An app the launcher starts afterward
 chooses its card by the rule below, as it would started from a shell,
-rather than taking the launcher's choice for a user's (rule 1), and
-playing through SDL's own ALSA stream instead of its own.</p>
+rather than taking the launcher's choice for a user's (rule 1).</p>
 <p><code>default</code> on a system with no ALSA configuration is alsa-lib's <code>plug</code> over
 that same card. It offers nothing to share — there is no dmix in it — and
 <code>plug</code> drives the card through <strong>MMAP</strong>. On an RG351V (RK3326, mainline
@@ -490,10 +497,10 @@ arrive already in an integer format (§3.4), so nothing is lost by skipping
 <p>The rule, in order:</p>
 <ol>
 <li><strong><code>AUDIODEV</code> set in the environment</strong> — used as given.</li>
-<li><strong><code>audio.alsa_pcm</code> in system.json</strong>, if not empty — used as given,
+<li><strong><code>audio.alsa_pcm</code> in <code>system.json</code></strong>, if not empty — used as given,
    <code>"default"</code> included.</li>
-<li><strong>Plays on names a card</strong> (USB or HDMI) that is plugged in — that card.
-   Not plugged in, Automatic until it is. Plays on one of the built-in
+<li><strong>The Plays on row names a card</strong> (USB or HDMI) that is plugged in — that card.
+   Not plugged in, <strong>Automatic</strong> until it is. <strong>Plays on</strong> one of the built-in
    card's outputs takes the built-in card (rule 6) whatever is plugged in.</li>
 <li><strong>Plays on is Automatic (the default) and a USB card that plays is
    plugged in</strong> — that card. Someone plugged it in to hear it.</li>
@@ -517,10 +524,11 @@ arrive already in an integer format (§3.4), so nothing is lost by skipping
    name does (Loopback, Dummy, VirMIDI). A virtual card is taken only when
    named, or when there is no hardware at all. With nothing but display outputs, the first of them.</li>
 </ol>
-<p>A card picked by rule 3 or 4 that will not open (busy, or a USB card whose
+<p>A card picked by rule 3 or 4 that does not open (busy, or a USB card whose
 <code>/dev/snd</code> node udev has not finished with) falls back to the built-in
-card, and is tried again two seconds later. A device picked by rule 2, 3,
-4 or 6 that still will not open gets one retry on <code>default</code>, so a wrong
+card, and is tried again two seconds later (then twice as long each time,
+up to 30 s). A device picked by rule 2, 3,
+4 or 6 that still does not open gets one retry on <code>default</code>, so a wrong
 guess costs the log a line, not the program its sound. The log says which
 device was used and why.</p>
 <p><strong>USB cards say what they take.</strong> <code>/proc/asound/cardN/stream0</code> lists every
@@ -556,20 +564,21 @@ bottom, so the first time a USB card is played to, a <code>PCM</code> or <code>M
 playback level at 0% is raised to 50%, <strong>once</strong>. (On a real M8 set to 0%
 this raised <code>PCM</code> to 128 of 255; the M8 then kept 50% across a cable pull
 and replug. The M8 has two controls both named <code>PCM</code>, and only the first,
-<code>'PCM',0</code>, is reached.) The unit's audio.json records it under the card's
+<code>'PCM',0</code>, is reached.) The unit's <code>audio.json</code> records it under the card's
 endpoint (<code>usb:&lt;vendor&gt;:&lt;product&gt;</code>, <code>"raised": true</code>), and a card with that
 record is never touched again on this unit: a level turned down afterward
 stays down. No other level is touched; a USB interface's other playback
 levels are often input monitoring.</p>
 <p><strong>More than two channels.</strong> The stream file lists each endpoint's
 channel count (<code>Channels: 24</code>). <code>audiocard</code> keeps them per direction
-(<code>Card::channels</code>, <code>Card::capChannels</code>), and CARDS shows them:
+(<code>Card::channels</code>, <code>Card::capChannels</code>), and <strong>CARDS</strong> shows them:
 <code>Plays S24_3LE 2 ch 44.1 kHz · Records S24_3LE 24 ch 44.1 kHz</code>. AudioOut
 plays stereo and asks for 2 channels, so a card whose playback is 2
-channels is used exactly as before. sndstation does not record; a card's
-capture channels are listed for the person choosing, and an app that
-records opens them itself (<code>hw:CARD=M8,DEV=0</code>, all channels at once).</p>
-<p>A Dirtywave M8 in its <strong>multichannel USB mode</strong> (SYSTEM → USB AUDIO MODE,
+channels is used exactly as before. A card's capture channels are listed
+for the person choosing, and an app that records opens them through
+<code>AudioIn</code> (<code>audioin.h</code>; <a href="audio-stack.html">audio-stack.md</a>, "Recording"): on
+<code>hw:CARD=M8,DEV=0</code>, all channels at once.</p>
+<p>A Dirtywave M8 in its <strong>multichannel USB mode</strong> (<strong>SYSTEM → USB AUDIO MODE</strong>,
 firmware 6.5.0 and later) is that case. It still plays 2 channels, and
 records 24. Dirtywave's channel order is:</p>
 <div class="table"><table>
@@ -602,9 +611,9 @@ records 24. Dirtywave's channel order is:</p>
 </tr>
 </tbody>
 </table></div>
-<p>Switch the mode, then unplug and replug the M8 so the kernel reads the new
-endpoints. In this mode the M8 is a different USB product, <code>16c0:048b</code>
-(stereo mode is <code>16c0:048a</code>), so audio.json keeps a separate first-sight
+<p>After the mode is switched, the M8 needs an unplug and replug so the kernel
+reads the new endpoints. In this mode the M8 is a different USB product, <code>16c0:048b</code>
+(stereo mode is <code>16c0:048a</code>), so <code>audio.json</code> keeps a separate first-sight
 record for it. Its <code>'PCM',0</code> then has eight channels: front left and right
 at 50%, the other six at 0%. The volume raise looks at the first channel,
 so it leaves them alone.</p>
@@ -634,7 +643,7 @@ hosted plugin, the host hooks. Full scale is ±1.0, and something has to
 decide what happens to a sample past it. The internal synths never get
 there — their limiter (<code>limiter.h</code>) bends to a ceiling of 1.0 — but a
 plugin, the hooks and the click are summed in unlimited, on purpose.</p>
-<p><code>audio.output_format</code> (<code>--audio-format</code> for one run) says who converts:</p>
+<p><code>audio.output_format</code> says who converts:</p>
 <div class="table"><table>
 <thead>
 <tr>
@@ -674,18 +683,18 @@ rounding's low-level distortion into a steady hiss about 90 dB down.
 <code>s32</code> is not; its step is far below any DAC's.</p>
 <p>The same loop measures the peak for the HUD ladder and counts the overs:
 the square at the top right of the ladder lights red for two seconds after
-any block went over, and AUDIO / DIAGNOSTICS says how many and
+any block went over, and <strong>AUDIO</strong> / <strong>DIAGNOSTICS</strong> says how many and
 how far (<code>Clipped: 37 blocks · worst +1.8 dB over full scale</code>), beside
 what the device is handed (<code>Samples</code>). NaN is not looked for: a plugin that
 outputs it is broken, and the check would cost every sample.</p>
 <p>Checked through SDL's <code>disk</code> driver, which writes what the device is
 handed: the same chord in all three formats measured peak 0.3212 and RMS
-0.0763-0.0764 once scaled back.</p>
+0.0763–0.0764 once scaled back.</p>
 <h3 id="35-with-no-device-the-apps-own-clock">3.5 With no device: the app's own clock</h3>
 <p>A headless run, or one where no device would open, has no callback. The
 app calls <code>AudioOut::pumpManual(dt)</code> from its own loop instead, with the
 seconds since the last call, and the render function runs as the callback
-would have run it: the volume, <code>setExact</code>'s samples and the peak meter
+would have run it: the volume, the exact path's samples and the peak meter
 included. With a device running it does nothing.</p>
 <p><code>dt</code> seconds is rarely a whole number of samples. At 48 kHz a 60 Hz loop
 is 800 a frame, but a 144 Hz one is 333.33…, and a loop pumped in small
@@ -712,7 +721,7 @@ when whatever the device still held of the slope has played too (two
 periods of buffer, and one more). That costs a close about three periods
 and the fade; it waits at most 100 ms past that for a callback that never
 comes. A device not started, stopped or playing the exact path
-(<code>setExact</code>, MDFourier) is closed at once: there is nothing to fade, and
+(the launcher's, for MDFourier) is closed at once: there is nothing to fade, and
 the exact path's samples are never touched. The destructor does not wait
 either: the app the render function belongs to may already be going, so
 an app that wants the fade calls <code>close()</code>.</p>
@@ -773,7 +782,7 @@ with no jack switch are left out.</p>
 <p><code>--fake-audio</code> snapshots answer from the ALSA door alone, so they never
 reach this one. <code>inputSockets()</code> is public so it can be tested on rows
 instead of a unit, in <code>tests/test_deviceevents.cpp</code>.</p>
-    <p class="foot">From <code>docs/audio-device.md</code> in sndstation/sndstation, at 3d5c5ed. That repository is private for now.</p>
+    <p class="foot"><code>developers/platform/audio-device.md</code> · changed 2026-12-14</p>
   </main>
 </div>
 

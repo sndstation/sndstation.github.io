@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Software packages · sndstation docs</title>
+<title>Software Updates · sndstation docs</title>
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;600&amp;family=Silkscreen&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="../assets/style.css">
 </head>
-<body data-root="../../">
+<body data-root="../">
 <a class="skip" href="#main">Skip to the page</a>
 
 <header class="bar">
   <div class="bar-in">
-    <a class="brand" href="../../index.html">sndstation <span>docs</span></a>
-    <form class="search" action="../../search.html" role="search">
+    <a class="brand" href="../index.html">sndstation <span>docs</span></a>
+    <form class="search" action="../search.html" role="search">
       <label class="sr-only" for="q">Search the docs</label>
       <input id="q" name="q" type="search" placeholder="Search the docs" autocomplete="off"
              spellcheck="false" aria-controls="search-panel" aria-expanded="false" aria-autocomplete="list">
@@ -29,18 +29,16 @@
 
 <div class="layout">
   <nav class="side" aria-label="Pages">
-<div class="side-group"><ul><li><a href="../../index.html">Home</a></li></ul></div>
-<div class="side-group"><span class="group">Users</span><ul><li><a href="../../users/identify-your-unit.html">Identifying your unit</a></li><li><a href="../../users/peripherals.html">Peripherals: what works on your unit</a></li></ul></div>
-<div class="side-group"><span class="group">Getting started</span><ul><li><a href="getting-started/images.html">Getting an image, and going back</a></li><li><a href="getting-started/installation.html">Installation</a></li><li><a href="getting-started/quickstart.html">Quickstart</a></li></ul></div>
-<div class="side-group"><span class="group">Hardware</span><ul><li><a href="hardware/supported.html">Supported hardware</a></li><li><a href="hardware/known-issues.html">Known issues</a></li><li><a href="hardware/reporting.html">Reporting a hardware result</a></li></ul></div>
-<div class="side-group"><span class="group">Subsystems</span><ul><li><a href="usb-networking.html">USB networking</a></li><li><a href="launcher.html">The sndstation launcher and session</a></li><li><a href="updates.html" aria-current="page">Software packages</a></li><li><a href="rt-bench.html">--rt-bench: measuring the audio thread&#x27;s headroom</a></li><li><a href="audio-page.html">Audio: one model, one decision-maker, a page that shows it</a></li><li><a href="audio-stack.html">The audio stack</a></li><li><a href="audio-device.html">The audio device layer: the mixer, the test signals, the buffer and the card</a></li><li><a href="gamepad-layout.html">Gamepad names, prints and layout</a></li><li><a href="unit-identity.html">Which unit this is</a></li><li><a href="stick-leds.html">The lights around the analog sticks</a></li><li><a href="device-events.html">Device events</a></li><li><a href="midi.html">MIDI devices</a></li><li><a href="audio-levels.html">Audio levels: the system volume and the maximums</a></li></ul></div>
-<div class="side-group"><span class="group">Project</span><ul><li><a href="../SECURITY.html">Security policy</a></li><li><a href="../CODE_OF_CONDUCT.html">Code of Conduct</a></li><li><a href="../SUPPORT.html">Support</a></li><li><a href="../.github/ISSUE_TEMPLATE/hardware-report.yml.html">hardware-report.yml</a></li></ul></div>
+<div class="side-group"><ul><li><a href="../index.html">Home</a></li></ul></div>
+<div class="side-group"><span class="group">Users</span><ul><li><a href="supported-hardware.html">Supported hardware</a></li><li><a href="identify-your-unit.html">Identifying your unit</a></li><li><a href="getting-an-image.html">Getting an image, and going back</a></li><li><a href="installation.html">Installation</a></li><li><a href="usb-networking.html">USB networking</a></li><li><a href="launcher.html">The sndstation launcher and session</a></li><li><a href="peripherals.html">Peripherals: what works on your unit</a></li><li><a href="known-issues.html">Known issues</a></li><li><a href="reporting-hardware.html">Reporting a hardware result</a></li><li><a href="software-packages.html" aria-current="page">Software Updates</a></li></ul></div>
+<div class="side-group"><span class="group">Developers</span><ul><li><a href="../developers/quickstart.html">Quickstart</a></li><li><a href="../developers/sdk-package.html">Getting started with the sndstation SDK</a></li><li><a href="../developers/reference/sndstationd.html">sndstationd</a></li><li><a href="../developers/reference/power-settings.html">Power settings</a></li><li><a href="../developers/platform/audio-page.html">Audio: one model, one decision-maker, a page that shows it</a></li><li><a href="../developers/platform/audio-stack.html">The audio stack</a></li><li><a href="../developers/platform/audio-device.html">The audio device layer: the mixer, the test signals, the buffer and the card</a></li><li><a href="../developers/platform/gamepad-layout.html">Gamepad names, prints and layout</a></li><li><a href="../developers/platform/unit-identity.html">Which unit this is</a></li><li><a href="../developers/platform/stick-leds.html">The lights around the analog sticks</a></li><li><a href="../developers/platform/rt-bench.html">sndstation-rtbench: measuring the audio thread&#x27;s headroom</a></li><li><a href="../developers/platform/daemon-for-apps.html">Writing an app that works with sndstationd</a></li><li><a href="../developers/platform/device-events.html">Device events</a></li><li><a href="../developers/platform/midi.html">MIDI devices</a></li><li><a href="../developers/platform/audio-levels.html">Audio levels: the system volume and the maximums</a></li></ul></div>
 <div class="side-group"><span class="group">Device guide</span><ul><li><a href="https://sndstation.github.io/devices/">Handheld Power Rankings</a></li></ul></div>
   </nav>
   <main id="main" class="prose">
-    <p class="crumb"><a href="../../index.html">Docs</a> / Subsystems</p>
-<h1 id="software-packages">Software packages</h1>
-<p>SETTINGS → Software packages is everything the unit installs, through apt:</p>
+    <p class="crumb"><a href="../index.html">Docs</a> / Users</p>
+<h1 id="software-updates">Software Updates</h1>
+<p><strong>SETTINGS</strong> → <strong>Software Updates</strong> is everything the unit installs, through apt,
+but the vendors' packages, which are SHOP's (below):</p>
 <div class="table"><table>
 <thead>
 <tr>
@@ -58,22 +56,56 @@
 <td>the sndstation source's packages: apps, plugins, sounds, skins. Its row says how many are installed, how many more are available, and <em>UPDATES AVAILABLE</em> when one of those installed has a newer version. A gets or updates one; Y removes one.</td>
 </tr>
 <tr>
-<td><strong>VENDORS</strong></td>
-<td>one row, however many vendors the unit has: their names, how many of their packages are installed and how many more are available, <em>UPDATES AVAILABLE</em> when one of them has a newer version of something installed, and in red any that did not answer. A opens their list, a page of its own: each vendor, with a tile of its own color, its row as sndstation's, and in red with apt's reason when it did not answer. There, A lists a vendor's packages: demos and free ones. Nothing is asked: a vendor is trusted by being in the <code>sndstation-vendors</code> package (below). Y removes a vendor from the unit, after a card that says what stays; its row then says <em>removed</em>, and A on it adds it back. B on a vendor's packages goes back to the list. A list longer than the page follows the selection, and says which of how many it is on.</td>
-</tr>
-<tr>
 <td><strong>FROM FILES</strong></td>
-<td><em>Install a .deb file</em>: a full version, bought from a vendor, from a card or a stick; shown first, installed on A. And the packages installed that way, to remove. A <code>.deb</code> opened in STORAGE's files comes here too.</td>
+<td><strong>Install a .deb file</strong>: a full version, bought from a vendor, from a card or a stick; shown first, installed on A. And the packages installed that way, to remove. A <code>.deb</code> opened in STORAGE's files comes here too.</td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>Opening the page asks every source</strong> before it shows a count: <code>apt-get
-update</code> for every source apt has, whether each vendor whose source is not
-written yet answers (<code>ping</code>, below), then what each source has against what is
-installed, and what an upgrade would take. Until then the page is grey
-and only B works, with how many sources have answered and for how long.
-X (<em>rescan all</em>) asks again. That look is the UPDATES page's too, so
-opening it does not ask every source a second time.</p>
+<p><strong>SHOP</strong>, the launcher's page between CLAP and SETTINGS, is the vendors: a
+card for each vendor, three to a row, the team's own under <em>TEAM</em> and
+every other one under <em>FRIENDS</em>. A card has the vendor's mark, if it has
+one, and its name, which is red when the vendor did not answer. In its
+corners are a heart for a favorite, a star for a sponsor, and a yellow
+<strong>!</strong> when one of its packages has an update. Coming to SHOP, the
+highlight is off the cards, as on APPS: ←→ page, and X asks every source
+again (<em>rescan</em>). ↓ puts the highlight on the cards. There ←→ go from one
+vendor to the next and ↑↓ a row at a time; ↑ from the top row, or B,
+takes the highlight off again, and a scrollbar says there is more. On the
+cards or off them, START updates every vendor's packages, after a card.
+SELECT makes a vendor a favorite, or no longer. X opens the vendor's info
+card: what it says about itself,
+its links (homepage, tip jar, license) and a QR code of the one chosen
+with ↑↓, to open on a phone. Nothing is asked: a vendor is trusted by
+being in the <code>sndstation-vendors</code> package (below). Y removes a vendor from
+the unit, after a card that says what stays; its own card then says
+<em>removed</em>, and A on it adds it back. A on a vendor opens its page: its
+mark, name and one line about it, how many of its packages are installed
+(4/7), and a row a package, its description under its name, marked ↑ with
+the new version (an update), ✓ (installed) or a dimmed ↓ (not installed).
+There, A gets or updates the one under the cursor, SELECT makes it a
+favorite, START updates the vendor's packages (or, with no update, gets
+all of them), and X opens the package's info card: what it says about
+itself in full, its version and the one installed, its sizes and its
+homepage. B goes back to SHOP. Favorites are the unit's own, in
+<code>~/.config/sndstation/software.json</code>.</p>
+<p><strong>The last look is kept.</strong> A look at every source is <code>apt-get update</code> for
+every source apt has, whether each vendor whose source is not written yet
+answers (<code>ping</code>, below), then what each source has against what is
+installed, and what an upgrade would take. The page and SHOP keep the
+last one, in <code>~/.config/sndstation/software-look.json</code>, and show it at
+once when they open, from one start of the launcher to the next. What
+each source has is read again from the unit's own lists, with no network,
+in a second or two, when they, the unit's packages or its sources changed
+since: an install anywhere, the background check's <code>apt-get update</code>, a
+vendor's source written. Every source is asked only on X (<em>rescan all</em>
+here, <em>rescan</em> on SHOP) and on a unit that has never looked. While it
+asks, the page is gray and only B works, with how many sources have
+answered and for how long. SHOP's first load, with no look kept that
+asked every source, is a spinner and <em>Loading available apps and CLAPs</em>
+until every source has answered; only the pages' buttons work meanwhile.
+Offline it ends at what is installed, since there is nothing to wait for.
+That look is the UPDATES page's too, so opening it does not ask every
+source a second time.</p>
 <p><strong>Offline, nothing is asked.</strong> Whether the unit is online is NETWORK's
 answer (Wi-Fi joined, or a wired link up with an address; USB to a PC is
 not one), read every 30 seconds. Offline, the page shows what is
@@ -94,13 +126,14 @@ the unit's lists know of ("· offline" after it while offline), <em>offline</em>
 or how many sources did not answer.</p>
 <p>In a source's list, an installed package is in the style's <code>ok</code> color
 and one not installed is gray; one with an update shows both versions,
-the installed one and then its source's, in <code>note</code> (docs/sdk-style.md,
+the installed one and then its source's, in <code>note</code> (<span>an app's own look</span>,
 state colors). A gets a package or updates that one alone; Y removes an
 installed one, with an update pending or not. A never removes.</p>
 <p><strong>Leaving the page after anything was installed, removed or upgraded</strong>
-walks the plugin folders, as the launcher does at start: a CLAP plugin a
+(on SHOP, leaving the install's screen) walks the plugin folders, as the
+launcher does at start: a CLAP plugin a
 package brought is checked and reported, and one it took is gone from
-PLUGINS, and from what every app reads. APPS is read again too, as it is
+CLAP, and from what every app reads. APPS is read again too, as it is
 the moment each install ends.</p>
 <p>Every update is listed with where it comes from, from which version to
 which, and how big it is; while anything installs, apt's own progress and
@@ -125,7 +158,9 @@ log are on screen. Nothing is installed unless someone asks.</p>
 </ul>
 <h2 id="vendors">Vendors</h2>
 <p>A unit's vendors are files in <code>/usr/share/sndstation/vendors</code>,
-put there by a package (the platform names none itself):</p>
+put there by a package (the platform names none itself). The vendors every
+unit has, from the <code>sndstation-vendors</code> package, are in the
+<span>vendors directory</span>. A vendor file looks like this:</p>
 <pre><code># /usr/share/sndstation/vendors/soundworks.vendor
 Name: Sound Works
 About: Instruments and effects: demos and free ones
@@ -135,6 +170,17 @@ Components: main
 </code></pre>
 <p>A flat repository (one directory with no <code>dists/</code>, as on a GitHub
 release) names the suite <code>./</code> and no <code>Components</code>.</p>
+<p>A vendor that publishes its alphas and betas in a suite of their own
+(<code>stable</code> for releases, <code>beta</code> for everything, <code>~alpha</code> and <code>~beta</code>
+versions included) says so with <code>Beta: beta</code>. A unit does not have that
+suite by default: its source is written with <code>Suites: stable</code> alone. The
+owner turns it on for that one vendor, from its page on SHOP (<em>Betas</em>, LEFT
+and RIGHT), and the suite is then listed with the others, as a vendor's
+<code>beta</code> is with its <code>main</code>. <code>Beta:</code> is for a source with a <code>dists/</code>: a flat
+one has no beta suite, and it cannot name a suite <code>Suites:</code> has.</p>
+<p><code>Group: team</code> puts a vendor under <em>TEAM</em> on SHOP, with the
+team's own; one without it is under <em>FRIENDS</em>. <code>About</code> is kept in the file
+and in <code>sndstation-updates available</code>, and not shown on the list.</p>
 <p>Beside it is the public key its source is signed with,
 <code>soundworks.asc</code> (armored) or <code>soundworks.gpg</code>. Turning one on
 (<code>sndstation-updates vendor-on soundworks</code>) writes its source,
@@ -151,9 +197,25 @@ by its host):</p>
 <p><code>vendor-off</code> removes both files, and notes the vendor's id in
 <code>/etc/sndstation/vendors-off</code>. What the vendor installed stays, and gets
 no more updates; removing it is the package list's.</p>
+<p><code>beta-on</code> and <code>beta-off</code> (<code>sndstation-updates beta-on toilville</code>) are the
+owner's choice of a vendor's <code>Beta:</code> suite. <code>beta-on</code> notes the id in
+<code>/etc/sndstation/vendors-beta</code> and writes the source again with
+<code>Suites: stable beta</code>; <code>beta-off</code> takes the id out and writes it without.
+Whatever writes the source afterwards, <code>vendor-on</code> for the package's
+upgrade included, adds the suite when the id is in that file, so an upgrade
+of <code>sndstation-vendors</code> keeps the choice. <code>vendor-off</code> leaves the id there:
+the vendor, turned on again, has the betas it had. <code>beta-on</code> refuses a
+vendor with no <code>Beta:</code> line, and one that is off or removed (the vendor has
+to be on first). Packages installed from the beta suite stay installed when it is
+turned off; they get no more updates from it.</p>
 <p><strong>Being in the package is what makes a vendor trusted.</strong> The project vets
 a vendor before its definition goes in, and the package's install script
-turns on every vendor it holds. The page has no trust step. What this
+turns on every vendor it holds. The page has no trust step, for any
+source. Up to 0.16.1 it had one, a <em>Trust</em> card on A; 0.17.0 took it out.
+Advice to "trust" a vendor on the unit dates from then. On a unit with
+0.17.0 or later, a vendor in the package is already on, and A on its card
+lists its packages. How a vendor asks to be in the package, and who
+reviews it, is not written down yet (TODO(#352)). What this
 means for a unit:</p>
 <ul>
 <li>every vendor's source is asked on each check for updates, so a vendor
@@ -196,9 +258,9 @@ left out, and said.</p>
   the vendors installed stays, and so does the list of vendors the owner
   removed, unless the package is purged;</li>
 <li>a unit whose <code>sndstation-vendors</code> is 0.16.1 or earlier has sources only
-  for the vendors that were trusted on it. There, A on a vendor's row
-  writes its source, asking nothing, and then lists its packages; its row
-  says <em>not set up yet</em> until then;</li>
+  for the vendors that were trusted on it. There, A on a vendor's card
+  writes its source, asking nothing, and then lists its packages; its card
+  says <em>not set up</em> until then;</li>
 <li>a source the package wrote during an upgrade has no lists yet. Back from
   the UPDATES page, the page sees a vendor that is on and was not at its
   last look, and asks every source again before it shows a count.</li>
@@ -212,7 +274,30 @@ package can say what it is, in a field of its own, which the page shows:</p>
 <pre><code>XB-Sndstation-Kind: clap-plugin       (in debian/control; app, clap-plugin, sounds or skin)
 </code></pre>
 <p>which is <code>Sndstation-Kind: clap-plugin</code> in the <code>.deb</code> and in the source's
-index; one without it is listed as a <em>package</em>. Installing one through the
+index; one without it is listed as a <em>package</em>.</p>
+<p>The fields the platform reads, all optional:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>In <code>debian/control</code></th>
+<th>In the <code>.deb</code> and the index</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>XB-Sndstation-Kind: KIND</code></td>
+<td><code>Sndstation-Kind</code></td>
+<td>what it is, shown on its row: <code>app</code>, <code>clap-plugin</code>, <code>sounds</code>, <code>skin</code> (another word is shown as it is). A <code>.deb</code> file installs through the page only with it.</td>
+</tr>
+<tr>
+<td><code>XB-Sndstation-Hide: yes</code></td>
+<td><code>Sndstation-Hide</code></td>
+<td>not a product: never listed, nor counted. For what products need, such as an engine or a library several plugins share. It installs with what depends on it, updates with everything else (UPDATES), and is left, as any dependency is, when that is removed.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Installing one through the
 page installs <strong>the version its source has</strong> (<code>apt-get install
 NAME=VERSION</code>), never the system's package of the same name, and removing
 one never takes a package of the system's or the platform itself with it.
@@ -223,11 +308,19 @@ one card that names them and what they download. They install one after
 the other, each its own helper call, checked against its source as one
 installed alone is; the first that fails stops it there, and the page says
 which and how many were got before it.</p>
-<p><strong>One install after another, at once</strong>: after every install the page reads
-what updates are pending again, from apt's state with no lock, and an
-install started meanwhile runs beside it rather than waiting; the list is
-read once more after it. Only a check of the sources, an upgrade or a
-repair holds an install back, and the page says so.</p>
+<p><strong>One install at a time.</strong> apt and dpkg install one thing at a time, and
+so do the page and SHOP. While a package installs, the screen is its
+progress and apt's log, and it cannot be left or stopped: B says that it
+finishes first. A on another package waits until it is done. START is
+the way to take many at once. On SHOP it updates every vendor's packages.
+On a vendor's page it updates that vendor's, or with no update gets all of
+them, as <strong>Get all</strong> does (below). Either way it is one run, one package
+after the other, after one card.</p>
+<p><strong>The next install right after</strong>: after every install the page reads
+what updates are pending again, from apt's state with no lock. The next
+install can start while it reads, rather than waiting for it, and the list
+is read once more after that install. Only a check of the sources, an
+upgrade, or a repair holds an install back, and the page says so.</p>
 <p><strong>A demo and its full version</strong> are two packages, so that an update of the
 demo can never take the full one's place:</p>
 <div class="table"><table>
@@ -260,8 +353,117 @@ the vendor.</p>
 refuses when apt would also remove a package that is not one of the
 platform's, and says which. A package's dependencies stay installed after
 it is removed (<code>apt autoremove</code>, from a shell, clears them).</p>
+<h3 id="the-smallest-app-package">The smallest app package</h3>
+<p><span>Publishing a vendor source</span>
+builds one step by step, from the program to a signed source. A package
+that puts an app on APPS holds three files:</p>
+<pre><code class="language-text">DEBIAN/control                          Package, Version, Architecture, Maintainer,
+                                        Depends: sndstation, ..., Sndstation-Kind: app,
+                                        Description
+usr/lib/myapp/myapp                     the program
+usr/share/sndstation/apps/myapp.json    its entry on APPS
+</code></pre>
+<p>and <code>myapp.json</code>:</p>
+<pre><code class="language-json">{
+  &quot;name&quot;: &quot;My app&quot;,
+  &quot;description&quot;: &quot;What it is, in a line&quot;,
+  &quot;exec&quot;: [&quot;/usr/lib/myapp/myapp&quot;]
+}
+</code></pre>
+<ul>
+<li><strong>The entry is what the launcher reads.</strong> APPS lists every <code>*.json</code> in
+  <code>/usr/share/sndstation/apps</code>, where packages put them, and in
+  <code>~/.local/share/sndstation/apps</code>, the user's own, where a file of the
+  same name wins. An entry needs <code>name</code> and <code>exec</code>, a list whose first
+  item is the program and the rest its arguments; <code>description</code>, <code>icon</code>
+  (a path, relative to the entry), <code>order</code> and <code>skin</code> are optional.</li>
+<li><strong>The program goes where <code>exec</code> says.</strong> The launcher reads no other path,
+  so no place is required. Packages today use <code>/usr/lib/&lt;app&gt;/</code> or
+  <code>/opt/&lt;vendor&gt;/</code>. An entry whose program is not there, or not
+  executable, stays on APPS, and starting it says <em>Cannot start My app:
+  not found:</em> and the path. On a unit, <code>dpkg -L myapp</code> lists where a
+  package put its files.</li>
+<li><strong>Files the user changes are copied at first run.</strong> A package's scripts
+  run as root and do not know who the unit's user is. So a package puts
+  its defaults (demo songs, a starting configuration) read-only
+  under <code>/usr/share/&lt;app&gt;/</code> or beside the program. The app copies what is
+  missing into the user's space the first time it starts: its own
+  directory, <code>~/.config/&lt;app name&gt;</code> (<code>appcfg::userDir()</code>), or another under
+  the home directory. Copying only what is missing keeps the user's
+  changes through every update. The SDK has no call that does the copy;
+  each app does it itself.</li>
+<li><strong>Factory content stays the package's.</strong> An upgrade replaces and
+  removes only the files the package itself installed; a file the app
+  copied into the user's space stays as it was. So factory presets that
+  were copied there are still there after an upgrade, beside the new
+  ones, as duplicates. The app reads factory content from the package's
+  own directory, and keeps only what the user made in theirs.</li>
+<li><strong>A version only goes up.</strong> apt takes a higher version as an update and
+  never a lower one, by Debian's order: <code>1.0.0~beta.2</code> is before <code>1.0.0</code>
+  (a <code>~</code> sorts before anything), and <code>1.0.0-2</code> is the package's second
+  build of <code>1.0.0</code>. A version once published is never replaced
+  (<code>apt-repo.sh</code> refuses it). A package whose versions have to go back
+  down, after a numbering change or a rename (below), takes an <strong>epoch</strong>:
+  <code>1:0.9.0</code> is after <code>2.0.0</code>, and every version after it keeps the <code>1:</code>.
+  The epoch is in <code>Version:</code> in the control file; <code>apt-repo.sh</code> writes its
+  colon as <code>%3a</code> in the pool's file name.</li>
+<li>The kind, and hiding a package that is not a product, are the fields
+  above.</li>
+</ul>
+<h3 id="renaming-a-package">Renaming a package</h3>
+<p>A package's name is how apt knows it, so a new name is a new package. A
+unit with the old one gets no update from the new one, and keeps the old
+one until someone removes it.</p>
+<p><strong>A vendor's package names carry its prefix</strong>, as <code>plogue-</code> and
+<code>audiodamage-</code> do. A maintainer stated the rule on December 12, 2026: a
+bare name such as <code>piano</code> can be a Debian package's or another vendor's
+too. Audio Damage renamed its packages that day (to <code>audiodamage-adsq-1</code>
+and <code>audiodamage-chordata</code>). Whether anything enforces the rule is open:
+<code>apt-repo.sh</code> and the vendors' package build take any name (TODO(#355)).</p>
+<p>The way Debian renames a package moves a unit over by itself. The new
+package takes over from the old one, here <code>piano</code> renamed
+<code>soundworks-piano</code>:</p>
+<pre><code class="language-text">Package: soundworks-piano
+Version: 1:0.9.0
+Replaces: piano (&lt;&lt; 1:0.9.0)
+Breaks: piano (&lt;&lt; 1:0.9.0)
+Provides: piano (= 1:0.9.0)
+Sndstation-Kind: clap-plugin
+</code></pre>
+<p>and the old name gets one last version, at the same version, empty, that
+needs the new one and says <code>Sndstation-Hide: yes</code>, so it is never listed:</p>
+<pre><code class="language-text">Package: piano
+Version: 1:0.9.0
+Architecture: all
+Depends: soundworks-piano (&gt;= 1:0.9.0)
+Section: oldlibs
+Sndstation-Hide: yes
+Description: transitional package: piano is now soundworks-piano
+</code></pre>
+<ul>
+<li><code>Replaces</code> and <code>Breaks</code> let the new package take the old one's files
+  without a conflict; <code>Provides</code> keeps anything that needed the old name
+  satisfied.</li>
+<li>The empty package's version has to be higher than the old package's
+  last one, which can take an epoch (above).</li>
+<li>Both go in the vendor's source. On the unit, the <strong>UPDATES</strong> page takes
+  the empty one as an update of the old name (<code>apt upgrade</code> installs what
+  an update newly depends on), and with it the new package. Nothing is
+  left to remove by hand: the empty package holds no files and is never
+  listed.</li>
+<li><strong>SHOP's START does not take it.</strong> SHOP lists no hidden package, so the
+  old name drops off the vendor's page and only the new name is listed,
+  not installed, until <strong>UPDATES</strong> has run. Getting the new one there with
+  A works too: apt then updates the old name to the empty package, or
+  removes it.</li>
+<li><strong>The empty package has to say <code>Sndstation-Hide: yes</code>.</strong> Without it,
+  it keeps the old name's place on the vendor's page, and SHOP lists both
+  names, the empty one installed, until someone removes it with Y. Audio
+  Damage's users were asked to remove their old packages that way.</li>
+</ul>
+<p>No unit has been recorded going through these steps yet (TODO(#355)).</p>
 <h2 id="a-deb-file">A .deb file</h2>
-<p><em>Install a .deb file</em> opens the file browser on <code>.deb</code> files. Picking one
+<p><strong>Install a .deb file</strong> opens the file browser on <code>.deb</code> files. Picking one
 shows what it is before anything installs (<code>dpkg-deb -f</code>): its name,
 version, kind, maker, what it replaces, its size, what it needs, and its
 description; and, when it is already installed, which version. Then:</p>
@@ -288,9 +490,9 @@ never cached. <code>REPO_LABEL</code> (default <code>sndstation</code>) is the l
 groups by. A vendor runs the same with its own key, label and bucket.</p>
 <p><strong>On S3</strong>, a unit reads the source over plain HTTPS, so <code>dists/*</code> and
 <code>pool/*</code> must be readable by anyone. A new bucket blocks that (<em>Block
-public access</em>): turn off the two settings about bucket policies (the ACL
-ones can stay on), then give it a policy that allows reading those two
-folders and nothing else:</p>
+public access</em>): opening it means turning off the two settings about bucket
+policies (the ACL ones can stay on), then giving the bucket a policy that
+allows reading those two folders and nothing else:</p>
 <pre><code class="language-json">{
   &quot;Version&quot;: &quot;2012-10-17&quot;,
   &quot;Statement&quot;: [{
@@ -353,7 +555,7 @@ behalf. Its safeguards are the handheld's (below), not hidden choices.</p>
 <tbody>
 <tr>
 <td><strong>the list</strong></td>
-<td>the updates, grouped by where they come from (below), each with its versions, size, one-line description and tags: <em>security</em>, <em>new</em> (another update needs it), <em>held</em>, <em>restart</em>. The header says when it was checked and how many sources answered. A: a package; START: install; Y: hold or release it; X: check again; SELECT: the sources.</td>
+<td>the updates, grouped by where they come from (below), each with its versions, size, one-line description and tags: <em>security</em>, <em>new</em> (another update needs it), <em>held</em>, <em>restart</em>. The header says when it was checked and how many sources answered. A opens a package; START installs; Y holds or releases it; X checks again; SELECT opens the sources.</td>
 </tr>
 <tr>
 <td><strong>a package</strong></td>
@@ -460,7 +662,12 @@ through <code>sudo -n</code> by the same sudo rule as Network's and Storage's:</
 </tr>
 <tr>
 <td><code>vendor-on ID</code>, <code>vendor-off ID</code></td>
-<td>write a vendor's source, pinned below the system's, or remove it. The <code>sndstation-vendors</code> package runs <code>vendor-on</code> for every vendor it holds; the page runs it for one whose source is not written yet, or to add one back. <code>vendor-off</code> first notes the id in <code>/etc/sndstation/vendors-off</code>, so the package leaves that vendor removed, and <code>vendor-on</code> takes it out again; it refuses an id that has neither a definition nor a source</td>
+<td>writes a vendor's source, pinned below the system's, or removes it. The <code>sndstation-vendors</code> package runs <code>vendor-on</code> for every vendor it holds; the page runs it for one whose source is not written yet, or to add one back. <code>vendor-off</code> first notes the id in <code>/etc/sndstation/vendors-off</code>, so the package leaves that vendor removed, and <code>vendor-on</code> takes it out again; it refuses an id that has neither a definition nor a source</td>
+<td>root</td>
+</tr>
+<tr>
+<td><code>beta-on ID</code>, <code>beta-off ID</code></td>
+<td>adds a vendor's <code>Beta:</code> suite to its source, or takes it out, and notes the choice in <code>/etc/sndstation/vendors-beta</code>; <code>available</code> says, in the <code>repo</code> record, whether a vendor has one and whether it is on (<code>BETA</code>: empty, <code>off</code> or <code>on</code>). <code>beta-on</code> refuses a vendor with no <code>Beta:</code> line and one not on</td>
 <td>root</td>
 </tr>
 <tr>
@@ -481,7 +688,7 @@ updates:   ok   http://deb.debian.org/debian trixie
 updates:   FAIL https://apt.example.com stable
 updates: refresh: exit 4 in 11.3 s
 </code></pre>
-<p>It answers in lines (<code>updates 1</code>, then tab-separated records and
+<p>The helper answers in lines (<code>updates 1</code>, then tab-separated records and
 <code>key=value</code>), so it can be run from a shell:
 <code>/usr/lib/sndstation/sndstation-updates list</code>. An install reports apt's
 progress through <code>APT::Status-Fd</code> as it comes, one <code>progress</code> record a
@@ -510,6 +717,61 @@ one from the base system can lose either. A unit's own list, one glob a
 line, can be put at <code>/etc/sndstation/update-holds</code>. Holds are apt's own
 (<code>apt-mark</code>), so <code>apt upgrade</code> from a shell keeps them too. Y releases
 one.</p>
+<h2 id="when-to-flash-a-new-image">When to flash a new image</h2>
+<p>An update and a new image change different things:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th></th>
+<th>UPDATES and SHOP</th>
+<th>A new image</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The launcher (<code>sndstation</code>), its vendors, apps, plugins, sounds, and skins</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Debian's own packages</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>The kernel, its modules, the device tree, and the boot loader</td>
+<td>no: they are held (above)</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>What is installed on the card</td>
+<td>kept</td>
+<td>gone</td>
+</tr>
+</tbody>
+</table></div>
+<p>So a fix that is in the kernel, a driver, or the device tree comes only as a
+new image: the audio routing, the display, the speakers, Wi-Fi and USB
+drivers, the power button. Releasing a hold (Y) does not bring that fix:
+it lets in the base system's kernel, which is not the image's, and on
+these units can lose the audio routing or the display.</p>
+<p><strong>A launcher and its image go together.</strong> A launcher can need the kernel of
+its own image. A unit on a 0.19 image, for one, does not take a 0.2x
+launcher: it needs a 0.20.1 or later image flashed, then updated (the
+team, December 6, 2026). The TrimUI kernels changed under 0.20.1. Nothing
+on the unit checks this: the
+<code>sndstation</code> package names no kernel, and the
+sndstation source offers its newest version to every unit. Which launcher
+needs which image is the release's to say (TODO(#353)).</p>
+<p><strong>Flashing writes the whole card.</strong> Everything installed since the last
+flash is gone: apps, plugins, and sounds from SHOP and from the
+sndstation source, full versions installed from files, and the settings in
+<code>~/.config</code>. Once the card is flashed, <strong>SHOP</strong> and <strong>Software Updates</strong>
+install them again, and a full version needs its <code>.deb</code> file again.
+Songs, samples, and anything else to keep go somewhere other than that
+card first.
+<a href="getting-an-image.html">Getting an image</a> says how to flash one. A new
+image is the way to a new kernel (TODO(#354)).</p>
 <h2 id="the-background-check">The background check</h2>
 <p>While the launcher is on its own pages (nothing playing, no game), it
 checks at most every <code>check_hours</code> (24): <code>apt-get update</code>, then the list.
@@ -548,16 +810,16 @@ only a full upgrade takes), installed slowly enough to watch; and on
 made-up packages: the sndstation source's, a vendor with its own, one
 whose source is not written and does not answer, a full version installed from a file, and <code>.deb</code> files (a path
 ending in <code>-full.deb</code> is one to install, any other is refused). The shots
-(<code>--shots</code>, 21h–21u) use it. The tests: <code>tests/test_updates.sh</code> runs the
-helper against stub <code>apt-get</code>, <code>apt-cache</code>, <code>apt-mark</code>, <code>dpkg</code>,
-<code>dpkg-query</code> and <code>dpkg-deb</code>, over a fake root with apt's lists and a
+(<code>sndstation-shots</code>, 21h–21w) use it. The tests: <code>tests/test_updates.sh</code> runs the
+helper against stub <code>apt-get</code>, <code>apt-cache</code>, <code>apt-mark</code>, <code>apt-helper</code>,
+<code>dpkg</code>, <code>dpkg-query</code> and <code>dpkg-deb</code>, over a fake root with apt's lists and a
 vendor's files; <code>tests/test_updates.cpp</code> reads its output and drives both
 pages on the fake.</p>
-    <p class="foot">From <code>docs/updates.md</code> in sndstation/sndstation, at 3d5c5ed. That repository is private for now.</p>
+    <p class="foot"><code>users/software-packages.md</code> · changed 2026-12-24</p>
   </main>
 </div>
 
-<script src="../../search-index.js" defer></script>
-<script src="../../assets/search.js" defer></script>
+<script src="../search-index.js" defer></script>
+<script src="../assets/search.js" defer></script>
 </body>
 </html>

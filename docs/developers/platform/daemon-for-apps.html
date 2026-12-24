@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Writing an app that works with sndstationd · sndstation docs</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;600&amp;family=Silkscreen&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body data-root="../../">
+<a class="skip" href="#main">Skip to the page</a>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="../../index.html">sndstation <span>docs</span></a>
+    <form class="search" action="../../search.html" role="search">
+      <label class="sr-only" for="q">Search the docs</label>
+      <input id="q" name="q" type="search" placeholder="Search the docs" autocomplete="off"
+             spellcheck="false" aria-controls="search-panel" aria-expanded="false" aria-autocomplete="list">
+      <kbd class="key" aria-hidden="true">/</kbd>
+      <div id="search-panel" class="panel" role="listbox" aria-label="Pages found" hidden></div>
+    </form>
+    <a class="out" href="https://sndstation.github.io/">sndstation.github.io</a>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="side" aria-label="Pages">
+<div class="side-group"><ul><li><a href="../../index.html">Home</a></li></ul></div>
+<div class="side-group"><span class="group">Users</span><ul><li><a href="../../users/supported-hardware.html">Supported hardware</a></li><li><a href="../../users/identify-your-unit.html">Identifying your unit</a></li><li><a href="../../users/getting-an-image.html">Getting an image, and going back</a></li><li><a href="../../users/installation.html">Installation</a></li><li><a href="../../users/usb-networking.html">USB networking</a></li><li><a href="../../users/launcher.html">The sndstation launcher and session</a></li><li><a href="../../users/peripherals.html">Peripherals: what works on your unit</a></li><li><a href="../../users/known-issues.html">Known issues</a></li><li><a href="../../users/reporting-hardware.html">Reporting a hardware result</a></li><li><a href="../../users/software-packages.html">Software Updates</a></li></ul></div>
+<div class="side-group"><span class="group">Developers</span><ul><li><a href="../quickstart.html">Quickstart</a></li><li><a href="../sdk-package.html">Getting started with the sndstation SDK</a></li><li><a href="../reference/sndstationd.html">sndstationd</a></li><li><a href="../reference/power-settings.html">Power settings</a></li><li><a href="audio-page.html">Audio: one model, one decision-maker, a page that shows it</a></li><li><a href="audio-stack.html">The audio stack</a></li><li><a href="audio-device.html">The audio device layer: the mixer, the test signals, the buffer and the card</a></li><li><a href="gamepad-layout.html">Gamepad names, prints and layout</a></li><li><a href="unit-identity.html">Which unit this is</a></li><li><a href="stick-leds.html">The lights around the analog sticks</a></li><li><a href="rt-bench.html">sndstation-rtbench: measuring the audio thread&#x27;s headroom</a></li><li><a href="daemon-for-apps.html" aria-current="page">Writing an app that works with sndstationd</a></li><li><a href="device-events.html">Device events</a></li><li><a href="midi.html">MIDI devices</a></li><li><a href="audio-levels.html">Audio levels: the system volume and the maximums</a></li></ul></div>
+<div class="side-group"><span class="group">Device guide</span><ul><li><a href="https://sndstation.github.io/devices/">Handheld Power Rankings</a></li></ul></div>
+  </nav>
+  <main id="main" class="prose">
+    <p class="crumb"><a href="../../index.html">Docs</a> / Developers</p>
+<h1 id="writing-an-app-that-works-with-sndstationd">Writing an app that works with sndstationd</h1>
+<p>On a unit, <a href="../reference/sndstationd.html">sndstationd</a> looks after the system
+so that an app does not have to: it puts the unit to sleep, handles the power
+key, and keeps the log. An app that knows nothing of it still works. An app
+that works with it gets three things: the unit does not sleep under its
+music, the power key opens its own menu, and it can ask for a faster CPU or
+for the background work to stay out of its way.</p>
+<p>This page is for the app's side. It uses two public headers,
+<span><code>sysrequests.h</code></span> (what an app asks for) and
+<span><code>sysevents.h</code></span> (what the daemon tells), and
+two calls in <span><code>pad.h</code></span> and
+<span><code>power.h</code></span>.
+The worked example is
+<span><code>examples/features</code></span>, whose Daemon and Power pages use every
+call below.</p>
+<blockquote>
+<p><strong>Note:</strong> None of this has run on a unit yet. It came with
+sndstation/sndstation#389.</p>
+</blockquote>
+<h2 id="with-no-daemon">With no daemon</h2>
+<p>A desktop, or a development build, has no sndstationd. Every call here then
+does nothing and says so. <code>sysrequests::connected()</code> is false, the one-shot
+requests return false, and no message ever arrives. An app does what it did
+without one, so it needs no second code path. <code>$SNDSTATION_REQUESTS_SOCKET</code>
+and <code>$SNDSTATION_EVENTS_SOCKET</code> name other sockets for a test; set and empty,
+they mean there is no daemon.</p>
+<h2 id="nothing-to-clean-up">Nothing to clean up</h2>
+<p>Whatever an app asks of the daemon lasts as long as its connection. When the
+app ends, a crash included, the kernel closes the connection and the daemon
+takes everything back: the lease, the CPU level and the tasks. An app never
+undoes what it asked for, and cannot forget to. It may still say so when it
+is done with one (<code>setPlaying(false)</code> when the music stops), because the
+unit may sleep again from then on.</p>
+<h2 id="the-playing-lease">The playing lease</h2>
+<p>The unit may sleep with nobody asking: the lid is shut and the person set the
+lid to Keep playing, or nothing was touched for the time set under sleep when
+idle. An app that plays music says so:</p>
+<pre><code class="language-cpp">#include &lt;sndstation/sysrequests.h&gt;
+
+sndstation::sysrequests::setPlaying(true);    // the music starts
+// ...
+sndstation::sysrequests::setPlaying(false);   // it stops
+</code></pre>
+<p>While any program holds the lease, the unit does not go to sleep on its own
+under the music. Without it, the unit may sleep under the app: Keep playing
+sleeps a unit whose app holds no lease when the lid shuts, which is a
+change from before, when it meant awake always. The launcher holds the lease
+while a plugin plays in it. An app has to hold its own. The lease also
+changes the power key: a tap while it is held turns the screen off and
+leaves the music, as the person set under SETTINGS → Power
+(<a href="../reference/power-settings.html">Power settings</a>).</p>
+<h2 id="the-power-key">The power key</h2>
+<p>As shipped, a tap of the power key while an app is on screen puts the unit
+to sleep. The daemon has the key, and an app that knows nothing of it must
+not leave it dead. An app that wants the tap calls <code>pad::takePowerKey()</code>.
+It answers the key itself, the same way it answers Menu:</p>
+<pre><code class="language-cpp">SDL_Init(...);
+sndstation::pad::takePowerKey();          // after SDL_Init
+// ...
+// in the loop, from pad::translate()
+if (ev.b == sndstation::pad::Power &amp;&amp; ev.pressed)
+    showMyPowerMenu();                    // the SDK draws none
+</code></pre>
+<p>From then on <code>pad::translate()</code> reports a tap as a press and a release of
+<code>pad::Power</code>, and the app draws its own menu. The SDK draws nothing. What the
+menu offers is the app's; the launcher's has Sleep, Restart, Shut down and
+Exit to shell. <code>takePowerKey(false)</code> or the app's end gives the key back to
+the daemon.</p>
+<ul>
+<li><strong>Not a pad button.</strong> <code>pad::Power</code> is in <code>buttons.h</code> before <code>COUNT</code>, so
+  any table an app sizes by <code>pad::COUNT</code> grows by one. It never comes from
+  the gamepad database, only from sndstationd, and only after
+  <code>takePowerKey()</code>.</li>
+<li><strong>The person's setting still wins.</strong> Set to sleep or to nothing, or to
+  turn the screen off while something plays, a tap does not come to the app.
+  With no daemon, none comes either.</li>
+<li><strong>A long press is not the app's.</strong> Two seconds held is the person's
+  <code>power_key_long</code>, power off as shipped, whatever the app does.</li>
+<li><strong>Any program may claim the key.</strong> Nothing stops one from claiming it and
+  drawing nothing. A long press still powers off, so a unit cannot be
+  trapped.</li>
+</ul>
+<p>Sleep from the menu is still <code>power::sleep()</code>. It asks the daemon, and
+returns when the unit wakes. <code>power::off()</code> and <code>power::restart()</code> ask the
+same way. An app offers sleep and leaves to the launcher for the rest.</p>
+<h2 id="your-own-cpu-level">Your own CPU level</h2>
+<p>An app that is short of CPU may ask for more while it runs:</p>
+<pre><code class="language-cpp">sndstation::sysrequests::setCpu(sndstation::sysrequests::Cpu::Steady);
+</code></pre>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Default</code></td>
+<td>the person's setting</td>
+</tr>
+<tr>
+<td><code>OnDemand</code></td>
+<td>the frequency follows the load</td>
+</tr>
+<tr>
+<td><code>Steady</code></td>
+<td>the top frequency, always</td>
+</tr>
+<tr>
+<td><code>AllPower</code></td>
+<td>that, and the cores never go into their deeper idle states: the least waiting, the most battery</td>
+</tr>
+</tbody>
+</table></div>
+<p>The level is the app's own while it runs and over the person's. The
+person's comes back when the app ends. With several programs, the highest
+asked wins.</p>
+<p>A level the unit has not is refused, and <code>lastError()</code> says why. The levels
+a unit has are in the <code>system capabilities</code> message (<code>cpu=</code>). Some units
+have none to choose, where the image allows only one governor.</p>
+<p>When not to ask. The shipped level changes nothing on a unit, and an app
+that keeps up needs no more. <code>Steady</code> and <code>AllPower</code> cost battery for as long
+as they are held. Ask only for a stretch that needs it, such as a heavy
+plugin or a long render, and ask <code>Default</code> when it is over. Reach for the
+audio thread's headroom first
+(<a href="rt-bench.html">the audio thread's headroom</a>).</p>
+<h2 id="tasks-off">Tasks off</h2>
+<p>The daemon's background tasks are not free: it mounts cards as they arrive,
+keeps the network's status fresh and sets the USB port's mode. An app that
+wants nothing else at work can stop a category while it runs:</p>
+<pre><code class="language-cpp">using sndstation::sysrequests::Tasks;
+sndstation::sysrequests::setTasksOff({Tasks::Network, Tasks::Storage});
+</code></pre>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Stops</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Usb</code></td>
+<td>the port's modes</td>
+</tr>
+<tr>
+<td><code>Storage</code></td>
+<td>cards and sticks, mounted as they arrive</td>
+</tr>
+<tr>
+<td><code>Network</code></td>
+<td>the network's status, kept fresh</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each call gives the whole list. An empty list turns every task on again. An
+app starts with all of them running. A task a program asked to stop shows as
+<code>held</code> in <code>sndstationd ctl task list</code>, and cannot be started by hand until
+the program lets go.</p>
+<p>When not to. A task that is off does not run: a USB MIDI port or a USB
+network the person is using stops working while the category is off, and
+the Network pages show a stale state. Use it for a short, demanding stretch
+or an app that needs none of them, and give the tasks back when it is over.</p>
+<h2 id="the-messages-worth-knowing">The messages worth knowing</h2>
+<p><code>sysevents.h</code> is how an app hears the unit instead of polling it. The
+library keeps one connection on a thread of its own, started by the first
+call. Nothing blocks, and nothing is called back: the app asks when it
+likes, once a frame is fine.</p>
+<pre><code class="language-cpp">sndstation::sysevents::subscribe({sndstation::sysevents::Category::System});
+// each frame
+sndstation::sysevents::Message m;
+while (sndstation::sysevents::next(m)) { /* m.kind, m.get(&quot;state&quot;) */ }
+</code></pre>
+<p><code>last(category, kind, out)</code> answers for a state the daemon keeps, such as
+the battery, and <code>generation(category)</code> says whether anything is new. Both
+answer for System's kept messages too. The messages that matter to a power-aware
+app:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Message</th>
+<th>Fields</th>
+<th>It says</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lid switch</code></td>
+<td><code>state=open\|closed\|none</code>, <code>policy=sleep\|keep-playing\|nothing</code></td>
+<td>the lid, and what closing it does</td>
+</tr>
+<tr>
+<td><code>system capabilities</code></td>
+<td><code>lid</code>, <code>battery</code> (<code>yes\|no</code>), <code>cpu=LEVEL,...</code>, <code>powerkey=yes\|no</code></td>
+<td>what the unit has. <code>cpu</code> is the levels to choose from, empty where there is no choice</td>
+</tr>
+<tr>
+<td><code>system requests</code></td>
+<td><code>playing=yes\|no</code>, <code>cpu=default\|on-demand\|steady\|all-power</code>, <code>tasks_off=CAT,CAT</code></td>
+<td>what the running programs ask for, together</td>
+</tr>
+<tr>
+<td><code>system screen</code></td>
+<td><code>state=off\|on</code></td>
+<td>the power key turned the screen off under what plays, or on again: stop drawing</td>
+</tr>
+<tr>
+<td><code>power low</code></td>
+<td><code>state=ok\|low\|critical</code></td>
+<td>the battery running down: low at 15 %, critical at 5 %</td>
+</tr>
+<tr>
+<td><code>system powerkey</code></td>
+<td><code>press=short\|long</code></td>
+<td>news: the power key, for the program that took it</td>
+</tr>
+<tr>
+<td><code>system wake</code></td>
+<td><code>asleep_s=N</code></td>
+<td>news: the unit woke</td>
+</tr>
+<tr>
+<td><code>system poweroff</code></td>
+<td></td>
+<td>news: the unit is going down</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>system powerkey</code>, <code>wake</code> and <code>poweroff</code> are news and not kept, so <code>last()</code>
+has nothing for them. The others are states, kept: a program that subscribes
+late hears the last of each first.</p>
+<h2 id="the-example">The example</h2>
+<p><span><code>examples/features</code></span> is one page for each part of the SDK,
+through its public headers alone. Two pages are this one's:</p>
+<ul>
+<li><strong>Daemon</strong> subscribes to every category and shows each message as it
+  arrives, with the state the daemon keeps. Run on a desk, it says there is
+  no daemon.</li>
+<li><strong>Power</strong> holds the lease, sets a CPU level and stops task categories on
+  a button press, shows <code>system requests</code> change as it does, and sleeps.
+  Quit the app with the lease held, and the next run's Daemon page shows
+  <code>system requests playing=no</code>: the daemon took it back.</li>
+</ul>
+<h2 id="see-also">See also</h2>
+<ul>
+<li><a href="../reference/sndstationd.html">sndstationd</a>: the daemon, its sockets,
+  commands and tasks</li>
+<li><a href="../reference/power-settings.html">Power settings</a>: what the person sets</li>
+<li><a href="device-events.html">Device events</a>: the lid and the headphone socket</li>
+<li><a href="gamepad-layout.html">Gamepad layout</a>: the controls' names</li>
+</ul>
+    <p class="foot"><code>developers/platform/daemon-for-apps.md</code> · changed 2026-12-14</p>
+  </main>
+</div>
+
+<script src="../../search-index.js" defer></script>
+<script src="../../assets/search.js" defer></script>
+</body>
+</html>

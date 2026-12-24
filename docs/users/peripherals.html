@@ -30,22 +30,23 @@
 <div class="layout">
   <nav class="side" aria-label="Pages">
 <div class="side-group"><ul><li><a href="../index.html">Home</a></li></ul></div>
-<div class="side-group"><span class="group">Users</span><ul><li><a href="identify-your-unit.html">Identifying your unit</a></li><li><a href="peripherals.html" aria-current="page">Peripherals: what works on your unit</a></li></ul></div>
-<div class="side-group"><span class="group">Getting started</span><ul><li><a href="../sndstation/docs/getting-started/images.html">Getting an image, and going back</a></li><li><a href="../sndstation/docs/getting-started/installation.html">Installation</a></li><li><a href="../sndstation/docs/getting-started/quickstart.html">Quickstart</a></li></ul></div>
-<div class="side-group"><span class="group">Hardware</span><ul><li><a href="../sndstation/docs/hardware/supported.html">Supported hardware</a></li><li><a href="../sndstation/docs/hardware/known-issues.html">Known issues</a></li><li><a href="../sndstation/docs/hardware/reporting.html">Reporting a hardware result</a></li></ul></div>
-<div class="side-group"><span class="group">Subsystems</span><ul><li><a href="../sndstation/docs/usb-networking.html">USB networking</a></li><li><a href="../sndstation/docs/launcher.html">The sndstation launcher and session</a></li><li><a href="../sndstation/docs/updates.html">Software packages</a></li><li><a href="../sndstation/docs/rt-bench.html">--rt-bench: measuring the audio thread&#x27;s headroom</a></li><li><a href="../sndstation/docs/audio-page.html">Audio: one model, one decision-maker, a page that shows it</a></li><li><a href="../sndstation/docs/audio-stack.html">The audio stack</a></li><li><a href="../sndstation/docs/audio-device.html">The audio device layer: the mixer, the test signals, the buffer and the card</a></li><li><a href="../sndstation/docs/gamepad-layout.html">Gamepad names, prints and layout</a></li><li><a href="../sndstation/docs/unit-identity.html">Which unit this is</a></li><li><a href="../sndstation/docs/stick-leds.html">The lights around the analog sticks</a></li><li><a href="../sndstation/docs/device-events.html">Device events</a></li><li><a href="../sndstation/docs/midi.html">MIDI devices</a></li><li><a href="../sndstation/docs/audio-levels.html">Audio levels: the system volume and the maximums</a></li></ul></div>
-<div class="side-group"><span class="group">Project</span><ul><li><a href="../sndstation/SECURITY.html">Security policy</a></li><li><a href="../sndstation/CODE_OF_CONDUCT.html">Code of Conduct</a></li><li><a href="../sndstation/SUPPORT.html">Support</a></li><li><a href="../sndstation/.github/ISSUE_TEMPLATE/hardware-report.yml.html">hardware-report.yml</a></li></ul></div>
+<div class="side-group"><span class="group">Users</span><ul><li><a href="supported-hardware.html">Supported hardware</a></li><li><a href="identify-your-unit.html">Identifying your unit</a></li><li><a href="getting-an-image.html">Getting an image, and going back</a></li><li><a href="installation.html">Installation</a></li><li><a href="usb-networking.html">USB networking</a></li><li><a href="launcher.html">The sndstation launcher and session</a></li><li><a href="peripherals.html" aria-current="page">Peripherals: what works on your unit</a></li><li><a href="known-issues.html">Known issues</a></li><li><a href="reporting-hardware.html">Reporting a hardware result</a></li><li><a href="software-packages.html">Software Updates</a></li></ul></div>
+<div class="side-group"><span class="group">Developers</span><ul><li><a href="../developers/quickstart.html">Quickstart</a></li><li><a href="../developers/sdk-package.html">Getting started with the sndstation SDK</a></li><li><a href="../developers/reference/sndstationd.html">sndstationd</a></li><li><a href="../developers/reference/power-settings.html">Power settings</a></li><li><a href="../developers/platform/audio-page.html">Audio: one model, one decision-maker, a page that shows it</a></li><li><a href="../developers/platform/audio-stack.html">The audio stack</a></li><li><a href="../developers/platform/audio-device.html">The audio device layer: the mixer, the test signals, the buffer and the card</a></li><li><a href="../developers/platform/gamepad-layout.html">Gamepad names, prints and layout</a></li><li><a href="../developers/platform/unit-identity.html">Which unit this is</a></li><li><a href="../developers/platform/stick-leds.html">The lights around the analog sticks</a></li><li><a href="../developers/platform/rt-bench.html">sndstation-rtbench: measuring the audio thread&#x27;s headroom</a></li><li><a href="../developers/platform/daemon-for-apps.html">Writing an app that works with sndstationd</a></li><li><a href="../developers/platform/device-events.html">Device events</a></li><li><a href="../developers/platform/midi.html">MIDI devices</a></li><li><a href="../developers/platform/audio-levels.html">Audio levels: the system volume and the maximums</a></li></ul></div>
 <div class="side-group"><span class="group">Device guide</span><ul><li><a href="https://sndstation.github.io/devices/">Handheld Power Rankings</a></li></ul></div>
   </nav>
   <main id="main" class="prose">
     <p class="crumb"><a href="../index.html">Docs</a> / Users</p>
 <h1 id="peripherals-what-works-on-your-unit">Peripherals: what works on your unit</h1>
 <p><strong>For:</strong> someone about to plug something into a handheld and wanting to know
-whether it will work before buying it.</p>
-<p>What a unit supports depends on its chip, not on its brand name. Find your
-family in the table: the <a class="ext" href="https://sndstation.github.io/devices/">device guide</a>
+whether it works before buying it.</p>
+<p>What a unit supports depends on its chip, not on its brand name. Each
+family has a column in the table, and the <a class="ext" href="https://sndstation.github.io/devices/">device guide</a>
 and <a href="identify-your-unit.html">Identifying your unit</a> say which one you
 have.</p>
+<p>The table is for images built after December 12, 2026. That day,
+<code>sndstation/distribution</code> gave every card's kernel one shared set of
+drivers for what a person plugs in (9a4c665, 7627e41, and f94005c). An
+older image lacks some of them, and each section below says which.</p>
 <div class="table"><table>
 <thead>
 <tr>
@@ -53,7 +54,7 @@ have.</p>
 <th>RK3326</th>
 <th>RK3566</th>
 <th>H700</th>
-<th>TrimUI (A133)</th>
+<th>TrimUI (A133P)</th>
 <th>PlayStation Classic</th>
 </tr>
 </thead>
@@ -79,8 +80,8 @@ have.</p>
 <td>yes</td>
 <td>yes</td>
 <td>yes</td>
-<td>no</td>
-<td>no</td>
+<td>yes</td>
+<td>yes</td>
 </tr>
 <tr>
 <td>USB-serial adapter</td>
@@ -95,39 +96,41 @@ have.</p>
 <td>yes</td>
 <td>yes</td>
 <td>yes</td>
-<td>basic only</td>
-<td>basic only</td>
+<td>yes</td>
+<td>yes</td>
 </tr>
 <tr>
 <td>Bluetooth</td>
 <td>yes</td>
 <td>yes</td>
-<td>built-in only</td>
 <td>yes</td>
-<td>no</td>
+<td>yes</td>
+<td>dongle only</td>
 </tr>
 <tr>
 <td>Wi-Fi dongle</td>
 <td>yes</td>
 <td>yes</td>
-<td>yes, <code>0.15.1-h700</code> or later</td>
+<td>yes</td>
 <td>not needed</td>
 <td>required</td>
 </tr>
 <tr>
 <td>Webcam</td>
-<td>no</td>
-<td>no</td>
-<td>add-on</td>
-<td>no</td>
-<td>no</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
 </tr>
 </tbody>
 </table></div>
-<p>Models in each family: RK3326 is the RG351 series, R33S/R36S and RGB10;
-RK3566 is the RG353 series, RGB30, RK2023 and X55; H700 is the RG35XX
-series, RG40XX, RG34XX, RG28XX and RGcubeXX; A133 is the TrimUI Smart Pro,
-Brick and Brick Pro.</p>
+<p>Models in each family: RK3326 is the RG351 series, R33S/R36S, R40XX, RGB10
+up to the Max 2 and XU10; RK3566 is the RG353 series, RGB30, RK2023, X55 and
+RGB10 Max 3; H700 is the RG35XX series from the Plus on, RG40XX, RG34XX,
+RG28XX and RG CubeXX; A133P is the TrimUI Smart Pro, Brick and Brick Pro.
+<a href="identify-your-unit.html#which-family">Identifying your unit</a> lists the names
+that mislead.</p>
 <h2 id="audio-and-midi">Audio and MIDI</h2>
 <p>Every unit takes a class-compliant USB audio interface or MIDI controller,
 with MIDI 2.0. Class-compliant means the device needs no vendor driver, which
@@ -135,62 +138,81 @@ is most interfaces made in the last decade and nearly every MIDI keyboard.</p>
 <p>Interfaces that need a vendor driver do not work, and are not planned:
 Native Instruments, Line 6, and the Edirol and Roland units that use their
 own protocols. If a device's manual tells you to install a driver on a PC, it
-will not work here.</p>
+does not work here.</p>
 <h2 id="storage">Storage</h2>
-<p>USB sticks, card readers and USB drives work on every unit. On the TrimUI
-units and the PlayStation Classic, format the drive <strong>FAT32 or ext4</strong>: those
-two kernels have no exFAT or NTFS support, so a drive formatted the way it
-came out of the shop may not mount. The other three families read exFAT and
-NTFS as they are.</p>
+<p>USB sticks, card readers, and USB drives work on every unit. Every card
+reads exFAT, the format of sticks and cards over 32 GB. Every card also
+reads NTFS, the format of drives from Windows. A drive mounts the way it
+came out of the shop.</p>
+<p>On an image built on or before December 12, 2026, the TrimUI units and the
+PlayStation Classic read neither: you format a drive for them as <strong>FAT32
+or ext4</strong>.</p>
 <h2 id="controllers">Controllers</h2>
-<p>Every unit handles a generic USB or Bluetooth gamepad. Console pads that need
-their own driver are patchier: Xbox pads work on RK3326 and RK3566,
-PlayStation pads on RK3566 and the H700, and Nintendo and Steam pads only on
-RK3326. The TrimUI units and the PlayStation Classic have generic support
-only, so a console pad may show up with its buttons mapped oddly or not at
-all.</p>
+<p>Every unit handles a generic USB or Bluetooth gamepad. Every card also has
+the drivers for console pads:</p>
+<ul>
+<li>Xbox pads, over USB or Bluetooth</li>
+<li>the PlayStation DualShock 4 and DualSense</li>
+<li>the Switch Pro Controller and the Joy-Cons</li>
+<li>Steam pads</li>
+<li>the Wii family, over Bluetooth: the Wii Remote with its Nunchuk or
+  Classic Controller, and the Wii U Pro</li>
+<li>the common cheap pads and adapters: no-name "Generic USB Joystick" pads,
+  Mayflash GameCube adapters, PantherLord and SmartJoy PlayStation
+  adapters, and Logitech pads</li>
+</ul>
+<p>Each driver loads when you plug in or pair its pad.</p>
+<p>On an image built on or before December 12, 2026, console pads are patchier.
+Xbox pads work on RK3326 and RK3566, PlayStation pads on RK3566 and the
+H700, and Nintendo and Steam pads only on RK3326. The TrimUI units and the
+PlayStation Classic have generic support only, so a console pad may show up
+with its buttons mapped oddly or not at all.</p>
 <h2 id="bluetooth">Bluetooth</h2>
-<p>RK3326 and RK3566 take a Bluetooth USB dongle as well as using whatever is
-built in. The H700 can use its own Bluetooth but not a dongle. The TrimUI
-units have Bluetooth on the same chip as their Wi-Fi. The PlayStation Classic
-has no Bluetooth at all.</p>
+<p>Every card takes a USB Bluetooth dongle on a Realtek, Broadcom, or MediaTek
+chip, the ones cheap dongles use, as well as using whatever Bluetooth the
+unit has. The TrimUI units have Bluetooth on the same chip as their Wi-Fi.
+The PlayStation Classic and the RG28XX have none of their own, so a dongle
+is how they get wireless pads and Bluetooth MIDI.</p>
+<p>On an image built on or before December 12, 2026, only RK3326 and RK3566
+take a dongle. The H700 and the TrimUI units use their own Bluetooth only,
+and the PlayStation Classic has no Bluetooth at all.</p>
 <h2 id="wi-fi">Wi-Fi</h2>
 <p>Most units have Wi-Fi of their own and need nothing. Two cases do not:</p>
 <ul>
 <li>The <strong>RG28XX</strong> has no Wi-Fi, so a USB dongle is its only way onto a
-  network. Use a Realtek 8188EU, 8188CU/8192CU or 8192EU dongle; these are
-  the cheap ones sold for the Raspberry Pi.</li>
-<li>The <strong>PlayStation Classic</strong> likewise needs a dongle, and the supported one
-  is a Realtek RTL8821CU.</li>
+  network.</li>
+<li>The <strong>PlayStation Classic</strong> likewise needs a dongle.</li>
 </ul>
-<p>Other chipsets are not supported, so check the chipset and not the brand
-before buying. Dongle Wi-Fi also needs the matching firmware, which the
-images carry.</p>
-<p><strong>On the H700, the image has to be recent enough.</strong> The driver arrived in
-the <code>0.15.1-h700</code> release; the H700 image in <code>0.15.1</code> came before it, and a
-dongle does nothing there. Take the H700 image from <code>0.15.1-h700</code> or later.</p>
-<p>Watch the filename when you do. An image is named for the date it was built,
-not for the release it came from, so the H700 image in <code>0.15.1</code> and the one
-in <code>0.15.1-h700</code> are <strong>both</strong> called
-<code>sndstation-H700-DDR4-20261001.img.xz</code> and are not the same image. If you
-have downloaded both they will collide in one folder: keep them apart, or
-check each against the <code>.sha256</code> beside it in the release.</p>
+<p>The current H700 image needs nothing extra for a dongle: the RG28XX no
+longer needs an image of its own. The chipset, not the brand, is what to
+check before buying. The cards carry drivers for two groups of Realtek
+dongles:</p>
+<ul>
+<li><strong>The cheap ones sold for the Raspberry Pi:</strong> Realtek 8188EU,
+  8188CU/8192CU, 8192EU, and kin (the <code>rtl8xxxu</code> driver). It has been in
+  every kernel <code>sndstation/distribution</code> builds since November 25, 2026
+  (d3dce86). The H700 has had it since November 20, 2026 (62177fd), and
+  the RK3326 and RK3566 kernels already had it from ROCKNIX.</li>
+<li><strong>The 802.11ac ones sold now:</strong> Realtek 8811AU/8821AU, 8812AU, 8821CU,
+  8822BU, 8822CU, and 8723DU (the <code>rtw88</code> drivers), on every card built
+  after December 12, 2026 (9a4c665).</li>
+</ul>
+<p>Dongle Wi-Fi also needs the matching firmware, which the images carry
+(Debian's <code>firmware-realtek</code>). MediaTek dongles do not work: their firmware
+is not on the cards. Which dongles testers have tried on a unit, image by
+image, is TODO(#343).</p>
 <h2 id="webcams">Webcams</h2>
-<p>No unit supports a USB webcam out of the box. On the H700 the driver can be
-installed as an add-on package afterwards, because that kernel can load
-modules and already has the video framework built in. On the other families
-it cannot be added after the fact: the TrimUI and PlayStation Classic kernels
-load no modules at all, and the RK3326 and RK3566 would need a kernel
-rebuild.</p>
-<p>Webcams are not in the kernels because no supported unit needs one to do
-anything it is meant to do. A driver goes in when a unit would otherwise be
-unable to do something basic, which is why the Wi-Fi dongle drivers above are
-there.</p>
+<p>Every card has the driver for USB cameras and capture sticks that follow the
+USB video class (UVC), which most webcams do. It loads when you plug the
+camera in.</p>
+<p>On an image built on or before December 12, 2026, no unit supports a USB
+webcam out of the box. On the H700 an add-on package installs the driver
+afterward. On the other families those images would need a new kernel.</p>
 <h2 id="if-something-does-not-work">If something does not work</h2>
 <p>Peripheral support in the table is what the kernel offers, not a promise that
 every device in a class has been tried. If a device in a supported class does
 not work, say what the unit is and what <code>lsusb</code> reports for the device.</p>
-    <p class="foot"><code>users/peripherals.md</code> · changed 2026-11-25</p>
+    <p class="foot"><code>users/peripherals.md</code> · changed 2026-12-12</p>
   </main>
 </div>
 

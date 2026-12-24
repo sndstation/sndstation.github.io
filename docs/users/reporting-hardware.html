@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reporting a hardware result · sndstation docs</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;600&amp;family=Silkscreen&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="../">
+<a class="skip" href="#main">Skip to the page</a>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="../index.html">sndstation <span>docs</span></a>
+    <form class="search" action="../search.html" role="search">
+      <label class="sr-only" for="q">Search the docs</label>
+      <input id="q" name="q" type="search" placeholder="Search the docs" autocomplete="off"
+             spellcheck="false" aria-controls="search-panel" aria-expanded="false" aria-autocomplete="list">
+      <kbd class="key" aria-hidden="true">/</kbd>
+      <div id="search-panel" class="panel" role="listbox" aria-label="Pages found" hidden></div>
+    </form>
+    <a class="out" href="https://sndstation.github.io/">sndstation.github.io</a>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="side" aria-label="Pages">
+<div class="side-group"><ul><li><a href="../index.html">Home</a></li></ul></div>
+<div class="side-group"><span class="group">Users</span><ul><li><a href="supported-hardware.html">Supported hardware</a></li><li><a href="identify-your-unit.html">Identifying your unit</a></li><li><a href="getting-an-image.html">Getting an image, and going back</a></li><li><a href="installation.html">Installation</a></li><li><a href="usb-networking.html">USB networking</a></li><li><a href="launcher.html">The sndstation launcher and session</a></li><li><a href="peripherals.html">Peripherals: what works on your unit</a></li><li><a href="known-issues.html">Known issues</a></li><li><a href="reporting-hardware.html" aria-current="page">Reporting a hardware result</a></li><li><a href="software-packages.html">Software Updates</a></li></ul></div>
+<div class="side-group"><span class="group">Developers</span><ul><li><a href="../developers/quickstart.html">Quickstart</a></li><li><a href="../developers/sdk-package.html">Getting started with the sndstation SDK</a></li><li><a href="../developers/reference/sndstationd.html">sndstationd</a></li><li><a href="../developers/reference/power-settings.html">Power settings</a></li><li><a href="../developers/platform/audio-page.html">Audio: one model, one decision-maker, a page that shows it</a></li><li><a href="../developers/platform/audio-stack.html">The audio stack</a></li><li><a href="../developers/platform/audio-device.html">The audio device layer: the mixer, the test signals, the buffer and the card</a></li><li><a href="../developers/platform/gamepad-layout.html">Gamepad names, prints and layout</a></li><li><a href="../developers/platform/unit-identity.html">Which unit this is</a></li><li><a href="../developers/platform/stick-leds.html">The lights around the analog sticks</a></li><li><a href="../developers/platform/rt-bench.html">sndstation-rtbench: measuring the audio thread&#x27;s headroom</a></li><li><a href="../developers/platform/daemon-for-apps.html">Writing an app that works with sndstationd</a></li><li><a href="../developers/platform/device-events.html">Device events</a></li><li><a href="../developers/platform/midi.html">MIDI devices</a></li><li><a href="../developers/platform/audio-levels.html">Audio levels: the system volume and the maximums</a></li></ul></div>
+<div class="side-group"><span class="group">Device guide</span><ul><li><a href="https://sndstation.github.io/devices/">Handheld Power Rankings</a></li></ul></div>
+  </nav>
+  <main id="main" class="prose">
+    <p class="crumb"><a href="../index.html">Docs</a> / Users</p>
+<h1 id="reporting-a-hardware-result">Reporting a hardware result</h1>
+<blockquote>
+<p><strong>Note:</strong> This page is a draft for #172. Placeholders marked TODO(#236/#…) wait on a decision.
+#236 tracks each one, and the second number is the decision's closed issue.</p>
+</blockquote>
+<p>A private-beta slot holder measures what the unit's issue says it "must
+show" and reports it. This page says what to collect, how to get it, and
+where it goes. The slots and their "must show" lines are in
+<a href="supported-hardware.html">Supported hardware</a>.</p>
+<h2 id="what-to-collect">What to collect</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Where it comes from</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unit</td>
+<td>the model on the case, and the slot number from <a href="supported-hardware.html">Supported hardware</a></td>
+</tr>
+<tr>
+<td>SoC</td>
+<td>the CPU row on the launcher's <strong>ABOUT</strong> page, for example "Rockchip RK3326"</td>
+</tr>
+<tr>
+<td>Image</td>
+<td>which image the unit runs: the sndstation rootfs, ROCKNIX, or a stock BSP image (<a href="getting-an-image.html">Getting an image</a>), and its name or date. TODO(#236/#124): how an image states its own version</td>
+</tr>
+<tr>
+<td>Version</td>
+<td>the platform's version, on <strong>ABOUT</strong></td>
+</tr>
+<tr>
+<td>Unit id</td>
+<td>the <strong>SOC ID</strong> row on <strong>ABOUT</strong>, for example <code>RK3326-URKC08010-4FE23CAAD163F02F</code></td>
+</tr>
+<tr>
+<td><code>sndstation-rtbench</code> output</td>
+<td>the whole output of each run, or why you could not run it (<a href="#sndstation-rtbench"><code>sndstation-rtbench</code></a>)</td>
+</tr>
+<tr>
+<td>What the slot's "must show" says</td>
+<td>one line each: shown, not shown, or could not be tried</td>
+</tr>
+<tr>
+<td>Config files</td>
+<td><code>~/.config/sndstation/gamepads.json</code> once <strong>Map this controller</strong> saves it (<a href="#sending-a-gamepad-map">Sending a gamepad map</a>), and the <code>rings</code> entry <code>--led-slots</code> prints</td>
+</tr>
+<tr>
+<td>Logs</td>
+<td>for a crash, a freeze, or an app that quits: the files in <code>/var/log/sndstation/</code> and the previous boot's journal (<a href="#logs">Logs</a>)</td>
+</tr>
+<tr>
+<td>What worked</td>
+<td>in your own words</td>
+</tr>
+<tr>
+<td>What did not work</td>
+<td>what you did, what you expected, and what happened instead</td>
+</tr>
+</tbody>
+</table></div>
+<p>The SOC ID needs to be copied exactly. It is the key under which <code>audio.json</code>,
+<code>leds.json</code>, and <code>deviceevents.json</code> file a unit
+(<a href="../developers/platform/unit-identity.html">unit-identity.md</a>). Two units of one model have
+different ids.</p>
+<h2 id="how-to-get-each">How to get each</h2>
+<h3 id="the-unit-id-and-version">The unit id and version</h3>
+<p>In the launcher, L1 and R1 (or left and right) change the page: <strong>APPS</strong>,
+<strong>CLAP</strong>, <strong>SHOP</strong>, <strong>SETTINGS</strong>, <strong>ABOUT</strong>. <strong>ABOUT</strong> lists the platform's version, the board,
+the SOC ID, the kernel, the CPU, memory, uptime, SDL, the display, the input
+device, and the audio settings. It is read-only; B leaves
+(<a href="launcher.html">launcher.md</a>, About).</p>
+<p>The launcher also prints the id on a <code>unit:</code> line and the chip on a <code>soc:</code>
+line. Under <code>sndstation-session</code>, those lines go into the unit's log,
+<code>/var/log/sndstation/sndstation.log</code> (<a href="#logs">Logs</a>), under the name
+<code>session</code>. With <code>SNDSTATION_SESSION_LOG=-</code>, or with the launcher run by
+hand, they print on the terminal.</p>
+<pre><code class="language-sh">grep -E ' session: (unit|soc):' /var/log/sndstation/sndstation.log
+</code></pre>
+<h3 id="sndstation-rtbench"><code>sndstation-rtbench</code></h3>
+<p>The bench is a program of its own, <code>sndstation-rtbench</code>, which the
+platform package installs in <code>/usr/bin</code>. It plays a chord through the
+SDK's <code>AudioOut</code>, on the card and with the settings the unit plays with, and
+makes its callback take a growing share of each audio period until the card
+underruns (<a href="../developers/platform/rt-bench.html">rt-bench.md</a>, "Running it").
+No app takes <code>--rt-bench</code> any more, and the example app does not run the
+bench. Run it over SSH, with nothing else playing:</p>
+<pre><code class="language-sh">sndstation-rtbench
+sndstation-rtbench --rt-noise 4
+</code></pre>
+<p>With no switches it steps through the shares at 20 seconds a step.
+<code>--rt-step SECONDS</code> shortens a step, <code>--rt-loads P,P,...</code> names the shares
+in percent, and <code>--rt-fifo</code>, <code>--rt-cpu</code>, <code>--rt-helpers-nice</code>, <code>--rt-noise</code> and
+<code>--rt-proc</code> set the scheduling the run is measured under. <code>--help</code> lists
+them.</p>
+<p>A report needs a run on the unit itself, not on a desktop, and the whole
+output: one line for each step, then the <code>RESULT</code> line, which carries the
+unit, kernel, driver, PCM, rate, frames, and buffer. Several runs that agree
+are a result; one is an anecdote. If the audio thread is refused realtime,
+the bench says so on stderr, with the cause
+(<a href="../developers/platform/rt-bench.html">rt-bench.md</a>, "Allowing it"); the report includes that line.</p>
+<h3 id="sound-routes-rk817-and-h700-units">Sound routes (rk817 and H700 units)</h3>
+<p>An output's <strong>Set up by ear</strong>, on the <strong>AUDIO</strong> page, sets up its routes.
+Answers are kept when the <strong>DONE</strong> screen says <strong>SAVE</strong>, into
+<code>~/.config/sndstation/audio.json</code> under the unit's id
+(<a href="launcher.html">launcher.md</a>, Audio). The report says what each route did,
+and whether it survived a headphone plug.</p>
+<h3 id="buttons-and-layout">Buttons and layout</h3>
+<p><strong>SETTINGS → Controls</strong> has <strong>Test buttons</strong>, which shows the map end to
+end with the raw SDL source, and <strong>Map this controller</strong>, the wizard. The wizard
+saves into <code>~/.config/sndstation/gamepads.json</code>
+(<a href="launcher.html">launcher.md</a>, Controls). The report includes that file. For a
+layout, the rules for placing controls are in
+<a href="../developers/platform/gamepad-layout.html">gamepad-layout.md</a>.</p>
+<h3 id="sending-a-gamepad-map">Sending a gamepad map</h3>
+<p>A unit whose buttons you had to map yourself is one the next release can
+map for everyone, if its map is sent in. The map is
+<code>~/.config/sndstation/gamepads.json</code>, written when <strong>Map this controller</strong>
+saves. Copy it off the unit (over SSH, <code>scp sndy@&lt;address&gt;:.config/sndstation/gamepads.json .</code>,
+or from the card in a Linux computer, under <code>home/sndy</code> on its root
+partition), and attach it to the
+report, with the unit's model and its SOC ID. The whole
+<code>~/.config/sndstation</code> folder is welcome too: it also holds the sound
+setup, <code>audio.json</code>.</p>
+<p>To see first boot again, as a new unit does (the controller check and the
+sound setup), move that folder aside and restart:</p>
+<pre><code class="language-sh">mv ~/.config/sndstation ~/.config/sndstation.old
+sudo reboot
+</code></pre>
+<p>Deleting the folder does the same, but loses the map and the sound setup;
+moving it keeps them to send.</p>
+<h3 id="logs">Logs</h3>
+<p>For a crash, a freeze, or an app that quits on its own, the report needs
+what the unit logged, and two places hold it. These steps serve any
+support request, not only a slot's report.</p>
+<p><strong>What the daemon, the launcher and the apps print.</strong> One log holds all of
+it, <code>/var/log/sndstation/sndstation.log</code>, and <code>sndstationd</code> alone writes
+it. It has what the daemon says and what the session's programs print: the
+launcher and every app it starts. Any user can read it. A line starts with
+the date and time to the millisecond, then whose it is:</p>
+<pre><code class="language-text">2026-12-14 10:03:25.870 session: video: driver 'KMSDRM'
+</code></pre>
+<p><code>daemon</code> is the daemon itself, <code>task NAME</code> is one of its tasks, and
+<code>session</code> is the launcher and the apps. A log file never grows past 1 MiB.
+The folder holds these:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sndstation.log</code></td>
+<td>this run</td>
+</tr>
+<tr>
+<td><code>sndstation.log.previous</code></td>
+<td>the last run that ended cleanly</td>
+</tr>
+<tr>
+<td><code>sndstation.log.earlier</code></td>
+<td>the megabyte before this one, once a run has passed the 1 MiB cap</td>
+</tr>
+<tr>
+<td><code>sndstation.log.unclosed.1</code> to <code>.unclosed.10</code></td>
+<td>a run that did not end cleanly: a crash, a freeze, or a pulled battery. <code>.1</code> is the newest</td>
+</tr>
+</tbody>
+</table></div>
+<p>The daemon decides at its start. A log with no end marker (the last line,
+<code>== end of log: closed cleanly ==</code>) is kept as <code>.unclosed.N</code>; one with the
+marker becomes <code>.previous</code>. So after a freeze and a restart, the freeze is
+in <code>sndstation.log.unclosed.1</code>, and the log of the boot you are on is
+<code>sndstation.log</code>. Copy them all before anything else.</p>
+<pre><code class="language-sh">scp 'sndy@&lt;address&gt;:/var/log/sndstation/sndstation.log*' .
+</code></pre>
+<p>With no daemon running, the session's lines print on the terminal
+instead, and nothing reaches the log.</p>
+<p><strong>The system's journal</strong>, for the kernel and the services. The release
+images' user, <code>sndy</code>, is not in the <code>systemd-journal</code> or <code>adm</code> group, so
+<code>journalctl</code> shows it only its own messages; reading the whole journal
+takes <code>sudo</code>, which asks for the user's password (<code>4</code> until it is changed
+with <code>passwd</code>). The boot before this one, which is the one that froze or
+crashed:</p>
+<pre><code class="language-sh">sudo journalctl --list-boots           # whether earlier boots were kept
+sudo journalctl -b -1 --no-pager &gt; journal-previous-boot.txt
+sudo dmesg &gt; dmesg.txt                 # this boot's kernel log
+</code></pre>
+<p>If <code>--list-boots</code> shows only boot <code>0</code>, the journal is not kept across a
+restart on that image, and the previous boot's log is gone; the files in
+<code>/var/log/sndstation/</code> are then the only record. Attach the files rather than pasting them into the
+description.</p>
+<h3 id="stick-lights">Stick lights</h3>
+<pre><code class="language-sh">sndstation --led-slots    # measure: every wire slot, one at a time
+sndstation --led-test     # check: each logical LED in turn
+</code></pre>
+<p><code>--led-slots</code> asks where each slot is, a clock position on a ring or a place
+in a zone, and prints the <code>rings</code> and <code>zones</code> entries to paste. <code>--led-test</code> walks both rings clockwise: N, NE, E, and so on
+(<a href="../developers/platform/stick-leds.html">stick-leds.md</a>, "Checking a unit"). The user has to be
+in <code>dialout</code>.</p>
+<h3 id="the-lid-rg35xx-sp">The lid (RG35XX SP)</h3>
+<p>On the sndstation rootfs, the report says whether the unit reacts as the
+lid policy says when the lid is closed and opened again. On a stock BSP
+image, the report gives both values of the <code>hallkey</code> attribute under
+<code>/sys/class/power_supply</code> (the node is <code>axp2202-battery</code>), read with the
+lid open and then shut (<a href="../developers/platform/device-events.html">device-events.md</a>, "hallkey").</p>
+<h2 id="filing-the-report">Filing the report</h2>
+<p>A report is a "Hardware report" issue; the template is
+<span><code>.github/ISSUE_TEMPLATE/hardware-report.yml</code></span>.
+The template asks for what it needs, and the output goes in as an
+attachment rather than a description.
+The unit's own issue (#126 to #133) ticks its gap boxes as results land:
+TODO(#236/#125) whether the reporter or a maintainer links the report there.</p>
+<h2 id="where-results-land">Where results land</h2>
+<p>#125 sets where each result ends up, so that each "must show" changes the
+file it concerns:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Result</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sndstation-rtbench</code> RESULT</td>
+<td><a href="../developers/platform/rt-bench.html">rt-bench.md</a></td>
+</tr>
+<tr>
+<td>unit id, same-lot collisions</td>
+<td><a href="../developers/platform/unit-identity.html">unit-identity.md</a></td>
+</tr>
+<tr>
+<td>button maps, layouts</td>
+<td><code>config/gamepads.json</code></td>
+</tr>
+<tr>
+<td>stick-light rings</td>
+<td><a href="../developers/platform/stick-leds.html">stick-leds.md</a>, <code>config/leds.json</code></td>
+</tr>
+<tr>
+<td>the lid's <code>hallkey</code></td>
+<td><code>config/deviceevents.json</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Who makes that change, and how a report becomes a commit, is TODO(#236/#125).
+How invitees send changes at all is TODO(#236/#122).</p>
+    <p class="foot"><code>users/reporting-hardware.md</code> · changed 2026-12-14</p>
+  </main>
+</div>
+
+<script src="../search-index.js" defer></script>
+<script src="../assets/search.js" defer></script>
+</body>
+</html>

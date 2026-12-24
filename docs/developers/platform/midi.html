@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MIDI devices · sndstation docs</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;600&amp;family=Silkscreen&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body data-root="../../">
+<a class="skip" href="#main">Skip to the page</a>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="../../index.html">sndstation <span>docs</span></a>
+    <form class="search" action="../../search.html" role="search">
+      <label class="sr-only" for="q">Search the docs</label>
+      <input id="q" name="q" type="search" placeholder="Search the docs" autocomplete="off"
+             spellcheck="false" aria-controls="search-panel" aria-expanded="false" aria-autocomplete="list">
+      <kbd class="key" aria-hidden="true">/</kbd>
+      <div id="search-panel" class="panel" role="listbox" aria-label="Pages found" hidden></div>
+    </form>
+    <a class="out" href="https://sndstation.github.io/">sndstation.github.io</a>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="side" aria-label="Pages">
+<div class="side-group"><ul><li><a href="../../index.html">Home</a></li></ul></div>
+<div class="side-group"><span class="group">Users</span><ul><li><a href="../../users/supported-hardware.html">Supported hardware</a></li><li><a href="../../users/identify-your-unit.html">Identifying your unit</a></li><li><a href="../../users/getting-an-image.html">Getting an image, and going back</a></li><li><a href="../../users/installation.html">Installation</a></li><li><a href="../../users/usb-networking.html">USB networking</a></li><li><a href="../../users/launcher.html">The sndstation launcher and session</a></li><li><a href="../../users/peripherals.html">Peripherals: what works on your unit</a></li><li><a href="../../users/known-issues.html">Known issues</a></li><li><a href="../../users/reporting-hardware.html">Reporting a hardware result</a></li><li><a href="../../users/software-packages.html">Software Updates</a></li></ul></div>
+<div class="side-group"><span class="group">Developers</span><ul><li><a href="../quickstart.html">Quickstart</a></li><li><a href="../sdk-package.html">Getting started with the sndstation SDK</a></li><li><a href="../reference/sndstationd.html">sndstationd</a></li><li><a href="../reference/power-settings.html">Power settings</a></li><li><a href="audio-page.html">Audio: one model, one decision-maker, a page that shows it</a></li><li><a href="audio-stack.html">The audio stack</a></li><li><a href="audio-device.html">The audio device layer: the mixer, the test signals, the buffer and the card</a></li><li><a href="gamepad-layout.html">Gamepad names, prints and layout</a></li><li><a href="unit-identity.html">Which unit this is</a></li><li><a href="stick-leds.html">The lights around the analog sticks</a></li><li><a href="rt-bench.html">sndstation-rtbench: measuring the audio thread&#x27;s headroom</a></li><li><a href="daemon-for-apps.html">Writing an app that works with sndstationd</a></li><li><a href="device-events.html">Device events</a></li><li><a href="midi.html" aria-current="page">MIDI devices</a></li><li><a href="audio-levels.html">Audio levels: the system volume and the maximums</a></li></ul></div>
+<div class="side-group"><span class="group">Device guide</span><ul><li><a href="https://sndstation.github.io/devices/">Handheld Power Rankings</a></li></ul></div>
+  </nav>
+  <main id="main" class="prose">
+    <p class="crumb"><a href="../../index.html">Docs</a> / Developers</p>
+<h1 id="midi-devices">MIDI devices</h1>
+<p><code>&lt;sndstation/midi.h&gt;</code> gives an app the unit's MIDI devices, in and out. Every
+message crosses the API as UMP, the Universal MIDI Packet of MIDI 2.0:</p>
+<ul>
+<li>a MIDI 1.0 channel message is one 32-bit word (message type 2), SysEx is a
+  run of two-word packets (type 3), so MIDI 1.0 gear loses nothing;</li>
+<li>a MIDI 2.0 device's channel voice messages (type 4: 16-bit velocity,
+  32-bit controllers) arrive at full resolution where the unit can carry
+  them.</li>
+</ul>
+<p>An app that wants bytes asks <code>UmpToBytes</code>, which also scales MIDI 2.0 down
+by the specification's rules. CLAP carries both: <code>CLAP_EVENT_MIDI2</code> is one
+UMP, for a plugin whose note port prefers the MIDI 2.0 dialect.</p>
+<h2 id="the-usual-app">The usual app</h2>
+<pre><code class="language-cpp">struct Synth : sndstation::midi::Sink {
+    void received(const sndstation::midi::Port&amp;, const uint32_t* ump, size_t words,
+                  uint64_t timeNs) override { /* queue it for the audio thread */ }
+};
+
+Synth synth;
+sndstation::midi::listen(&amp;synth);   // the unit's inputs, now and as plugged in
+...
+sndstation::midi::stop();
+</code></pre>
+<p><code>received()</code> runs on the SDK's MIDI thread, one packet per call: neither the
+audio thread nor the UI thread. An app's <code>received()</code> copies the packet
+somewhere lock-free and returns.</p>
+<p>To pair a BLE-MIDI keyboard or pad, the launcher's <strong>Settings → MIDI → MIDI
+controllers</strong> scans for BLE-MIDI gear over Bluetooth; it is the same screen as
+<strong>Settings → Bluetooth → MIDI controllers</strong>. Once connected, BlueZ
+gives the device an ALSA sequencer port, which <code>midi::listen()</code> picks up as it
+appears, exactly as it would a USB keyboard.</p>
+<p><strong>BLE-MIDI is not reliable yet.</strong> It pairs and plays, but notes stick: seen
+with an M-VAVE controller on a TrimUI Smart Pro and on an RG40XX, while USB
+MIDI on the same units was fine. Where the note-offs are lost is not known
+yet: TODO(<span>sndstation#340</span>).
+To play, use USB MIDI until then. To help find it, the MIDI monitor (below)
+on the controller's port shows whether every note-on has its note-off.</p>
+<p>To see what a device sends, the launcher's <strong>Settings → MIDI → MIDI monitor</strong> lists
+every port and logs every input, decoded and in hex
+(<a href="../../users/launcher.html#midi-monitor">launcher.md</a>). Its source,
+<code>launcher/midimon.cpp</code>, is also a worked example of a <code>Sink</code> that hands
+packets to a UI thread through a lock-free ring.</p>
+<h2 id="the-units-choice-of-ports">The unit's choice of ports</h2>
+<p><code>system.json</code>:</p>
+<pre><code class="language-json">&quot;midi&quot;: { &quot;in&quot;: [&quot;*&quot;], &quot;out&quot;: [], &quot;timing&quot;: &quot;exact&quot; }
+</code></pre>
+<p>Port names or ids, or <code>"*"</code> for every port there is (the sequencer's own
+loopback, Midi Through, excepted). <code>listen()</code> opens every input named, and
+any that is plugged in later. <code>outputs()</code> lists the outputs named, for apps
+that send. An app may also list <code>ports()</code> and <code>open()</code> what it likes.</p>
+<p><code>"timing"</code> is when a message reaches a plugin the launcher plays:
+<code>"exact"</code>, on the frame its arrival time falls on, one device period
+later, or <code>"soon"</code>, notes in the next block in the order they came. See
+<span>When a message reaches the plugin</span>.</p>
+<h2 id="tiers">Tiers</h2>
+<p>The handhelds' kernels differ in what they build. Across ROCKNIX's device
+families today, one has the sequencer with UMP and USB MIDI 2.0, several
+have the sequencer without UMP, and several have no sequencer at all, only
+the raw MIDI devices. So the backend decides when it starts, from what it
+finds, never from the build alone, and logs the tier it is on:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Tier</th>
+<th>When</th>
+<th>What you get</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>sequencer (UMP)</td>
+<td>the kernel's sequencer has UMP, and <code>alsa-lib</code> is 1.2.10 or later</td>
+<td>MIDI 2.0 gear native; MIDI 1.0 gear converted by the kernel; a device's port can be read by other programs too (<a href="#other-programs-and-the-sequencer">below</a>)</td>
+</tr>
+<tr>
+<td>sequencer (legacy)</td>
+<td>a sequencer without UMP, or an older <code>alsa-lib</code></td>
+<td>MIDI 1.0, converted here; device ports shared as above</td>
+</tr>
+<tr>
+<td>raw MIDI</td>
+<td>no sequencer</td>
+<td>MIDI 1.0, converted here; <code>/dev/snd/midiC*D*</code> directly, so one program per device</td>
+</tr>
+<tr>
+<td>none</td>
+<td>no MIDI, or another OS</td>
+<td>an empty port list</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>alsa-lib</code>'s UMP calls are looked up at run time, not linked by name, so one
+binary built against a new <code>alsa-lib</code> still starts on a unit with an old one,
+on the legacy tier. A build against headers older than 1.2.10 leaves the
+UMP tier out.</p>
+<p><code>SNDSTATION_MIDI_TIER=legacy</code> or <code>=raw</code> starts lower down, to try a tier on a
+unit that has a better one.</p>
+<p>Timestamps are <code>CLOCK_MONOTONIC</code>, taken as each packet is read.</p>
+<h2 id="other-programs-and-the-sequencer">Other programs and the sequencer</h2>
+<p>On the sequencer tiers, the SDK is one sequencer client, named <code>sndstation</code>,
+with two ports, <code>in</code> and <code>out</code>. Its number is whatever the sequencer hands
+out: 128, the first client number for programs, when it is the only one.</p>
+<p><strong><code>sndstation:in</code> hears only the ports the SDK opened.</strong> Opening an input
+subscribes <code>in</code> to that port, and a message reaches a <code>Sink</code> only when it
+comes from one of the inputs the SDK opened (<code>listen()</code>, or <code>open()</code>). The
+port is writable, so other programs may send to it, and the SDK drops what
+they send. MIDI that another program sends straight to <code>in</code> (<code>aseqsend -p
+128:0</code>, <code>aplaymidi -p 128:0</code>), or routes there with <code>aconnect</code> from a port
+the SDK has not opened, never reaches the app or the plugin playing
+(<span>sndstation#359</span>).</p>
+<p>What does reach it:</p>
+<ul>
+<li><strong>A device</strong> (USB or BLE-MIDI) that <code>listen()</code> opened from the unit's
+  choice of ports, as above.</li>
+<li><strong>Another program's own output port</strong>, when it can be read and
+  subscribed to (<code>aconnect -i</code> lists it). The SDK lists it as an input
+  like a device's, so <code>"*"</code> opens it, and so does naming it.</li>
+<li><strong>Midi Through</strong>, when <code>system.json</code> names it. <code>"*"</code> leaves the
+  sequencer's loopback out, but <code>"in": ["*", "Midi Through Port-0"]</code> opens
+  it too, and then the SDK hears a program that sends to Midi Through
+  (<code>aplaymidi -p 14:0</code>). On a unit, the MIDI monitor, which opens every
+  port, does receive what a program sends to Midi Through. Naming it for
+  <code>listen()</code> follows from the code; nobody has tried that on a unit yet.</li>
+</ul>
+<p>On the raw MIDI tier there is no sequencer and no <code>sndstation</code> client:
+each device is open in one program only.</p>
+<h2 id="the-unit-as-a-usb-midi-device">The unit as a USB MIDI device</h2>
+<p>Everything above is the unit as a USB <strong>host</strong>: a keyboard or a synth
+plugged into it. The other way round is the unit plugged into a computer
+and seen there as a MIDI device: a USB gadget, on a port in device mode.
+Network and MIDI do not exclude each other. One port can carry both at
+once as a composite gadget, which a computer sees as one device with
+several functions.</p>
+<p><strong>What a unit gets depends on its image.</strong> Some images of the distribution
+repository (<a class="ext" href="https://github.com/sndstation/distribution">sndstation/distribution</a>)
+set the gadget up at boot (<code>usb-gadget.service</code>, its functions in
+<code>/etc/default/usb-gadget</code>):</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Image</th>
+<th>Gadget at boot</th>
+<th>Default functions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A133 (the TrimUI handhelds)</td>
+<td>on the bottom port</td>
+<td>network (ECM) and USB MIDI 2.0</td>
+</tr>
+<tr>
+<td>H313 (TV boxes)</td>
+<td>on the USB socket, after <code>usb-role device</code></td>
+<td>network (ECM) and USB MIDI 2.0</td>
+</tr>
+<tr>
+<td>MSM8916 (phones, tablets)</td>
+<td>on the device's cable</td>
+<td>USB serial and network; MIDI 2.0 is one word away (<code>"acm ecm midi2"</code>)</td>
+</tr>
+<tr>
+<td>RK3326, RK3566, H700</td>
+<td>none</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p>The MIDI function is USB MIDI 2.0 (the kernel's <code>f_midi2</code>). It has a MIDI
+1.0 alternate setting for a computer that speaks only 1.0. On the unit it
+is an ALSA card, <code>f_midi2</code>, whose sequencer port <code>listen()</code> picks up like
+any other. The distribution's kernel configuration has it for every image.</p>
+<p><strong>Not every set of functions fits.</strong> A port's controller has a few
+endpoints, and each function takes some. The A133's fits any two of
+network, MIDI 2.0, and a serial console, but not all three. The H313's is
+full with network and MIDI 2.0 alone. If the functions asked for will not
+bind, both images fall back to serial and network, with no MIDI. Which sets fit varies by unit.</p>
+<p>What the code repository sets up is separate:</p>
+<ul>
+<li>The launcher's USB networking (<a href="../../users/usb-networking.html">usb-networking.md</a>)
+  makes a gadget with a network function only, and stays off a port that
+  another gadget, such as the image's own, already holds.</li>
+<li><code>sndstationd</code>, the system daemon (<code>daemon/</code>), makes one gadget with
+  network and MIDI 2.0 together, and binds the network alone when MIDI
+  will not bind. The package does not install or enable it yet.</li>
+<li><code>f_midi2</code> fails to bind a second time (after a sleep, say) without a fix
+  that the A133 kernel carries (distribution: <code>a133/patches/0022</code>).</li>
+</ul>
+<p>A unit running sndstation's package on another system (ROCKNIX, KNULLI)
+gets none of this. Whether its port can be a MIDI device is up to that
+system: its kernel, and its own gadget, if it has one. On a Raspberry Pi, a gadget also
+needs the boot configuration (<code>dtoverlay=dwc2</code>) and the <code>dwc2</code> and
+<code>libcomposite</code> modules loaded (<code>modules-load=dwc2</code> on the kernel command
+line, or both in <code>/etc/modules</code>).</p>
+<p>Device mode is finicky: the port (on a TrimUI unit, the bottom one), the
+cable, and the computer all matter. Still to come: a table of which
+functions each unit can run at once, a device, host, or automatic choice
+in the launcher, and one place that sets the gadget up on every image.
+All three are
+TODO(<span>sndstation#341</span>).</p>
+<h2 id="macos-and-windows">macOS and Windows</h2>
+<p>No devices yet: the build there uses a backend with an empty port list, and
+the UMP helpers work as everywhere. Both platforms' current APIs are
+UMP-native (CoreMIDI's <code>MIDIEventList</code>, Windows MIDI Services), so each is a
+backend of the same shape when it is wanted.</p>
+    <p class="foot"><code>developers/platform/midi.md</code> · changed 2026-12-20</p>
+  </main>
+</div>
+
+<script src="../../search-index.js" defer></script>
+<script src="../../assets/search.js" defer></script>
+</body>
+</html>

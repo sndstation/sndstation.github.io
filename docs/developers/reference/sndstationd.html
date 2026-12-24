@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>sndstationd · sndstation docs</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;600&amp;family=Silkscreen&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body data-root="../../">
+<a class="skip" href="#main">Skip to the page</a>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="../../index.html">sndstation <span>docs</span></a>
+    <form class="search" action="../../search.html" role="search">
+      <label class="sr-only" for="q">Search the docs</label>
+      <input id="q" name="q" type="search" placeholder="Search the docs" autocomplete="off"
+             spellcheck="false" aria-controls="search-panel" aria-expanded="false" aria-autocomplete="list">
+      <kbd class="key" aria-hidden="true">/</kbd>
+      <div id="search-panel" class="panel" role="listbox" aria-label="Pages found" hidden></div>
+    </form>
+    <a class="out" href="https://sndstation.github.io/">sndstation.github.io</a>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="side" aria-label="Pages">
+<div class="side-group"><ul><li><a href="../../index.html">Home</a></li></ul></div>
+<div class="side-group"><span class="group">Users</span><ul><li><a href="../../users/supported-hardware.html">Supported hardware</a></li><li><a href="../../users/identify-your-unit.html">Identifying your unit</a></li><li><a href="../../users/getting-an-image.html">Getting an image, and going back</a></li><li><a href="../../users/installation.html">Installation</a></li><li><a href="../../users/usb-networking.html">USB networking</a></li><li><a href="../../users/launcher.html">The sndstation launcher and session</a></li><li><a href="../../users/peripherals.html">Peripherals: what works on your unit</a></li><li><a href="../../users/known-issues.html">Known issues</a></li><li><a href="../../users/reporting-hardware.html">Reporting a hardware result</a></li><li><a href="../../users/software-packages.html">Software Updates</a></li></ul></div>
+<div class="side-group"><span class="group">Developers</span><ul><li><a href="../quickstart.html">Quickstart</a></li><li><a href="../sdk-package.html">Getting started with the sndstation SDK</a></li><li><a href="sndstationd.html" aria-current="page">sndstationd</a></li><li><a href="power-settings.html">Power settings</a></li><li><a href="../platform/audio-page.html">Audio: one model, one decision-maker, a page that shows it</a></li><li><a href="../platform/audio-stack.html">The audio stack</a></li><li><a href="../platform/audio-device.html">The audio device layer: the mixer, the test signals, the buffer and the card</a></li><li><a href="../platform/gamepad-layout.html">Gamepad names, prints and layout</a></li><li><a href="../platform/unit-identity.html">Which unit this is</a></li><li><a href="../platform/stick-leds.html">The lights around the analog sticks</a></li><li><a href="../platform/rt-bench.html">sndstation-rtbench: measuring the audio thread&#x27;s headroom</a></li><li><a href="../platform/daemon-for-apps.html">Writing an app that works with sndstationd</a></li><li><a href="../platform/device-events.html">Device events</a></li><li><a href="../platform/midi.html">MIDI devices</a></li><li><a href="../platform/audio-levels.html">Audio levels: the system volume and the maximums</a></li></ul></div>
+<div class="side-group"><span class="group">Device guide</span><ul><li><a href="https://sndstation.github.io/devices/">Handheld Power Rankings</a></li></ul></div>
+  </nav>
+  <main id="main" class="prose">
+    <p class="crumb"><a href="../../index.html">Docs</a> / Developers</p>
+<h1 id="sndstationd">sndstationd</h1>
+<p><code>sndstationd</code> is the platform's one service. It runs as root, and it does
+whatever has to happen on a unit with nobody asking: the USB port's modes,
+the lid, the power key, the CPU level, the battery's warnings, the one log
+and the live environment. It also watches the kernel once for every program
+and tells each of them what changed, so that none polls for it.</p>
+<p>The package installs it as <code>/usr/sbin/sndstationd</code> and, on a handheld, links
+and starts <code>sndstationd.service</code>
+(<span>what the <code>.deb</code> sets up as root</span>). The code is in
+<span><code>daemon/</code></span>. It is Linux only: it lives on netlink, evdev, sysfs
+and configfs.</p>
+<blockquote>
+<p><strong>Note:</strong> The power half of the daemon (the power key, the CPU level, idle
+sleep, the low-battery step, the requests socket and the live
+environment) came with sndstation/sndstation#389. None of it has run on a
+unit yet.</p>
+</blockquote>
+<p>An app does not talk to the daemon directly. The SDK's
+<span><code>sysevents.h</code></span> listens and
+<span><code>sysrequests.h</code></span> asks.
+<a href="../platform/daemon-for-apps.html">Writing an app that works with sndstationd</a>
+covers that side. The settings the daemon reads are in
+<a href="power-settings.html">Power settings</a>.</p>
+<h2 id="the-sockets">The sockets</h2>
+<p>The daemon has four sockets. A program never needs to open one by hand; the
+<code>sndstationd</code> command is a client for each.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Who may connect</th>
+<th>What it is for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/run/sndstationd.sock</code></td>
+<td>root (mode 0600)</td>
+<td><code>sndstationd ctl ...</code>: commands</td>
+</tr>
+<tr>
+<td><code>/run/sndstationd-events.sock</code></td>
+<td>anyone (mode 0666)</td>
+<td>messages: the daemon tells what changed</td>
+</tr>
+<tr>
+<td><code>/run/sndstationd-requests.sock</code></td>
+<td>anyone may connect; the daemon takes requests only from the session's user and from root, by the kernel's record of who the peer is</td>
+<td>what a program asks for while it runs</td>
+</tr>
+<tr>
+<td><code>/run/sndstationd-log.sock</code></td>
+<td>anyone (mode 0666)</td>
+<td>lines for the one log</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each speaks lines of text. A server never runs a command or opens a path that
+a client sends it: a client names a choice from a short list or nothing.</p>
+<h3 id="the-control-socket">The control socket</h3>
+<p>A client sends one line, the daemon answers, and the conversation ends. An
+answer is <code>KEY=VALUE</code> lines. One that begins with <code>error=</code> is a failure.
+<code>watch</code> is the one command that stays open: it sends the unit's state once,
+then each line of the daemon's own log as it is said. Only root can connect.</p>
+<h3 id="the-messages-socket">The messages socket</h3>
+<p>The daemon opens with <code>sndstationd-events 1</code>. The client then names the
+categories it wants:</p>
+<pre><code class="language-text">sub power audio
+</code></pre>
+<p>For each category the daemon sends the last message of every kind it keeps,
+then <code>CATEGORY ready</code>, and after that each new message as it happens. The
+categories are <code>power</code>, <code>audio</code>, <code>lid</code>, <code>usb</code>, <code>network</code>, <code>bluetooth</code> and
+<code>system</code>. An unknown category is answered with <code>error unknown-category
+NAME</code>, and any other first word with <code>error unknown-command</code>.</p>
+<p>A message is one line: the category, the kind, and <code>key=value</code> fields. A
+value writes <code>%</code>, space, tab, carriage return and line feed as <code>%25</code>, <code>%20</code>,
+<code>%09</code>, <code>%0D</code> and <code>%0A</code>. A message that is a state is kept, and the same
+state said again changes nothing. A message that is news (<code>system wake</code>,
+<code>system poweroff</code>, <code>system powerkey</code>) is not kept. A category the unit has
+nothing for, such as <code>usb</code> on a unit with no port, sends only its <code>ready</code>.</p>
+<p>A client that does not read what it is sent is let go. It subscribes again
+and starts from what is kept.</p>
+<p>One more thing may be said on this socket. A client that has subscribed to
+<code>system</code> can send <code>handle powerkey</code> to say it draws the power menu, and
+<code>unhandle powerkey</code> to say it no longer does. While one has, a tap of the
+power key is sent to it as <code>system powerkey press=short</code> and not acted on.
+The claim ends with the connection. The SDK says it for an app through
+<code>pad::takePowerKey()</code>. The messages themselves are tabulated in
+<a href="../platform/daemon-for-apps.html#the-messages-worth-knowing">Writing an app that works with sndstationd</a>.</p>
+<h3 id="the-requests-socket">The requests socket</h3>
+<p>The daemon opens with <code>sndstationd-requests 1</code>. A peer that is neither root
+nor the session's user gets <code>error not-allowed requests are the session
+user's</code> and is closed. Otherwise the client sends one request per line and
+gets one answer per line, in order: <code>ok</code>, <code>ok KEY=VALUE ...</code>, or <code>error WORD
+why</code>.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Request</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>playing yes</code> or <code>playing no</code></td>
+<td>holds or drops the playing lease: something is sounding, so the unit does not sleep under it (the lid set to Keep playing, sleep when idle)</td>
+</tr>
+<tr>
+<td><code>cpu LEVEL</code></td>
+<td>the program's own CPU level, over the person's: <code>default</code>, <code>on-demand</code>, <code>steady</code> or <code>all-power</code>. A level the unit lacks is <code>error unavailable ...</code></td>
+</tr>
+<tr>
+<td><code>tasks off [CATEGORY...]</code></td>
+<td>stops the daemon's tasks of these categories (<code>usb</code>, <code>storage</code>, <code>network</code>) while the connection lasts. The whole list each time; naming none turns them all on again</td>
+</tr>
+<tr>
+<td><code>task status</code></td>
+<td><code>ok NAME=STATE ...</code>, as <code>ctl task list</code></td>
+</tr>
+<tr>
+<td><code>sleep</code>, <code>poweroff</code>, <code>restart</code></td>
+<td>asks the daemon to do it once. It runs <code>systemctl suspend</code>, <code>poweroff</code> or <code>reboot</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>What a program asked for lasts as long as its connection. When the program
+ends, or crashes, the kernel closes the connection and the daemon takes
+everything back: the lease, the CPU level and the tasks. Nothing depends on
+the program or the launcher cleaning up. With several programs, the lease is
+held while any holds it, the CPU level is the highest any asked for, and a
+category is off while any wants it off. The result is said as the kept
+message <code>system requests</code>.</p>
+<h3 id="the-log-socket">The log socket</h3>
+<p>A client sends <code>from NAME</code> on a first line, then its lines. The daemon
+writes each to the log under that name. The socket takes lines and nothing
+else, so anyone may write to it.</p>
+<h2 id="the-commands">The commands</h2>
+<p>All are <code>sndstationd</code> with a first word. <code>ctl</code> and <code>request</code> need the daemon
+running; with none, they print so and exit 2.</p>
+<h3 id="ctl">ctl</h3>
+<p><code>sndstationd ctl COMMAND</code> is root's. With no command it is <code>state</code>. It exits
+0, or 1 when the answer is an error, or 2 when the daemon is not running or
+the user is not root.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ctl state</code></td>
+<td>what the daemon knows: version, model, power supplies, lid, headphones, sound cards, the log's path, and one line for each task (<code>task.NAME=STATE</code>)</td>
+</tr>
+<tr>
+<td><code>ctl watch</code></td>
+<td><code>state</code>, then the daemon's lines as they happen</td>
+</tr>
+<tr>
+<td><code>ctl clues</code></td>
+<td>what the daemon found this unit has, one a line</td>
+</tr>
+<tr>
+<td><code>ctl task</code> or <code>ctl task list</code></td>
+<td>each task and its state, as <code>NAME=STATE</code></td>
+</tr>
+<tr>
+<td><code>ctl task status [NAME]</code></td>
+<td>the same, with what each does, what it needs and lacks, when it last started or stopped, its last line and its last failure</td>
+</tr>
+<tr>
+<td><code>ctl task start NAME</code>, <code>stop NAME</code></td>
+<td>starts or stops one until the daemon's next start</td>
+</tr>
+<tr>
+<td><code>ctl task on NAME</code>, <code>off NAME</code>, <code>force NAME</code></td>
+<td>remembers across restarts: never start it (<code>off</code>), start it whatever the clues say (<code>force</code>), or neither (<code>on</code>)</td>
+</tr>
+<tr>
+<td><code>ctl usb ...</code></td>
+<td>the USB port: <code>status</code>, <code>off</code>, <code>pc [FUNCTIONS]</code>, <code>hub [FUNCTIONS]</code>, <code>host</code>, <code>rebind</code>, <code>remember on\|off</code></td>
+</tr>
+<tr>
+<td><code>ctl env [refresh]</code></td>
+<td>the live environment as it is now; with <code>refresh</code>, read the rules and the devices again first</td>
+</tr>
+<tr>
+<td><code>ctl power-key tap</code> or <code>long</code></td>
+<td>presses the power key from a shell, for a unit that has none to press</td>
+</tr>
+<tr>
+<td><code>ctl lid shut</code> or <code>open</code></td>
+<td>moves the lid from a shell</td>
+</tr>
+<tr>
+<td><code>ctl net-status refresh</code></td>
+<td>reads the network's status again</td>
+</tr>
+</tbody>
+</table></div>
+<p>The last three belong to tasks, so they answer only while the task runs.
+Otherwise the answer says why: the task is off, stopped, held, or the unit
+lacks what it needs.</p>
+<h3 id="request">request</h3>
+<pre><code class="language-text">sndstationd request [--hold] LINE...
+</code></pre>
+<p>Each argument is one request in the form above, and each answer is printed.
+The exit status is 0 when every answer was <code>ok</code>, 1 when one was not, and 2
+with no daemon. With <code>--hold</code>, the command then stays connected, holding what
+it asked for, until its input ends or it is stopped.</p>
+<pre><code class="language-sh">sndstationd request 'playing yes' 'cpu steady' 'tasks off network'
+sndstationd request --hold 'playing yes'    # lease held until Ctrl-D
+sndstationd request 'task status'
+sndstationd request sleep
+</code></pre>
+<p>Without <code>--hold</code>, the connection closes when the command ends, so the lease
+and the rest end with it. Only <code>--hold</code> shows them in effect.</p>
+<h3 id="events">events</h3>
+<pre><code class="language-text">sndstationd events [CATEGORY...]
+</code></pre>
+<p>Subscribes and prints the messages until stopped, which is what a program
+hears through the SDK. With no category it takes all seven. <code>events system</code>
+shows <code>capabilities</code>, <code>requests</code>, <code>screen</code> and <code>powerkey</code>.</p>
+<h3 id="log">log</h3>
+<pre><code class="language-text">sndstationd log [NAME]
+</code></pre>
+<p>Reads standard input and hands it to the daemon, to go into the log under
+NAME. NAME is <code>session</code> by default, and is letters, digits, <code>_</code>, <code>-</code> and <code>.</code>
+(not <code>daemon</code> or <code>task</code>, which are the daemon's own).
+It is what stands between a program and the daemon: the program never waits
+for the daemon and never ends because of it. With no daemon, the lines go to
+the command's own standard error, and it looks for the daemon again every two
+seconds. What a daemon that does not read leaves unsent past 256 KiB is
+dropped. It ends when its input does. <code>sndstation-session</code> starts it once, as
+<code>sndstationd log session</code>.</p>
+<h3 id="the-daemon-itself">The daemon itself</h3>
+<pre><code class="language-text">sndstationd [--monitor] [--usb off|pc|hub|host] [--functions &quot;ncm midi2&quot;] [--modules &quot;a b&quot;]
+</code></pre>
+<p>The unit runs it. <code>--monitor</code> prints every event with where it came from;
+without it only what the daemon does, and errors, are printed. The three
+settings are an image's: the USB port's mode, the gadget's functions and the
+kernel modules to load. An image sets them in <code>/etc/default/sndstationd</code> as
+<code>SNDSTATIOND_USB</code>, <code>SNDSTATIOND_FUNCTIONS</code> and <code>SNDSTATIOND_MODULES</code>.
+<code>sndstationd --version</code> prints the version.</p>
+<h2 id="what-it-watches">What it watches</h2>
+<p>The core does no job itself. It is one loop over the kernel's events, timers,
+child processes and the control socket.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Source</th>
+<th>What it tells</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>uevent</td>
+<td>chargers coming and going, cable and role, USB device controllers, USB devices, sound cards, input devices</td>
+</tr>
+<tr>
+<td>evdev</td>
+<td>the lid, the power key, the headphone socket</td>
+</tr>
+<tr>
+<td>sysfs</td>
+<td>whether a computer has enumerated the unit's USB port</td>
+</tr>
+<tr>
+<td>rtnetlink</td>
+<td>network links and addresses</td>
+</tr>
+<tr>
+<td>timer</td>
+<td>the battery's level, every 60 seconds</td>
+</tr>
+</tbody>
+</table></div>
+<p>The timer is the one poll. The H700's, the A133's and the RK817's fuel
+gauges send no event when the level changes.</p>
+<h2 id="the-tasks">The tasks</h2>
+<p>A task is one job. It is on the core's list under its name, and it runs when
+every clue it needs is there and nobody turned it off. The core hands a
+running task the events it asked for and stops it when told to.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Needs</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>usb</code></td>
+<td><code>usb-device</code> or <code>usb-host</code></td>
+<td>the USB port's modes: network and MIDI 2.0 to a computer or a hub, or a host</td>
+</tr>
+<tr>
+<td><code>usb-dwc3-kick</code></td>
+<td><code>usb-dwc3</code></td>
+<td>starts a DWC3 device controller's endpoint 0 when a cable comes and it has not</td>
+</tr>
+<tr>
+<td><code>usb-wake-rebind</code></td>
+<td><code>usb-musb</code></td>
+<td>binds a MUSB device controller's gadget again after a sleep that lost the USB session</td>
+</tr>
+<tr>
+<td><code>lid</code></td>
+<td><code>lid</code></td>
+<td>writes <code>system.json</code>'s lid policy into logind's drop-in; with Keep playing, puts the unit to sleep when the lid is shut and nothing plays</td>
+</tr>
+<tr>
+<td><code>power-key</code></td>
+<td><code>power-key</code></td>
+<td>the power key: a tap and a long press do what <code>system.json</code> says, and logind is told to leave the key alone</td>
+</tr>
+<tr>
+<td><code>cpu</code></td>
+<td><code>cpufreq</code></td>
+<td>the CPU level: the person's, or a running program's own</td>
+</tr>
+<tr>
+<td><code>idle-sleep</code></td>
+<td>nothing</td>
+<td>puts the unit to sleep after the time <code>system.json</code> says with nothing touched and nothing playing. Ships as Never</td>
+</tr>
+<tr>
+<td><code>low-battery</code></td>
+<td><code>battery</code></td>
+<td>says <code>power low</code> at 15 % and, at 5 %, does what <code>system.json</code> says (sleep as shipped) after a quarter of a minute</td>
+</tr>
+<tr>
+<td><code>bt-h5-rebind</code></td>
+<td><code>bt-h5</code>, <code>family-h700</code></td>
+<td>binds a UART (H5) Bluetooth controller again when it did not answer at boot</td>
+</tr>
+<tr>
+<td><code>modules</code></td>
+<td><code>modules</code></td>
+<td>loads the kernel modules the image names, in the background</td>
+</tr>
+<tr>
+<td><code>storage</code></td>
+<td>nothing</td>
+<td>mounts again the cards the person mounted in SETTINGS, Storage</td>
+</tr>
+<tr>
+<td><code>net-status</code></td>
+<td>nothing</td>
+<td>reads Wi-Fi, Bluetooth, SSH and USB networking when they change, and tells</td>
+</tr>
+<tr>
+<td><code>live-env</code></td>
+<td>nothing</td>
+<td>keeps <code>/run/sndstation/env</code>: variables for what is connected</td>
+</tr>
+<tr>
+<td><code>goodbye</code></td>
+<td><code>launcher</code></td>
+<td>plays the launcher's goodbye at power-off, once the session has gone</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>ctl task list</code> shows each task's state:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>State</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>running</code></td>
+<td>it runs</td>
+</tr>
+<tr>
+<td><code>stopped</code></td>
+<td>it was stopped by hand, until <code>task start</code> or the next start of the daemon</td>
+</tr>
+<tr>
+<td><code>off</code></td>
+<td>it was turned off, and stays off</td>
+</tr>
+<tr>
+<td><code>unmet (needs: CLUES)</code></td>
+<td>the unit lacks a clue it needs</td>
+</tr>
+<tr>
+<td><code>held (a program asked for CATEGORY off)</code></td>
+<td>a running program asked for its category to be off</td>
+</tr>
+</tbody>
+</table></div>
+<p>A held task cannot be started by hand until the program lets go. The
+categories are <code>usb</code> (the <code>usb</code> task), <code>storage</code> (the <code>storage</code> task) and
+<code>network</code> (the <code>net-status</code> task). Every other task is the system's own, and
+no program stops it. <code>/etc/sndstation/tasks</code> keeps <code>off</code> and <code>force</code> across
+restarts, a line for each task as <code>NAME=off</code> or <code>NAME=force</code>.</p>
+<h3 id="an-images-own-tasks">An image's own tasks</h3>
+<p>An executable in <code>/etc/sndstation/tasks.d</code> is a task, named for the file.
+It must belong to root and be writable by nobody else, and have its first
+twenty lines say what it is:</p>
+<pre><code class="language-sh"># what: one line saying what it does
+# needs: CLUES              (optional)
+# on: boot wake poweroff    when it is run, with that word as its argument
+# on: run                   or: kept running, and started again when it ends
+</code></pre>
+<p>A script with no <code># on:</code> line is left out, and the log says so.</p>
+<h3 id="clues">Clues</h3>
+<p>A clue is a fact about the unit, read from the kernel and never from a
+board's name. A task names the clues it needs, so one task serves every
+family that has the hardware.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Clue</th>
+<th>The unit has</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>usb-device</code></td>
+<td>a USB port that can be a device: a device controller, a role switch, or a Type-C port that picks the role</td>
+</tr>
+<tr>
+<td><code>usb-host</code></td>
+<td>a USB host port</td>
+</tr>
+<tr>
+<td><code>usb-typec</code></td>
+<td>a Type-C port controller that owns the data role (the A133 Brick)</td>
+</tr>
+<tr>
+<td><code>usb-role-switch</code></td>
+<td>a port that is a host until told otherwise (RK3326)</td>
+</tr>
+<tr>
+<td><code>usb-dwc3</code></td>
+<td>a DWC3 device controller (RK3566)</td>
+</tr>
+<tr>
+<td><code>usb-musb</code></td>
+<td>a MUSB device controller (H700)</td>
+</tr>
+<tr>
+<td><code>bt-h5</code></td>
+<td>a UART Bluetooth controller on the H5 driver</td>
+</tr>
+<tr>
+<td><code>lid</code></td>
+<td>a lid switch</td>
+</tr>
+<tr>
+<td><code>power-key</code></td>
+<td>an input device that has the power key</td>
+</tr>
+<tr>
+<td><code>cpufreq</code></td>
+<td>a CPU frequency policy: the kernel can scale the frequency</td>
+</tr>
+<tr>
+<td><code>battery</code></td>
+<td>a battery</td>
+</tr>
+<tr>
+<td><code>launcher</code></td>
+<td>the launcher installed</td>
+</tr>
+<tr>
+<td><code>modules</code></td>
+<td>kernel modules the image named</td>
+</tr>
+<tr>
+<td><code>family-NAME</code></td>
+<td>the SoC family, from the device tree: <code>h700</code>, <code>a133</code>, <code>h616</code>, <code>rk3326</code>, <code>rk3566</code>, <code>rk3528</code>, <code>msm8916</code> or <code>mt8167</code></td>
+</tr>
+<tr>
+<td><code>dt:COMPATIBLE</code></td>
+<td>each of the device tree's compatible strings</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>ctl clues</code> lists what the daemon found. An image adds or removes clues in
+<code>/etc/sndstation/clues</code>, a line each: <code>NAME</code> adds one, <code>-NAME</code> takes one
+away, and a line that starts with <code>#</code> is a comment.</p>
+<h2 id="the-log">The log</h2>
+<p>The daemon writes one log for the unit, and no other program writes it:</p>
+<pre><code class="language-text">/var/log/sndstation/sndstation.log
+</code></pre>
+<p>It holds what the daemon says (the lines it also sends to the journal), what
+each task says, and what the launcher and every app it starts print. The file
+is mode 0644, so anyone can read it. A line is stamped and says whose it is:</p>
+<pre><code class="language-text">2026-12-14 10:03:22.123 daemon: [start] sndstationd 4 on Anbernic RG35XX SP
+2026-12-14 10:03:22.131 task lid: [task] lid: started
+2026-12-14 10:03:25.870 session: video: driver 'KMSDRM'
+</code></pre>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Who</th>
+<th>Whose lines</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>daemon</code></td>
+<td>the core</td>
+</tr>
+<tr>
+<td><code>task NAME</code></td>
+<td>a task</td>
+</tr>
+<tr>
+<td>another name</td>
+<td>a program's output, under the name its <code>sndstationd log NAME</code> gave. <code>session</code> is the launcher and every app, through <code>sndstation-session</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>A line is cut at 1000 bytes, and bytes that are not text are written as <code>?</code>.
+What was written is on the card two seconds later at the latest, so a freeze
+leaves its last lines behind.</p>
+<h3 id="how-the-files-are-kept">How the files are kept</h3>
+<p>No file grows past 1 MiB. A log that gets there is renamed
+<code>sndstation.log.earlier</code>, in place of the one before, and the log carries on
+in a new file that says so. The newest megabyte is always there, and the one
+before it.</p>
+<p>A log that ends cleanly ends with a line saying so, the end marker. At its
+start the daemon looks at the log before:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>The log before</th>
+<th>Becomes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ends with the end marker</td>
+<td><code>sndstation.log.previous</code>, in place of the one before. It never pushes out an unclosed one</td>
+</tr>
+<tr>
+<td>has none: the unit froze, lost power, or the daemon was killed</td>
+<td><code>sndstation.log.unclosed.1</code>. The ones kept before move up a number, and the eleventh goes, so at most 10 are kept</td>
+</tr>
+</tbody>
+</table></div>
+<p>So the directory holds at most 13 files of 1 MiB, whatever a program prints.
+Purging the package removes them.</p>
+<p>A <code>.unclosed.N</code> file is the log of a run that did not end cleanly: a crash
+or a pulled battery. It is the one to attach to a
+<a href="../../users/reporting-hardware.html">hardware report</a>, with the log and the
+<code>.previous</code>.</p>
+<h2 id="files-the-daemon-reads-and-writes">Files the daemon reads and writes</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/etc/default/sndstationd</code></td>
+<td>the image's USB mode, functions and modules</td>
+</tr>
+<tr>
+<td><code>/etc/sndstation/tasks</code></td>
+<td><code>off</code> and <code>force</code> for a task, kept across restarts</td>
+</tr>
+<tr>
+<td><code>/etc/sndstation/tasks.d/</code></td>
+<td>an image's own tasks</td>
+</tr>
+<tr>
+<td><code>/etc/sndstation/clues</code></td>
+<td>clues an image adds or removes</td>
+</tr>
+<tr>
+<td><code>/etc/sndstation/env.json</code>, <code>/usr/share/sndstation/config/env.json</code></td>
+<td>the live environment's rules (<a href="power-settings.html#for-image-builders">Power settings</a>)</td>
+</tr>
+<tr>
+<td><code>/run/sndstation/env</code></td>
+<td>the live environment, as the daemon last wrote it</td>
+</tr>
+<tr>
+<td><code>/run/sndstation/cpu-boot-governor</code></td>
+<td>the governor the unit booted with</td>
+</tr>
+<tr>
+<td><code>/etc/systemd/logind.conf.d/sndstation-lid.conf</code></td>
+<td>logind's lid setting, from <code>system.json</code></td>
+</tr>
+<tr>
+<td><code>/etc/systemd/logind.conf.d/sndstation-power-key.conf</code></td>
+<td>logind told to leave the power key alone</td>
+</tr>
+<tr>
+<td><code>/var/log/sndstation/</code></td>
+<td>the log</td>
+</tr>
+</tbody>
+</table></div>
+<p>The two logind files carry a marker line, and the daemon replaces only a file
+that has it. Each is written again whenever the setting changes, so a change
+to the setting and not to the file is the way to change it. Stopping the
+<code>power-key</code> task by hand removes its file, and logind has the key again; a
+restart of the daemon does not.</p>
+<p>The daemon reads <code>~/.config/sndstation/system.json</code> of the autologin user as
+root, so it trusts nothing in it: it follows no link, takes a file of 256 KiB
+at most, takes only the named choices, and logs and runs nothing it holds.
+<span>What the <code>.deb</code> sets up as root</span> lists the rest of what the
+daemon writes, including sysfs.</p>
+    <p class="foot"><code>developers/reference/sndstationd.md</code> · changed 2026-12-14</p>
+  </main>
+</div>
+
+<script src="../../search-index.js" defer></script>
+<script src="../../assets/search.js" defer></script>
+</body>
+</html>

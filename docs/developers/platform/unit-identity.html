@@ -30,19 +30,16 @@
 <div class="layout">
   <nav class="side" aria-label="Pages">
 <div class="side-group"><ul><li><a href="../../index.html">Home</a></li></ul></div>
-<div class="side-group"><span class="group">Users</span><ul><li><a href="../../users/identify-your-unit.html">Identifying your unit</a></li><li><a href="../../users/peripherals.html">Peripherals: what works on your unit</a></li></ul></div>
-<div class="side-group"><span class="group">Getting started</span><ul><li><a href="getting-started/images.html">Getting an image, and going back</a></li><li><a href="getting-started/installation.html">Installation</a></li><li><a href="getting-started/quickstart.html">Quickstart</a></li></ul></div>
-<div class="side-group"><span class="group">Hardware</span><ul><li><a href="hardware/supported.html">Supported hardware</a></li><li><a href="hardware/known-issues.html">Known issues</a></li><li><a href="hardware/reporting.html">Reporting a hardware result</a></li></ul></div>
-<div class="side-group"><span class="group">Subsystems</span><ul><li><a href="usb-networking.html">USB networking</a></li><li><a href="launcher.html">The sndstation launcher and session</a></li><li><a href="updates.html">Software packages</a></li><li><a href="rt-bench.html">--rt-bench: measuring the audio thread&#x27;s headroom</a></li><li><a href="audio-page.html">Audio: one model, one decision-maker, a page that shows it</a></li><li><a href="audio-stack.html">The audio stack</a></li><li><a href="audio-device.html">The audio device layer: the mixer, the test signals, the buffer and the card</a></li><li><a href="gamepad-layout.html">Gamepad names, prints and layout</a></li><li><a href="unit-identity.html" aria-current="page">Which unit this is</a></li><li><a href="stick-leds.html">The lights around the analog sticks</a></li><li><a href="device-events.html">Device events</a></li><li><a href="midi.html">MIDI devices</a></li><li><a href="audio-levels.html">Audio levels: the system volume and the maximums</a></li></ul></div>
-<div class="side-group"><span class="group">Project</span><ul><li><a href="../SECURITY.html">Security policy</a></li><li><a href="../CODE_OF_CONDUCT.html">Code of Conduct</a></li><li><a href="../SUPPORT.html">Support</a></li><li><a href="../.github/ISSUE_TEMPLATE/hardware-report.yml.html">hardware-report.yml</a></li></ul></div>
+<div class="side-group"><span class="group">Users</span><ul><li><a href="../../users/supported-hardware.html">Supported hardware</a></li><li><a href="../../users/identify-your-unit.html">Identifying your unit</a></li><li><a href="../../users/getting-an-image.html">Getting an image, and going back</a></li><li><a href="../../users/installation.html">Installation</a></li><li><a href="../../users/usb-networking.html">USB networking</a></li><li><a href="../../users/launcher.html">The sndstation launcher and session</a></li><li><a href="../../users/peripherals.html">Peripherals: what works on your unit</a></li><li><a href="../../users/known-issues.html">Known issues</a></li><li><a href="../../users/reporting-hardware.html">Reporting a hardware result</a></li><li><a href="../../users/software-packages.html">Software Updates</a></li></ul></div>
+<div class="side-group"><span class="group">Developers</span><ul><li><a href="../quickstart.html">Quickstart</a></li><li><a href="../sdk-package.html">Getting started with the sndstation SDK</a></li><li><a href="../reference/sndstationd.html">sndstationd</a></li><li><a href="../reference/power-settings.html">Power settings</a></li><li><a href="audio-page.html">Audio: one model, one decision-maker, a page that shows it</a></li><li><a href="audio-stack.html">The audio stack</a></li><li><a href="audio-device.html">The audio device layer: the mixer, the test signals, the buffer and the card</a></li><li><a href="gamepad-layout.html">Gamepad names, prints and layout</a></li><li><a href="unit-identity.html" aria-current="page">Which unit this is</a></li><li><a href="stick-leds.html">The lights around the analog sticks</a></li><li><a href="rt-bench.html">sndstation-rtbench: measuring the audio thread&#x27;s headroom</a></li><li><a href="daemon-for-apps.html">Writing an app that works with sndstationd</a></li><li><a href="device-events.html">Device events</a></li><li><a href="midi.html">MIDI devices</a></li><li><a href="audio-levels.html">Audio levels: the system volume and the maximums</a></li></ul></div>
 <div class="side-group"><span class="group">Device guide</span><ul><li><a href="https://sndstation.github.io/devices/">Handheld Power Rankings</a></li></ul></div>
   </nav>
   <main id="main" class="prose">
-    <p class="crumb"><a href="../../index.html">Docs</a> / Subsystems</p>
+    <p class="crumb"><a href="../../index.html">Docs</a> / Developers</p>
 <h1 id="which-unit-this-is">Which unit this is</h1>
 <p><strong>Part of the sndstation design.</strong> Built and shipping:
 <code>include/sndstation/sysinfo.h</code>, <code>src/sysinfo.cpp</code> (<code>sysfacts::unitId()</code>, <code>sysfacts::socName()</code>),
-shown on the launcher's ABOUT, and the key
+shown on the launcher's <strong>ABOUT</strong>, and the key
 <a href="audio-page.html#kept-audiojson-version-3"><code>audio.json</code></a> is written under.</p>
 <h2 id="the-problem">The problem</h2>
 <p>The device tree cannot answer "which console is this". Of seventeen units
@@ -51,16 +48,18 @@ surveyed, <strong>seven report the same board model <em>and</em> the same <code>
 of both outputs at once. A profile keyed on the DTB is shared between
 machines that disagree about the very thing being profiled.</p>
 <h2 id="the-soc-can-answer-it">The SoC can answer it</h2>
-<p>It was burned at manufacture and cannot change. RK3326 carries a package
+<p>The SoC's identity was burned at manufacture and cannot change. RK3326 carries a package
 lot and a per-die block in OTP
 (<code>/sys/bus/nvmem/devices/rockchip-otp0/nvmem</code>), reverse-engineered across
-18+ retail handhelds — see <code>sndstation/src/rk3326_otp.h</code>, which is plgDavid's
+18+ retail handhelds — recorded in <code>sndstation/src/rk3326_otp.h</code>, which is plgDavid's
 work and carries its own notes.</p>
-<p>It is a <strong>scan</strong>, in the shape the socket detection already uses on this
-project: try every door, report what each said, take the first that
-answered.</p>
+<p>Reading the id is a <strong>scan</strong>, in the shape the socket detection already uses
+on this project: it tries every door, reports what each said, and takes the
+first that answered.</p>
 <ol>
-<li>The RK3326 decoder, so a family we understand yields a readable id.</li>
+<li>Rockchip's OTP, decoded by the signature it opens with: the RK3326's,
+   and the RK3566's and RK3568's (below), so a family we understand yields
+   a readable id.</li>
 <li>Then every <code>/sys/bus/nvmem/devices/*/nvmem</code> in turn, hashed — so a
    family nobody has written a decoder for (an Allwinner SID, the next
    clone) <strong>still produces a stable fingerprint with no new code</strong>.</li>
@@ -87,6 +86,29 @@ R36S Blue   RK3326-URKC08010-4FE23CAAD163F02F
 leakage, performance, and any non-zero byte outside those — goes to the
 <strong>log</strong>, and the bytes themselves to <code>unit_raw</code>. Neither belongs on a panel
 where 48 of the 64 bytes are zero on every chip seen so far.</p>
+<h2 id="rk3566-and-rk3568-the-cpu-id-as-u-boots-serial">RK3566 and RK3568: the CPU id, as U-Boot's serial</h2>
+<p>The RK356x OTP (128 bytes) opens with <code>RK</code> 35 66 or 35 68, and holds the
+CPU id at 0x0a, 16 bytes: the lot in ASCII, zeros, and three per-die
+bytes. U-Boot makes the unit's <code>serial#</code> from that id
+(<code>rockchip_cpuid_set()</code>: a CRC over its odd bytes, then one over its even
+bytes, chained) and passes it to the kernel as the device tree's
+<code>serial-number</code>. The id is the chip, the lot and that serial, shaped like
+the RK3326's:</p>
+<pre><code>RGB30       RK3566-TM3T83-A5D5D5EF78A75F8B
+RGB30       RK3566-M4F163-169792A7F441EB2F
+</code></pre>
+<p>Two RGB30s from batches about a year apart, both checked: the serial in
+each id is that unit's own <code>/proc/device-tree/serial-number</code>, uppercased.
+The same decoder reads an RG353V's RK3566 and an RG DS's RK3568, from their
+OTP dumps; neither unit's serial-number has been compared yet:</p>
+<pre><code>RG353V      RK3566-TH5X74-DE67DDDDC4AB645B
+RG DS       RK3568-MAG420-8E871938BE40744A
+</code></pre>
+<p>The device tree's serial alone is not read as a door: it has no lot, so a
+kernel without the OTP driver would give the same chip a second id. The CPU
+id goes to the log, the OTP's bytes to <code>unit_raw</code>.</p>
+<p>A Rockchip OTP that neither decoder knows (an RK3588's) is turned down and
+then fingerprinted by the generic scan, as any undecoded family is.</p>
 <h2 id="raspberry-pi-amlogic-mediatek-the-chips-own-number">Raspberry Pi, Amlogic, MediaTek: the chip's own number</h2>
 <p>These three families publish a serial, or a block the serial comes from,
 where a decoder can find it. Which family a unit is comes from the device
@@ -136,9 +158,9 @@ where a driver fills it in (<code>/sys/devices/soc0/soc_id</code>: "G12B (S922X)
 outranks the device tree. A Raspberry Pi's board revision code names its
 chip better than its device tree does, and is decoded into the log:
 <code>revision c03114: Pi 4B 1.4, 4 GB, Sony UK, BCM2711</code>.</p>
-<p>ABOUT's CPU row carries the same name, "MediaTek MT8167 · 4 cores", with
+<p><strong>ABOUT</strong>'s CPU row carries the same name, "MediaTek MT8167 · 4 cores", with
 the soc bus's revision when there is one: a mainline arm64 kernel has no
-"Hardware" line in <code>/proc/cpuinfo</code>, and left that row saying only how many
+"Hardware" line in <code>/proc/cpuinfo</code>, so without it that row says only how many
 cores. After the cores come the clock the CPU runs at now and the cpufreq
 governor choosing it ("1.25 GHz · performance"), the fastest cluster's on
 a chip with two.</p>
@@ -148,7 +170,7 @@ old key is not looked for.</p>
 <p>The log lists every door, answered or not, after a <code>soc:</code> line:</p>
 <pre><code>soc: Broadcom BCM2711 — revision c03114: Pi 4B 1.4, 4 GB, Sony UK, BCM2711
 unit: BCM2711-100000001A2B3C4D  (rpi-serial)
-unit:   [no ] /sys/bus/nvmem/devices/rockchip-otp0/nvmem  cannot open (root only?)
+unit:   [no ] /sys/bus/nvmem/devices/rockchip-otp0/nvmem  not there
 unit:   [yes] /proc/device-tree/system/linux,serial      serial 100000001a2b3c4d
 </code></pre>
 <p><code>tests/test_socid.cpp</code> builds each family's <code>/proc</code> and <code>/sys</code> in a
@@ -159,9 +181,10 @@ bytes. That is evidence the combination discriminates better than anything
 else available, not that it cannot collide. Treated as one, the worst case
 is two consoles sharing a profile — which is where every one of them is
 today.</p>
-<p><code>--fake-otp PATH</code> reads the OTP from a file, so the page can be looked at
-and the decoder exercised on a machine with no RK3326 in it.</p>
-    <p class="foot">From <code>docs/unit-identity.md</code> in sndstation/sndstation, at 3d5c5ed. That repository is private for now.</p>
+<p><code>sysfacts::setFakeOtp(path)</code> reads the OTP from a file, so the decoders
+can be exercised on a machine with no Rockchip in it. The tests use it; the
+launcher has no <code>--fake-otp</code> switch.</p>
+    <p class="foot"><code>developers/platform/unit-identity.md</code> · changed 2026-12-11</p>
   </main>
 </div>
 

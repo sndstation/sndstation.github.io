@@ -30,11 +30,8 @@
 <div class="layout">
   <nav class="side" aria-label="Pages">
 <div class="side-group"><ul><li><a href="../index.html">Home</a></li></ul></div>
-<div class="side-group"><span class="group">Users</span><ul><li><a href="identify-your-unit.html" aria-current="page">Identifying your unit</a></li><li><a href="peripherals.html">Peripherals: what works on your unit</a></li></ul></div>
-<div class="side-group"><span class="group">Getting started</span><ul><li><a href="../sndstation/docs/getting-started/images.html">Getting an image, and going back</a></li><li><a href="../sndstation/docs/getting-started/installation.html">Installation</a></li><li><a href="../sndstation/docs/getting-started/quickstart.html">Quickstart</a></li></ul></div>
-<div class="side-group"><span class="group">Hardware</span><ul><li><a href="../sndstation/docs/hardware/supported.html">Supported hardware</a></li><li><a href="../sndstation/docs/hardware/known-issues.html">Known issues</a></li><li><a href="../sndstation/docs/hardware/reporting.html">Reporting a hardware result</a></li></ul></div>
-<div class="side-group"><span class="group">Subsystems</span><ul><li><a href="../sndstation/docs/usb-networking.html">USB networking</a></li><li><a href="../sndstation/docs/launcher.html">The sndstation launcher and session</a></li><li><a href="../sndstation/docs/updates.html">Software packages</a></li><li><a href="../sndstation/docs/rt-bench.html">--rt-bench: measuring the audio thread&#x27;s headroom</a></li><li><a href="../sndstation/docs/audio-page.html">Audio: one model, one decision-maker, a page that shows it</a></li><li><a href="../sndstation/docs/audio-stack.html">The audio stack</a></li><li><a href="../sndstation/docs/audio-device.html">The audio device layer: the mixer, the test signals, the buffer and the card</a></li><li><a href="../sndstation/docs/gamepad-layout.html">Gamepad names, prints and layout</a></li><li><a href="../sndstation/docs/unit-identity.html">Which unit this is</a></li><li><a href="../sndstation/docs/stick-leds.html">The lights around the analog sticks</a></li><li><a href="../sndstation/docs/device-events.html">Device events</a></li><li><a href="../sndstation/docs/midi.html">MIDI devices</a></li><li><a href="../sndstation/docs/audio-levels.html">Audio levels: the system volume and the maximums</a></li></ul></div>
-<div class="side-group"><span class="group">Project</span><ul><li><a href="../sndstation/SECURITY.html">Security policy</a></li><li><a href="../sndstation/CODE_OF_CONDUCT.html">Code of Conduct</a></li><li><a href="../sndstation/SUPPORT.html">Support</a></li><li><a href="../sndstation/.github/ISSUE_TEMPLATE/hardware-report.yml.html">hardware-report.yml</a></li></ul></div>
+<div class="side-group"><span class="group">Users</span><ul><li><a href="supported-hardware.html">Supported hardware</a></li><li><a href="identify-your-unit.html" aria-current="page">Identifying your unit</a></li><li><a href="getting-an-image.html">Getting an image, and going back</a></li><li><a href="installation.html">Installation</a></li><li><a href="usb-networking.html">USB networking</a></li><li><a href="launcher.html">The sndstation launcher and session</a></li><li><a href="peripherals.html">Peripherals: what works on your unit</a></li><li><a href="known-issues.html">Known issues</a></li><li><a href="reporting-hardware.html">Reporting a hardware result</a></li><li><a href="software-packages.html">Software Updates</a></li></ul></div>
+<div class="side-group"><span class="group">Developers</span><ul><li><a href="../developers/quickstart.html">Quickstart</a></li><li><a href="../developers/sdk-package.html">Getting started with the sndstation SDK</a></li><li><a href="../developers/reference/sndstationd.html">sndstationd</a></li><li><a href="../developers/reference/power-settings.html">Power settings</a></li><li><a href="../developers/platform/audio-page.html">Audio: one model, one decision-maker, a page that shows it</a></li><li><a href="../developers/platform/audio-stack.html">The audio stack</a></li><li><a href="../developers/platform/audio-device.html">The audio device layer: the mixer, the test signals, the buffer and the card</a></li><li><a href="../developers/platform/gamepad-layout.html">Gamepad names, prints and layout</a></li><li><a href="../developers/platform/unit-identity.html">Which unit this is</a></li><li><a href="../developers/platform/stick-leds.html">The lights around the analog sticks</a></li><li><a href="../developers/platform/rt-bench.html">sndstation-rtbench: measuring the audio thread&#x27;s headroom</a></li><li><a href="../developers/platform/daemon-for-apps.html">Writing an app that works with sndstationd</a></li><li><a href="../developers/platform/device-events.html">Device events</a></li><li><a href="../developers/platform/midi.html">MIDI devices</a></li><li><a href="../developers/platform/audio-levels.html">Audio levels: the system volume and the maximums</a></li></ul></div>
 <div class="side-group"><span class="group">Device guide</span><ul><li><a href="https://sndstation.github.io/devices/">Handheld Power Rankings</a></li></ul></div>
   </nav>
   <main id="main" class="prose">
@@ -44,7 +41,7 @@
 is, or which device tree it needs.</p>
 <p>sndstation picks what to run by the unit's <strong>chip</strong>, not by the name on the
 box. A shop names the model, and two units sold under one name can hold
-different boards. Find the family first, then, for an RK3326 unit, find the
+different boards. The family comes first, then, for an RK3326 unit, the
 exact board. RK3326 takes most of this page, because it is the hard case.</p>
 <h2 id="which-family">Which family</h2>
 <div class="table"><table>
@@ -57,34 +54,56 @@ exact board. RK3326 takes most of this page, because it is the hard case.</p>
 <tbody>
 <tr>
 <td>RK3326</td>
-<td>the RG351 series, R33S, R36S and its clones, R40XX, RGB10, K36, XU10</td>
+<td>the RG351 series, RG 35 (BatleXP G350), R33S, R36S and most of its clones, R40XX, RGB10 up to the Max 2, K36, XU10</td>
 </tr>
 <tr>
 <td>RK3566</td>
-<td>the RG353 series, RGB30, RK2023, X55</td>
+<td>the RG353 series, RGB30, RK2023, X55, RGB10 Max 3</td>
 </tr>
 <tr>
 <td>H700</td>
-<td>the RG35XX series, RG40XX, RG34XX, RG28XX, RGcubeXX</td>
+<td>the RG35XX series from the Plus on, RG40XX, RG34XX, RG28XX, RG CubeXX, RG SP</td>
 </tr>
 <tr>
-<td>A133</td>
+<td>A133P</td>
 <td>TrimUI Smart Pro, Brick, Brick Pro</td>
 </tr>
 </tbody>
 </table></div>
-<p><a href="../sndstation/docs/hardware/supported.html">Supported hardware</a>
+<p>A model name does not always settle the chip:</p>
+<ul>
+<li><strong>The first RG35XX</strong> (2023) is an Actions ATM7039S, not an H700, and
+  sndstation does not run on it. The RG35XX Plus, H, SP, Pro and 2024 are
+  H700 units; the 2024 is the first one's case with the Plus's board.</li>
+<li><strong>Later models in a series can change chip.</strong> The RGB10 Max 3 is an
+  RK3566, and the RGB10 Max 3 Pro an Amlogic A311D, which sndstation does
+  not run on.</li>
+<li><strong>The TrimUI Smart Pro S</strong> is an Allwinner A523, not an A133P. sndstation
+  does not run on it.</li>
+<li><strong>Look-alike names.</strong> The RG 35 (RK3326) is not the RG35XX (H700) or the
+  RG353 (RK3566), and the unbranded R40XX (RK3326) is not Anbernic's RG40XX
+  (H700).</li>
+<li><strong>Fakes under the R36 name</strong> are covered in
+  <a href="#when-it-is-not-an-rk3326-at-all">When it is not an RK3326 at all</a>.</li>
+</ul>
+<p>One chip can also go by more than one name. The A133P (or A133 Plus) is a
+better-binned A100, and Linux calls its device tree <code>sun50i-a100</code>. The H700
+belongs to the H616 family, and a mainline kernel names its codec H616.</p>
+<p><a href="supported-hardware.html">Supported hardware</a>
 lists the private-beta units and the chip in each, and
 <a href="peripherals.html">Peripherals</a> says what each family takes over USB.</p>
 <p>The label printed on the circuit board is a good second check. On an R36S it
 is six screws away, with the battery unplugged first. The label names the
-board, not the screen panel, and it can be faked (see
-<a href="#when-it-is-not-an-rk3326-at-all">When it is not an RK3326</a>).</p>
+board, not the screen panel, and it can be faked
+(<a href="#when-it-is-not-an-rk3326-at-all">When it is not an RK3326</a>).</p>
 <h2 id="what-you-have-to-get-right-by-family">What you have to get right, by family</h2>
-<p>No card works out which board it is in. Every card carries all of its
-family's device trees in <code>dtbs/</code> and their overlays in <code>overlays/</code>, and one
-file on the card's FAT partition names which to use. What you have to find
-out before you set that file differs by family:</p>
+<p>No card works out which board it is in. Every card carries its family's
+device trees, taken from the ROCKNIX release, in <code>dtbs/</code> on its FAT
+partition, and one file there names which to use. A fresh card names one
+board's: the RG351V's on RK3326, and on H700 the RG35XX Plus's (DDR4 image)
+or the RG35XX 2024's (DDR3 image). On any other unit,
+that line needs changing before the first boot. What you have to find out first
+differs by family:</p>
 <div class="table"><table>
 <thead>
 <tr>
@@ -121,9 +140,9 @@ out before you set that file differs by family:</p>
 </tr>
 </tbody>
 </table></div>
-<p>RK3566 sits between them: pick the device tree for the model in
-<code>extlinux/extlinux.conf</code>, like H700, and a few boards (X55, X35S, RG-DS) take
-a different bootloader. The A133 units have one board each, so there is
+<p>RK3566 sits between them: the device tree for the model goes in
+<code>extlinux/extlinux.conf</code>, like H700, and a few boards (X35S, RG-DS) take
+a different bootloader. The A133P units have one board each, so there is
 nothing to pick.</p>
 <h3 id="device-trees-and-overlays">Device trees and overlays</h3>
 <p>A <strong>device tree</strong> (<code>.dtb</code>) describes a whole board, and a unit boots from
@@ -132,16 +151,20 @@ device tree: it changes one part, such as the panel, and leaves the rest as
 it was. An overlay never replaces the device tree. The right device tree
 with a missing overlay still leaves that one part wrong.</p>
 <p>Overlays are applied in the order they are listed, after the device tree.
-RK3326 is the family that needs them most. Two you will meet there:</p>
+Most units need no overlay, so a card carries only the ones its chip
+commonly needs: the H700 card has the DDR3 one, and the RK3326 card has none
+and no <code>overlays/</code> folder. When a unit does need one, you make the folder and
+add the overlay (<a href="#find-it-from-the-original-card">step 4</a>). Two cases on
+RK3326:</p>
 <ul>
-<li><strong><code>mipi-panel.dtbo</code></strong>, for a unit whose screen is not the one its device
-  tree expects.</li>
-<li><strong>The USB OTG overlay.</strong> The RK3326 device trees taken from stock cards,
-  all but the GKD Pixel 2's, leave the OTG port switched off. Without the
-  overlay, <a href="../sndstation/docs/usb-networking.html">USB networking</a>
-  binds but nothing reaches the cable.</li>
+<li><strong>A panel overlay</strong>, for a clone whose screen is not the one its device
+  tree expects. DTB Detective says when a unit needs one.</li>
+<li><strong>The USB OTG overlay.</strong> The RK3326 device trees, all but the GKD Pixel 2's,
+  leave the OTG port switched off. Without the overlay,
+  <a href="usb-networking.html">USB networking</a>
+  binds but nothing reaches the cable. USB networking needs it.</li>
 </ul>
-<h2 id="rk3326-find-the-device-tree-before-you-flash">RK3326: find the device tree before you flash</h2>
+<h2 id="rk3326-finding-the-device-tree-before-flashing">RK3326: finding the device tree before flashing</h2>
 <h3 id="why-rk3326-is-different">Why RK3326 is different</h3>
 <p>Hardkernel's ODROID-GO Advance was the first of these. Anbernic cloned it,
 then Powkiddy, then many more shops, and each one used its own parts: a
@@ -154,41 +177,59 @@ its own device tree. The
 <p>The device tree (a <code>.dtb</code> file) tells the kernel which parts the board has.
 With the wrong one, the screen stays dark, the buttons are wrong, or there is
 no sound.</p>
-<p><strong>The RK3326 image boots on the first try only on an Anbernic RG351V.</strong> On
-any other RK3326 unit, find its device tree first.</p>
+<p><strong>The RK3326 image boots on the first try only on an Anbernic RG351V.</strong> Its
+device tree is the default: a fresh card's <code>config.txt</code> names
+<code>rk3326-anbernic-rg351v.dtb</code>. On any other RK3326 unit, its device tree comes
+first, and then that line changes (<a href="#find-it-from-the-original-card">step 4</a>).</p>
 <h3 id="find-it-from-the-original-card">Find it from the original card</h3>
 <ol>
-<li><strong>Keep the card the unit came with.</strong> Do not flash it or wipe it. It
-   holds the stock device tree, and it is the only proof of which board you
+<li><strong>Keeping the card the unit came with.</strong> That card stays unflashed and
+   unwiped. It holds the stock device tree, and it is the only proof of which board you
    have.</li>
-<li><strong>Copy the <code>.dtb</code> files off it.</strong> Put the card in a computer and look for
-   files ending in <code>.dtb</code> on its partitions. A card can hold several. Only
-   one is loaded, and which one can depend on the card's start-up scripts, so
-   copy them all.</li>
-<li><strong>Upload them to <a class="ext" href="https://rocknix.gosk.in/dtbo/">DTB Detective</a>.</strong> It
+<li><strong>Copying the <code>.dtb</code> files off it.</strong> In a computer, the card's partitions
+   show the files ending in <code>.dtb</code>. A card can hold several. Only one is
+   loaded, and which one can depend on the card's start-up scripts, so
+   copying them all is safest.</li>
+<li><strong>Uploading them to <a class="ext" href="https://rocknix.gosk.in/dtbo/">DTB Detective</a>.</strong> It
    reads the panel, joypad, audio, and keys out of a device tree and shows
    the closest known device, with the evidence. It names the device tree to
    use under ROCKNIX and sndstation, and the overlays to apply <strong>on top of
-   it</strong>, if any. Treat a match as a strong hint, not a verdict. The site
+   it</strong>, if any. A match is a strong hint, not a verdict. The site
    keeps what you upload.</li>
-<li><strong>Set both on the sndstation card.</strong> Before the first boot, open
-   <code>config.txt</code> on the card's FAT partition. Name the device tree on the
-   <code>fdtfile=</code> line, and any overlays on the <code>overlays=</code> line, in the order to
-   apply them:</li>
+<li><strong>Setting both on the sndstation card.</strong> Both go in <code>config.txt</code> on the
+   card's FAT partition, before the first boot. The device tree goes on the
+   <code>fdtfile=</code> line, and any overlays on the <code>overlays=</code> line, in the order
+   they apply:</li>
 </ol>
 <p><code>fdtfile=rk3326-gameconsole-r36s.dtb
    overlays=mipi-panel.dtbo</code></p>
-<p>Both must be files the card already holds, in <code>dtbs/</code> and <code>overlays/</code>.
-   To move the card to another RK3326 board, edit these two lines; there is
-   nothing to copy.
-5. <strong>Put the result in your report.</strong> Name the device tree and every overlay
-   in the <a href="../sndstation/docs/hardware/reporting.html">hardware report</a>
-   for the unit.</p>
+<p>The device tree must be one in the card's <code>dtbs/</code> folder. The RK3326 card
+   holds 15:</p>
+<p><code>rk3326-anbernic-rg351m.dtb       rk3326-magicx-xu10.dtb
+   rk3326-anbernic-rg351v.dtb       rk3326-odroid-go2.dtb
+   rk3326-batlexp-g350.dtb          rk3326-odroid-go2-v11.dtb
+   rk3326-gameconsole-eeclone.dtb   rk3326-odroid-go3.dtb
+   rk3326-gameconsole-r33s.dtb      rk3326-powkiddy-rgb10.dtb
+   rk3326-gameconsole-r36s.dtb      rk3326-powkiddy-rgb10x.dtb
+   rk3326-magicx-xu-mini-m.dtb      rk3326-powkiddy-rgb20s.dtb
+   rk3326s-gkd-pixel2.dtb</code></p>
+<p>If DTB Detective names one that is not there, the card does not support
+   that board yet, and that belongs in your report.</p>
+<p><strong>If DTB Detective names an overlay,</strong> the <code>.dtbo</code> goes in a new
+   <code>overlays</code> folder on the FAT partition. The RK3326 card ships without
+   one, since most units need none. An overlay listed in
+   <code>config.txt</code> but missing from the card is skipped with a message, and the
+   unit boots without it, so the boot messages are the place to look if that
+   part is still wrong.
+5. <strong>Putting the result in your report.</strong> The
+   <a href="reporting-hardware.html">hardware report</a> for the unit names the device
+   tree and every overlay.</p>
 <p>DTB Detective comes from the <a class="ext" href="https://rocknix.org">ROCKNIX</a> community, whose
 work on these boards made most of this possible.</p>
 <h3 id="when-it-is-not-an-rk3326-at-all">When it is not an RK3326 at all</h3>
 <p>Some cheap "R36S" units are not RK3326 inside, even when the chip says so.
-The best-known is the <strong>GA36 fake</strong>. Its board is marked
+Units reported this way include an "R36S Plus" on an Allwinner F1C200S (the
+ArkOS R36S Plus is RK3326), the R36SX, and the R36HD. The best-known is the <strong>GA36 fake</strong>. Its board is marked
 <code>GA36-MB V1.0-20250730</code>, and its chip is marked RK3326, but it is an
 Allwinner A33: a 32-bit chip that sndstation does not run on. The signs:</p>
 <ul>
@@ -199,21 +240,29 @@ Allwinner A33: a 32-bit chip that sndstation does not run on. The signs:</p>
 </ul>
 <p><a class="ext" href="https://github.com/phaseloop/R36S-console-clone---GA36-MB-V1.0-20250730">phaseloop's GA36 notes</a>
 document the board, its partitions, and a recovery image. The unit cannot
-boot without its original card, so keep that card.</p>
+boot without its original card, so that card is worth keeping.</p>
 <p>A GA36 is a dead end for sndstation. Its battery and screen still make good
 spares. For something to run sndstation on today, a Raspberry Pi with
 Raspberry Pi OS Lite (trixie) takes the <code>.deb</code> as it is and runs full screen
-(<a href="../sndstation/docs/getting-started/installation.html#installing-on-a-handheld">Installing on a handheld</a>).</p>
+(<a href="installation.html#installing-on-a-handheld">Installing on a handheld</a>).</p>
 <h3 id="buying-an-rk3326-unit">Buying an RK3326 unit</h3>
-<p>An R36S is a lottery: the name says little about the board inside. Any other
-RK3326 model is a better bet. The maintainers' current pick is the <strong>K36</strong>:
-its two USB ports and headphone jack are on the top edge, out of your hands'
-way, and it has one microSD slot. It is not one of the beta's slots. The
+<p><strong>The Anbernic RG351V is the stable RK3326 unit</strong>, the one the project
+treats as its reference. Its device tree is the card's default, so it boots
+with no changes; it has Wi-Fi; it is beta slot 1; and it is still sold,
+usually cheaply.</p>
+<p>The <strong>RG 35</strong> is the same board as the BatleXP G350 and takes
+<code>rk3326-batlexp-g350.dtb</code>, which ROCKNIX still names after that model. Two
+people on the team have one. It has no Wi-Fi. It is not the
+RG35XX, an H700 unit from the Plus on.</p>
+<p>An R36S is a lottery: the name says little about the board inside. Among the
+cheap R36S-style units, the maintainers' safe bet is the <strong>K36</strong>: its two USB
+ports and headphone jack are on the top edge, out of your hands' way, and it
+has one microSD slot. The
 <a class="ext" href="https://sndstation.github.io/devices/">device guide</a> ranks the rest.</p>
 <h2 id="h700-match-the-ram-then-the-model">H700: match the RAM, then the model</h2>
 <p>An H700 model has one board, so its name tells you the device tree. The
 table in
-<a href="../sndstation/docs/hardware/supported.html#h700-units">Supported hardware</a>
+<a href="supported-hardware.html#h700-units">Supported hardware</a>
 names each one. A model sold with a second screen panel has a second device
 tree, such as <code>sun50i-h700-anbernic-rg35xx-h-rev6-panel.dtb</code>: on H700 a
 panel revision is its own device tree, not an overlay.</p>
@@ -222,24 +271,49 @@ device tree is the same for both, but the bootloader that starts the RAM is
 not. An H700 image is built for one or the other and says so in its name,
 as in <code>sndstation-H700-DDR4-….img.xz</code>. The wrong one hangs before the
 kernel starts, with nothing on screen.</p>
-<p>To tell which you have, read the <code>vdd-dram</code> regulator on a running unit, for
+<p>To tell which you have, you can read the <code>vdd-dram</code> regulator on a running unit, for
 example under the stock firmware:</p>
 <pre><code class="language-sh">grep . /sys/class/regulator/regulator.*/name     # find vdd-dram
 cat /sys/class/regulator/regulator.N/microvolts  # N from the line above
 </code></pre>
-<p><code>1100000</code> is DDR4, which most units have. <code>1200000</code> is DDR3. A DDR3 card
-already applies its <code>ddr3</code> overlay first; list any other overlay after it.</p>
-<p>Then set the model's device tree on the <code>FDT</code> line of
-<code>extlinux/extlinux.conf</code>, and any overlays on the <code>FDTOVERLAYS</code> line,
-separated by spaces:</p>
-<pre><code>FDT /dtbs/sun50i-h700-anbernic-rg40xx-h.dtb
-FDTOVERLAYS /overlays/my-panel.dtbo
+<p><code>1100000</code> is DDR4, which most units have. <code>1200000</code> is DDR3.</p>
+<p>Then the model's device tree goes on the <code>FDT</code> line of
+<code>extlinux/extlinux.conf</code>. Both H700 cards hold all 19 H700 device trees in
+<code>dtbs/</code>, and one overlay in <code>overlays/</code>:
+<code>sun50i-h700-anbernic-rg35xx-2024-ddr3.dtbo</code>. A fresh card starts like this:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Image</th>
+<th><code>FDT</code></th>
+<th><code>FDTOVERLAYS</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DDR4</td>
+<td><code>sun50i-h700-anbernic-rg35xx-plus.dtb</code></td>
+<td>none</td>
+</tr>
+<tr>
+<td>DDR3</td>
+<td><code>sun50i-h700-anbernic-rg35xx-2024.dtb</code></td>
+<td><code>sun50i-h700-anbernic-rg35xx-2024-ddr3.dtbo</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Overlays go on the <code>FDTOVERLAYS</code> line, separated by spaces and applied in
+order. Only the first <code>FDTOVERLAYS</code> line counts, so they all go on one:</p>
+<pre><code>FDT /dtbs/sun50i-h700-anbernic-rg35xx-2024.dtb
+FDTOVERLAYS /overlays/sun50i-h700-anbernic-rg35xx-2024-ddr3.dtbo
 </code></pre>
+<p>The DDR3 overlay is made for the RG35XX 2024. Whether another DDR3 model
+needs it has not been recorded yet, so your report needs to say what you used.</p>
 <h2 id="once-sndstation-runs">Once sndstation runs</h2>
-<p>The launcher's ABOUT page shows the unit's own identity, read from the chip:
-the <strong>SOC ID</strong> row. Two units of one model get different ids. See
-<a href="../sndstation/docs/unit-identity.html">Which unit this is</a>.</p>
-    <p class="foot"><code>users/identify-your-unit.md</code> · changed 2026-11-25</p>
+<p>The launcher's <strong>ABOUT</strong> page shows the unit's own identity, read from the chip:
+the <strong>SOC ID</strong> row. Two units of one model get different ids. <a href="../developers/platform/unit-identity.html">Which unit this is</a>
+explains the id.</p>
+    <p class="foot"><code>users/identify-your-unit.md</code> · changed 2026-12-13</p>
   </main>
 </div>
 

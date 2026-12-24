@@ -30,23 +30,20 @@
 <div class="layout">
   <nav class="side" aria-label="Pages">
 <div class="side-group"><ul><li><a href="../../index.html">Home</a></li></ul></div>
-<div class="side-group"><span class="group">Users</span><ul><li><a href="../../users/identify-your-unit.html">Identifying your unit</a></li><li><a href="../../users/peripherals.html">Peripherals: what works on your unit</a></li></ul></div>
-<div class="side-group"><span class="group">Getting started</span><ul><li><a href="getting-started/images.html">Getting an image, and going back</a></li><li><a href="getting-started/installation.html">Installation</a></li><li><a href="getting-started/quickstart.html">Quickstart</a></li></ul></div>
-<div class="side-group"><span class="group">Hardware</span><ul><li><a href="hardware/supported.html">Supported hardware</a></li><li><a href="hardware/known-issues.html">Known issues</a></li><li><a href="hardware/reporting.html">Reporting a hardware result</a></li></ul></div>
-<div class="side-group"><span class="group">Subsystems</span><ul><li><a href="usb-networking.html">USB networking</a></li><li><a href="launcher.html">The sndstation launcher and session</a></li><li><a href="updates.html">Software packages</a></li><li><a href="rt-bench.html">--rt-bench: measuring the audio thread&#x27;s headroom</a></li><li><a href="audio-page.html">Audio: one model, one decision-maker, a page that shows it</a></li><li><a href="audio-stack.html">The audio stack</a></li><li><a href="audio-device.html">The audio device layer: the mixer, the test signals, the buffer and the card</a></li><li><a href="gamepad-layout.html">Gamepad names, prints and layout</a></li><li><a href="unit-identity.html">Which unit this is</a></li><li><a href="stick-leds.html">The lights around the analog sticks</a></li><li><a href="device-events.html">Device events</a></li><li><a href="midi.html">MIDI devices</a></li><li><a href="audio-levels.html" aria-current="page">Audio levels: the system volume and the maximums</a></li></ul></div>
-<div class="side-group"><span class="group">Project</span><ul><li><a href="../SECURITY.html">Security policy</a></li><li><a href="../CODE_OF_CONDUCT.html">Code of Conduct</a></li><li><a href="../SUPPORT.html">Support</a></li><li><a href="../.github/ISSUE_TEMPLATE/hardware-report.yml.html">hardware-report.yml</a></li></ul></div>
+<div class="side-group"><span class="group">Users</span><ul><li><a href="../../users/supported-hardware.html">Supported hardware</a></li><li><a href="../../users/identify-your-unit.html">Identifying your unit</a></li><li><a href="../../users/getting-an-image.html">Getting an image, and going back</a></li><li><a href="../../users/installation.html">Installation</a></li><li><a href="../../users/usb-networking.html">USB networking</a></li><li><a href="../../users/launcher.html">The sndstation launcher and session</a></li><li><a href="../../users/peripherals.html">Peripherals: what works on your unit</a></li><li><a href="../../users/known-issues.html">Known issues</a></li><li><a href="../../users/reporting-hardware.html">Reporting a hardware result</a></li><li><a href="../../users/software-packages.html">Software Updates</a></li></ul></div>
+<div class="side-group"><span class="group">Developers</span><ul><li><a href="../quickstart.html">Quickstart</a></li><li><a href="../sdk-package.html">Getting started with the sndstation SDK</a></li><li><a href="../reference/sndstationd.html">sndstationd</a></li><li><a href="../reference/power-settings.html">Power settings</a></li><li><a href="audio-page.html">Audio: one model, one decision-maker, a page that shows it</a></li><li><a href="audio-stack.html">The audio stack</a></li><li><a href="audio-device.html">The audio device layer: the mixer, the test signals, the buffer and the card</a></li><li><a href="gamepad-layout.html">Gamepad names, prints and layout</a></li><li><a href="unit-identity.html">Which unit this is</a></li><li><a href="stick-leds.html">The lights around the analog sticks</a></li><li><a href="rt-bench.html">sndstation-rtbench: measuring the audio thread&#x27;s headroom</a></li><li><a href="daemon-for-apps.html">Writing an app that works with sndstationd</a></li><li><a href="device-events.html">Device events</a></li><li><a href="midi.html">MIDI devices</a></li><li><a href="audio-levels.html" aria-current="page">Audio levels: the system volume and the maximums</a></li></ul></div>
 <div class="side-group"><span class="group">Device guide</span><ul><li><a href="https://sndstation.github.io/devices/">Handheld Power Rankings</a></li></ul></div>
   </nav>
   <main id="main" class="prose">
-    <p class="crumb"><a href="../../index.html">Docs</a> / Subsystems</p>
+    <p class="crumb"><a href="../../index.html">Docs</a> / Developers</p>
 <h1 id="audio-levels-the-system-volume-and-the-maximums">Audio levels: the system volume and the maximums</h1>
 <p>How loud the unit plays, and how loud it can never play. Two layers:</p>
 <ul>
-<li><strong>Maximums</strong>, per output: the levels the hardware gain stages are put at
-  while that output plays. The loudest the output is meant to go, set by a
-  person (SYSTEM LEVELS, on the AUDIO page) and applied by the platform.</li>
-<li><strong>The system volume</strong>, per output: a software volume in dB that every
-  program shares. 0 dB is the maximum, so the volume only ever turns down.</li>
+<li><strong>Maximum</strong> (per output): Sets the hardware gain stages to the levels kept
+  for that output while it plays. The loudest the output is meant to go, set by a
+  person (<strong>SYSTEM LEVELS</strong>, on the <strong>AUDIO</strong> page) and applied by the platform.</li>
+<li><strong>System volume</strong> (per output): Scales the sound in software, in dB, with
+  one setting every program shares. 0 dB is the maximum, so the volume only ever turns down.</li>
 </ul>
 <p>Protecting the speaker <em>is</em> the maximum: nothing in the SDK can make an
 output louder than the levels kept for it. There is no filter and no
@@ -60,14 +57,14 @@ limiter.</p>
 <tr>
 <th>Layer</th>
 <th>Set by</th>
-<th>Kept in the unit's audio.json</th>
+<th>Kept in the unit's <code>audio.json</code></th>
 <th>Moves while playing?</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><strong>Maximum</strong>, per output: each playback level's value, with its range</td>
-<td>a person, in SYSTEM LEVELS and nowhere else</td>
+<td>a person, in <strong>SYSTEM LEVELS</strong> and nowhere else</td>
 <td><code>endpoints.&lt;output&gt;.maximum</code></td>
 <td>no: applied when the output is chosen</td>
 </tr>
@@ -80,7 +77,7 @@ limiter.</p>
 <tr>
 <td><strong>The app's own mix</strong></td>
 <td>the app</td>
-<td></td>
+<td>not kept</td>
 <td>yes</td>
 </tr>
 </tbody>
@@ -133,8 +130,8 @@ a USB interface used on two units keeps a volume on each.</p>
 <td>the app's to smooth</td>
 </tr>
 <tr>
-<td>The exact path (<code>setExact</code>, MDFourier)</td>
-<td>not applied: a measurement signal is not turned down</td>
+<td>The launcher's measurement path (the exact path, MDFourier)</td>
+<td>not applied: a measurement signal is not turned down. An app has no way onto it</td>
 <td>not applied</td>
 </tr>
 </tbody>
@@ -156,6 +153,25 @@ float stepVolume(int dir);                 // Vol+ / Vol-: one step, saved at on
 void  setVolumeDb(float db);               // clamped, saved
 bool  refreshEndpoint();                   // decide again and apply (a plug, a change)
 </code></pre>
+<h3 id="the-volume-keys-in-an-app">The volume keys in an app</h3>
+<p><strong>An app has to make Vol+ and Vol− work itself.</strong> The SDK applies the
+volume, but only the launcher reads the keys: in an app, they do nothing
+until the app steps the volume when a person presses them. <code>pad::translate()</code>
+reports them as <code>pad::VolUp</code> and <code>pad::VolDown</code>, on every unit that has them
+and on a desktop's keyboard:</p>
+<pre><code class="language-cpp">pad::Event ev[8];
+const int n = pad::translate(sdlEvent, padState, ev);
+for (int i = 0; i &lt; n; ++i) {
+    if (!ev[i].pressed) continue;
+    if (ev[i].b == pad::VolUp)   out.stepVolume(+1);   // one step, saved at once
+    if (ev[i].b == pad::VolDown) out.stepVolume(-1);
+}
+</code></pre>
+<p><code>stepVolume()</code> saves the step for the endpoint playing, so the launcher and the next
+app start at the volume the person left. Showing the new level is the
+app's choice: the SDK draws no overlay (Open questions, below). Whether the
+SDK will handle the keys for apps is
+TODO(<span>sndstation#366</span>).</p>
 <p><code>open()</code> finds the endpoint and reads its volume before the first callback,
 and on its card applies what playing it writes: the built-in card's route
 and speaker switch, then the endpoint's maximum. Only what differs is
@@ -164,13 +180,32 @@ coming and going, and a plug: that swaps the route and the volume only.</p>
 <h2 id="maximums">Maximums</h2>
 <p>Set in <strong>SYSTEM LEVELS</strong> (AUDIO, under LEVELS), by ear: with the test sound
 on, pings at <strong>full scale</strong>, 0 dBFS, play past the volume there; the card's
-playback levels are listed first, each with a bar and its dB. Raise them until
-it distorts, rattles or is too loud, and back off. A playback level moved
+playback levels are listed first, each with a bar and its dB. Raising them until
+the output distorts, rattles or is too loud, then backing off, finds the maximum. A playback level moved
 is kept at once, all of them together, as the playing output's maximum. On
 headphones the pings stay at the volume. Nothing else sets a maximum: not
 an app, not the SDK, not the volume. A board's preset carries the maximum
 the team set for its speaker this same way, and the unit's own, once set,
 replaces it (<a href="audio-page.html#system-defaults-a-calibrated-boards-preset">audio-page.md</a>).</p>
+<p><strong>Why a board needs a preset.</strong> On a unit nobody has set up, the first
+start turns the playback switches on. It also brings each playback level up
+to 85 percent of its raw range (<code>audio.bring_up_percent</code>), so that the unit
+makes a sound at all. A share of a raw range is not a loudness, and on some
+cards it is dangerous. On the TrimUI A133 boards, the codec's <code>DAC Digital</code>
+runs on to +71 dB. At 85 percent it is about +43 dB, far past full scale:
+enough to harm the speaker, and the ears of whoever wears headphones
+(found December 9, 2026).
+So the boards the team has calibrated carry a preset in
+<code>config/audiopresets.json</code>, and a unit a preset applies to never gets the
+bring-up. They are three TrimUI A133 boards (the Brick, Smart Pro, and Brick
+Pro) and five Anbernic H700 boards (the RG28XX, RG34XX-SP, RG35XX Plus,
+RG40XX H, and RG CubeXX).</p>
+<p>A preset applies only when the board's model and its card's controls match
+it exactly. A clone, or the same board under another kernel, matches no
+preset and gets the bring-up. To give a board one, a contributor sets the
+unit up by ear and sets its maximum in <strong>SYSTEM LEVELS</strong>, then runs
+<code>sndstation --audio-preset</code>, which prints the entry to add
+(<a href="audio-page.html#system-defaults-a-calibrated-boards-preset">audio-page.md</a>).</p>
 <p>Why full scale: the maximum is what a full-scale sample produces, the
 loudest any app can make the output. Judged at −12 dBFS, as the first
 version did, a full-scale app plays 12 dB louder than anything heard while
@@ -178,7 +213,7 @@ setting it.</p>
 <p>Kept per level as <code>{ "control", "value", "range": [lo, hi] }</code>, the value in
 the card's own units. A maximum level is refused, and said, where the card
 no longer has the control, or reports another range than the one it was
-kept in: set it again.</p>
+kept in; such a maximum needs setting again.</p>
 <p>Applied by <code>AudioOut</code> when its stream opens, when the card changes and on
 <code>refreshEndpoint</code>, and at startup by <code>applyStartupMixer()</code>, after the
 levels kept by hand, so the maximum wins. Not on a headphone plug: that
@@ -196,11 +231,15 @@ nothing is written on its behalf: its levels stay where the card has them.</p>
 <tbody>
 <tr>
 <td><strong>Launcher</strong></td>
-<td>Vol± on every page but CONTROLS step the volume of the output a program would play on (<code>volume::current()</code>), with an overlay saying which and how loud. With the launcher's stream playing (every page, <code>launcher/audio.h</code>), they step that stream's volume, heard at once.</td>
+<td>Vol± on every page but <strong>CONTROLS</strong> step the volume of the output a program would play on (<code>volume::current()</code>), with an overlay saying which and how loud. With the launcher's stream playing (every page, <code>launcher/audio.h</code>), they step that stream's volume, heard at once.</td>
 </tr>
 <tr>
 <td><strong>AUDIO page</strong></td>
-<td>the playing output's volume (User level) on the main list, and every output's on its own page; its maximum in SYSTEM LEVELS. Its test sound plays at the volume (as loud as an app at this volume); SYSTEM LEVELS (but not on headphones) and the set-up by ear play past it.</td>
+<td>the playing output's volume (User level) on the main list, and every output's on its own page; its maximum in <strong>SYSTEM LEVELS</strong>. Its test sound plays at the volume (as loud as an app at this volume); <strong>SYSTEM LEVELS</strong> (but not on headphones) and the set-up by ear play past it.</td>
+</tr>
+<tr>
+<td><strong>Every app</strong></td>
+<td>calls <code>stepVolume()</code> on Vol± itself (<a href="#the-volume-keys-in-an-app">The volume keys in an app</a>); without it, the keys do nothing while the app runs.</td>
 </tr>
 <tr>
 <td><strong>An app with a volume of its own</strong></td>
@@ -219,8 +258,8 @@ nothing is written on its behalf: its levels stay where the card has them.</p>
 </thead>
 <tbody>
 <tr>
-<td>Pings at full scale, with gaps (the test sound, at the volume; past it in SYSTEM LEVELS)</td>
-<td>raise the levels with care</td>
+<td>Pings at full scale, with gaps (the test sound, at the volume; past it in <strong>SYSTEM LEVELS</strong>)</td>
+<td>the levels need raising with care</td>
 <td>at the volume only; not on anyone's ears until it is down</td>
 </tr>
 <tr>
@@ -239,12 +278,28 @@ nothing is written on its behalf: its levels stay where the card has them.</p>
 <td>safe at modest gain</td>
 </tr>
 <tr>
-<td>MDFourier (AUDIO's TOOLS)</td>
+<td>MDFourier (<strong>AUDIO</strong> → <strong>TOOLS</strong>)</td>
 <td>refused</td>
 <td>the measurement: one recording, analyzed on a desk (<a href="audio-device.html">audio-device.md §2.4</a>)</td>
 </tr>
 </tbody>
 </table></div>
+<h2 id="the-inputs-level">The input's level</h2>
+<p>What an app records (<code>AudioIn</code>, <a href="audio-stack.html">audio-stack.md</a>) is at the
+level the card gives it. The gain is in the hardware: the built-in card's
+capture controls. On a TrimUI Brick Pro those are <code>Mic1</code>, the microphone
+amplifier, and <code>ADC</code>, the digital volume after it; on an RK817,
+<code>Mic Capture Gain</code>.</p>
+<ul>
+<li>A person sets them in <strong>SYSTEM LEVELS</strong>. They are kept with the unit's other
+  levels (<code>built_in.mixer</code>) and put back at every start.</li>
+<li>A calibrated board's preset holds them where nobody has
+  (<code>controls[].value</code>): the Brick Pro's microphone amplifier at 18 dB and
+  its ADC's digital volume at 160, the values the stock system records at.</li>
+<li>There is no input volume in software and no maximum. An app records what
+  arrives and scales its own copy. The first start's bring-up never touches
+  a control that captures.</li>
+</ul>
 <h2 id="power">Power</h2>
 <p>The split of gain between hardware and software does not change the
 battery: the same loudness is the same power, whichever stage made it.
@@ -254,7 +309,7 @@ switch). Expectations, not measurements.</p>
 <h2 id="open-questions">Open questions</h2>
 <ol>
 <li><strong>Hiss at the lowest volumes</strong> on sensitive headphones, with the
-   hardware at the maximum: measure before putting hardware steps under the
+   hardware at the maximum: measuring comes before putting hardware steps under the
    software volume while silent.</li>
 <li><strong>A calibration mode</strong> that steps a level between MDFourier runs and
    logs which step was where, to find a maximum by measurement.</li>
@@ -264,8 +319,10 @@ switch). Expectations, not measurements.</p>
 <li><strong>The overlay</strong>: drawn by the SDK, so every app looks the same?</li>
 <li><strong>Programs outside the SDK</strong> get the maximum (it is in the mixer) but
    not the software volume. Deferred: they follow the SDK for now.</li>
+<li><strong>The input</strong>: a board's microphone gain set by ear, and whether an
+   input needs a volume of its own.</li>
 </ol>
-    <p class="foot">From <code>docs/audio-levels.md</code> in sndstation/sndstation, at 3d5c5ed. That repository is private for now.</p>
+    <p class="foot"><code>developers/platform/audio-levels.md</code> · changed 2026-12-14</p>
   </main>
 </div>
 

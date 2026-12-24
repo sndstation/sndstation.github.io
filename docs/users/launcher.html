@@ -8,15 +8,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;600&amp;family=Silkscreen&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="../assets/style.css">
 </head>
-<body data-root="../../">
+<body data-root="../">
 <a class="skip" href="#main">Skip to the page</a>
 
 <header class="bar">
   <div class="bar-in">
-    <a class="brand" href="../../index.html">sndstation <span>docs</span></a>
-    <form class="search" action="../../search.html" role="search">
+    <a class="brand" href="../index.html">sndstation <span>docs</span></a>
+    <form class="search" action="../search.html" role="search">
       <label class="sr-only" for="q">Search the docs</label>
       <input id="q" name="q" type="search" placeholder="Search the docs" autocomplete="off"
              spellcheck="false" aria-controls="search-panel" aria-expanded="false" aria-autocomplete="list">
@@ -29,20 +29,17 @@
 
 <div class="layout">
   <nav class="side" aria-label="Pages">
-<div class="side-group"><ul><li><a href="../../index.html">Home</a></li></ul></div>
-<div class="side-group"><span class="group">Users</span><ul><li><a href="../../users/identify-your-unit.html">Identifying your unit</a></li><li><a href="../../users/peripherals.html">Peripherals: what works on your unit</a></li></ul></div>
-<div class="side-group"><span class="group">Getting started</span><ul><li><a href="getting-started/images.html">Getting an image, and going back</a></li><li><a href="getting-started/installation.html">Installation</a></li><li><a href="getting-started/quickstart.html">Quickstart</a></li></ul></div>
-<div class="side-group"><span class="group">Hardware</span><ul><li><a href="hardware/supported.html">Supported hardware</a></li><li><a href="hardware/known-issues.html">Known issues</a></li><li><a href="hardware/reporting.html">Reporting a hardware result</a></li></ul></div>
-<div class="side-group"><span class="group">Subsystems</span><ul><li><a href="usb-networking.html">USB networking</a></li><li><a href="launcher.html" aria-current="page">The sndstation launcher and session</a></li><li><a href="updates.html">Software packages</a></li><li><a href="rt-bench.html">--rt-bench: measuring the audio thread&#x27;s headroom</a></li><li><a href="audio-page.html">Audio: one model, one decision-maker, a page that shows it</a></li><li><a href="audio-stack.html">The audio stack</a></li><li><a href="audio-device.html">The audio device layer: the mixer, the test signals, the buffer and the card</a></li><li><a href="gamepad-layout.html">Gamepad names, prints and layout</a></li><li><a href="unit-identity.html">Which unit this is</a></li><li><a href="stick-leds.html">The lights around the analog sticks</a></li><li><a href="device-events.html">Device events</a></li><li><a href="midi.html">MIDI devices</a></li><li><a href="audio-levels.html">Audio levels: the system volume and the maximums</a></li></ul></div>
-<div class="side-group"><span class="group">Project</span><ul><li><a href="../SECURITY.html">Security policy</a></li><li><a href="../CODE_OF_CONDUCT.html">Code of Conduct</a></li><li><a href="../SUPPORT.html">Support</a></li><li><a href="../.github/ISSUE_TEMPLATE/hardware-report.yml.html">hardware-report.yml</a></li></ul></div>
+<div class="side-group"><ul><li><a href="../index.html">Home</a></li></ul></div>
+<div class="side-group"><span class="group">Users</span><ul><li><a href="supported-hardware.html">Supported hardware</a></li><li><a href="identify-your-unit.html">Identifying your unit</a></li><li><a href="getting-an-image.html">Getting an image, and going back</a></li><li><a href="installation.html">Installation</a></li><li><a href="usb-networking.html">USB networking</a></li><li><a href="launcher.html" aria-current="page">The sndstation launcher and session</a></li><li><a href="peripherals.html">Peripherals: what works on your unit</a></li><li><a href="known-issues.html">Known issues</a></li><li><a href="reporting-hardware.html">Reporting a hardware result</a></li><li><a href="software-packages.html">Software Updates</a></li></ul></div>
+<div class="side-group"><span class="group">Developers</span><ul><li><a href="../developers/quickstart.html">Quickstart</a></li><li><a href="../developers/sdk-package.html">Getting started with the sndstation SDK</a></li><li><a href="../developers/reference/sndstationd.html">sndstationd</a></li><li><a href="../developers/reference/power-settings.html">Power settings</a></li><li><a href="../developers/platform/audio-page.html">Audio: one model, one decision-maker, a page that shows it</a></li><li><a href="../developers/platform/audio-stack.html">The audio stack</a></li><li><a href="../developers/platform/audio-device.html">The audio device layer: the mixer, the test signals, the buffer and the card</a></li><li><a href="../developers/platform/gamepad-layout.html">Gamepad names, prints and layout</a></li><li><a href="../developers/platform/unit-identity.html">Which unit this is</a></li><li><a href="../developers/platform/stick-leds.html">The lights around the analog sticks</a></li><li><a href="../developers/platform/rt-bench.html">sndstation-rtbench: measuring the audio thread&#x27;s headroom</a></li><li><a href="../developers/platform/daemon-for-apps.html">Writing an app that works with sndstationd</a></li><li><a href="../developers/platform/device-events.html">Device events</a></li><li><a href="../developers/platform/midi.html">MIDI devices</a></li><li><a href="../developers/platform/audio-levels.html">Audio levels: the system volume and the maximums</a></li></ul></div>
 <div class="side-group"><span class="group">Device guide</span><ul><li><a href="https://sndstation.github.io/devices/">Handheld Power Rankings</a></li></ul></div>
   </nav>
   <main id="main" class="prose">
-    <p class="crumb"><a href="../../index.html">Docs</a> / Subsystems</p>
+    <p class="crumb"><a href="../index.html">Docs</a> / Users</p>
 <h1 id="the-sndstation-launcher-and-session">The sndstation launcher and session</h1>
 <p><code>sndstation</code> is the first thing on screen once the OS is up. It lists the
 installed apps and starts the one you pick. <code>sndstation-session</code> runs it
-in a loop: when the app exits, the launcher comes back. "Exit to shell"
+in a loop: when the app exits, the launcher comes back. <strong>Exit to shell</strong>
 ends the loop. Both ship in the <code>sndstation</code> package and are built from
 <code>sndstation/launcher/</code> and <code>sndstation/session/</code> on the public SDK
 alone.</p>
@@ -57,7 +54,7 @@ joystick, audio) and then <code>exec</code>s the app's program. So:</p>
 <p>The app runs with <code>SNDSTATION_SESSION=1</code> in its environment. An app may
 use it to say "back" rather than "quit".</p>
 <p>Which platform is installed is in a file, not the environment:
-<code>/usr/share/sndstation/version</code> holds its version on one line (<code>0.17.1</code>).
+<code>/usr/share/sndstation/version</code> holds its version on one line (<code>0.18.0</code>).
 The package ships it, so any program can read it, started by the launcher
 or not, and it is never out of date after an upgrade.</p>
 <h2 id="listing-an-app-the-manifest">Listing an app: the manifest</h2>
@@ -90,7 +87,8 @@ override earlier ones with the same id):</p>
   &quot;description&quot;: &quot;What it is, in a line&quot;,
   &quot;exec&quot;:        [&quot;/opt/example/example&quot;],          // required: argv, no shell
   &quot;order&quot;:       10,                                // optional, low first
-  &quot;skin&quot;:        &quot;system&quot;                           // optional: wear the unit's skin
+  &quot;skin&quot;:        &quot;system&quot;,                          // optional: wear the unit's skin
+  &quot;icon&quot;:        &quot;/opt/example/icon.png&quot;            // optional: its card's picture
 }
 </code></pre>
 <ul>
@@ -101,18 +99,24 @@ override earlier ones with the same id):</p>
   has its own look (<span>sdk-style.md</span>).</p>
 </li>
 <li>
+<p><strong><code>icon</code>:</strong> Sets the app's picture: a PNG, one color on transparency,
+  square (128 pixels a side), as a vendor's mark is. APPS draws it in the text color on the
+  app's card, above its name. A relative path is from the manifest's own
+  directory. Without one, the card has the app's name alone.</p>
+</li>
+<li>
 <p><strong><code>exec</code></strong> runs as given: no shell, and an absolute path is not looked
   up on <code>$PATH</code>.</p>
 </li>
 <li><strong>A program that is not there</strong> (or not executable) is still listed,
-  grayed out with the reason. A broken install says so instead of
-  vanishing.</li>
+  grayed out, with "cannot start" under its name; A says why. A broken
+  install says so instead of vanishing.</li>
 <li><strong>Only apps with a manifest are listed.</strong> A manifest without <code>name</code> or
   <code>exec</code> is skipped, with a line on stderr.</li>
 <li><strong>The list is read when the launcher starts</strong>, and the launcher is a
   new process after every app, so coming back from one always reads it
-  afresh. For something installed or removed while the launcher sat on
-  the list (a port added over SSH, say), X (North) rescans. Nothing reads
+  afresh, and Software Updates reads it again when it installs or
+  removes anything. Nothing reads
   it on a timer: the unit is an audio device, and an idle launcher does
   nothing but keep its sound stream, which the screensaver lets go of. Starting an app reads the list once more first, so one removed
   a moment ago is not started, and neither is whatever the cursor lands
@@ -134,7 +138,7 @@ it ended:</p>
 <tr>
 <td>87</td>
 <td>"Exit to shell"</td>
-<td>ends; the shell that ran it carries on</td>
+<td>ends; the shell that ran it carries on, below a note of how to reach it</td>
 </tr>
 <tr>
 <td>anything else</td>
@@ -147,6 +151,10 @@ it ended:</p>
 That catches a launcher that cannot start (no display, a broken install),
 which would otherwise flicker forever. The session says so and leaves you a
 shell.</p>
+<p>At that prompt, as after <strong>Exit to shell</strong>, no program can show a power
+menu, so the session tells sndstationd and says what a tap of the power
+key now does: as shipped, it powers the unit off
+(<a href="#the-power-menu-sleep-restart-shut-down-exit-to-shell">The power menu</a>).</p>
 <p>Arguments are passed to every launcher run. <code>SNDSTATION_LAUNCHER</code>
 overrides which program it runs.</p>
 <h3 id="booting-into-it">Booting into it</h3>
@@ -164,14 +172,26 @@ launcher:</p>
   is written to log tty1 in automatically. It names a user, so it is
   written rather than shipped, and it carries a marker line so the package
   only ever removes its own.</li>
-<li><strong><code>/etc/systemd/system/sndstation-lid.service</code></strong> applies the lid
-  policy, <code>system.json</code>'s <code>"system": {"lid"}</code>, to logind at boot. It
-  writes <code>/etc/systemd/logind.conf.d/sndstation-lid.conf</code> from the tty1
-  user's setting, so a change takes effect from the next boot. See
-  <a href="device-events.html#the-lid-policy-what-closing-the-lid-does">device-events.md</a>.</li>
-<li><strong>"Exit to shell"</strong> ends the session, and that login carries on to a
-  normal prompt. Logging out of the prompt logs in again, and the launcher
-  comes back.</li>
+<li><strong>sndstationd</strong> applies the lid policy, <code>system.json</code>'s
+  <code>"power": {"lid"}</code> (the old <code>"system": {"lid"}</code> is still read), to
+  logind. It writes <code>/etc/systemd/logind.conf.d/sndstation-lid.conf</code> itself
+  and again whenever the setting changes, so a change applies at once. The
+  lid policy is in <a href="../developers/platform/device-events.html#the-lid-policy-what-closing-the-lid-does">device-events.md</a>.</li>
+<li><strong>The log.</strong> The session hands what the launcher and the apps print to
+  sndstationd through a FIFO, and the daemon writes it to
+  <code>/var/log/sndstation/sndstation.log</code> (<a href="reporting-hardware.html#logs">how to attach it to a
+  report</a>). Where there is no daemon, the lines
+  stay on the terminal. Before each launcher run the session also reads
+  <code>/run/sndstation/env</code>, the live environment sndstationd keeps for what is
+  connected now.</li>
+<li><strong>Exit to shell</strong> ends the session, and that login carries on to a
+  normal prompt. The screen is not cleared, so kernel messages stay
+  readable; below them the session prints the unit's addresses as <code>ssh</code>
+  lines and says when SSH is off. Logging out of the prompt logs in again,
+  and the launcher comes back.</li>
+<li><strong>Starting an app</strong> clears the console and writes "Loading <em>name</em>..." at
+  its top left, which shows until the app draws its first frame. Only a
+  virtual console (<code>/dev/tty1</code> and so on) is cleared, never an SSH terminal.</li>
 </ul>
 <p>Whose login it is: <code>SNDSTATION_USER</code> if given at install time, else
 whoever ran <code>sudo</code>, else the first ordinary account (uid 1000 and up, with a
@@ -189,7 +209,7 @@ whoever is using it. Nobody's <code>~/.profile</code> is edited.</p>
 <tbody>
 <tr>
 <td><code>SNDSTATION_BOOT=no</code></td>
-<td>leave tty1 alone, and remove what an earlier install set up. Remembered (<code>/etc/sndstation/boot</code>) through upgrades, until…</td>
+<td>leaves tty1 alone, and removes what an earlier install set up. Remembered (<code>/etc/sndstation/boot</code>) through upgrades, until…</td>
 </tr>
 <tr>
 <td><code>SNDSTATION_BOOT=yes</code></td>
@@ -197,7 +217,7 @@ whoever is using it. Nobody's <code>~/.profile</code> is edited.</p>
 </tr>
 <tr>
 <td><code>SNDSTATION_USER=&lt;name&gt;</code></td>
-<td>log this user in</td>
+<td>logs this user in</td>
 </tr>
 <tr>
 <td><code>SNDSTATION_SYSTEM=no</code></td>
@@ -230,99 +250,15 @@ service exits. What it did is in <code>journalctl -u sndstation-bt-h5</code>.</p
 <pre><code class="language-sh">echo serial0-0 &gt; /sys/bus/serial/drivers/hci_uart_h5/unbind
 echo serial0-0 &gt; /sys/bus/serial/drivers/hci_uart_h5/bind
 </code></pre>
-<p>On a desktop none of this happens. To try the session there, run
-<code>sndstation-session</code> by hand.</p>
-<h2 id="controls">Controls</h2>
-<p>SETTINGS → <strong>Controls</strong> sets up the unit's gamepad for every app
-(<code>launcher/controls.cpp</code>):</p>
-<div class="table"><table>
-<thead>
-<tr>
-<th></th>
-<th></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Test buttons</td>
-<td>press anything: its pill lights. The map, end to end, with the raw SDL source and every axis live. START three times leaves.</td>
-</tr>
-<tr>
-<td>Map this controller</td>
-<td>the wizard. Each control is haloed in turn; press its button <strong>twice</strong> to confirm, hold any button 1.5 s to skip it (or keep what it was), and a hat d-pad is taken whole. It edits the pad's existing entry rather than relearning it, and saves into <code>~/.config/sndstation/gamepads.json</code>, live at once.</td>
-</tr>
-<tr>
-<td>Calibrate sticks</td>
-<td>ranges (swirl both sticks), swapping the two sticks (units of one model wire them either way round), and per-stick inversion and X/Y swap, into <code>calibration.json</code></td>
-</tr>
-</tbody>
-</table></div>
-<p>The wizard reads <strong>raw</strong> button numbers, not the pad's logical bits: an
-unknown pad runs on the generic fallback map, whose bits are guesses.</p>
-<p><strong>One pad is in use at a time:</strong> the first one SDL reports. Another pad
-plugged in alongside is ignored entirely, buttons, hat and sticks, until the
-one in use is unplugged; then the next one still connected takes over, on
-its own map and calibration. (Its presses used to be read through the first
-pad's map.)</p>
-<div class="table"><table>
-<thead>
-<tr>
-<th>Key</th>
-<th></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>A or START</td>
-<td>pause the log, or resume it. Lights and counts carry on while it is paused</td>
-</tr>
-<tr>
-<td>X</td>
-<td>clear the log and the counts</td>
-</tr>
-<tr>
-<td>Y</td>
-<td>hide or show timing clock and active sensing. Hidden by default</td>
-</tr>
-<tr>
-<td>UP / DOWN, L1 / R1</td>
-<td>scroll back a line or ten (pauses), and forward again</td>
-</tr>
-<tr>
-<td>B</td>
-<td>back to the Controls menu</td>
-</tr>
-</tbody>
-</table></div>
-<p>On a desktop's keyboard: A is Z or A, START is Return, X is Space or C, Y is
-V, L1 and R1 are 1 and 4, and B is X or D.</p>
-<h3 id="no-gamepad-at-all">No gamepad at all</h3>
-<p>Before anything else, after the boot logo (the session's first launcher)
-or on a handheld's screen: with <strong>no gamepad</strong> half a second in, the
-launcher says "No gamepad found" and counts five seconds down, then leaves
-to the shell (exit 87, as Exit to shell), where a keyboard or ssh can
-find out why: a driver that failed, a device tree without the pad. A pad
-that arrives meanwhile, or any key on a keyboard, ends it and the launcher
-carries on, the pad's own first run next. A launcher started by hand on a
-desktop has the keyboard, and never shows it.</p>
-<h3 id="first-run">First run</h3>
-<p>When the unit's pad is <strong>not in the gamepad database</strong>, Controls opens by
-itself before the list, on a card:</p>
-<ul>
-<li><strong>press any button twice</strong> to map it (the wizard, then the tester);</li>
-<li><strong>hold any button for three seconds</strong> to skip it. It still runs on the
-  fallback map, and it is not asked about again
-  (<code>~/.config/sndstation/setup.json</code>, <code>pads_skipped</code>). Controls maps it
-  any time later.</li>
-</ul>
-<p>A pad already in the database is never asked about.</p>
+<p>On a desktop none of this happens. To try the session there, you can
+run <code>sndstation-session</code> by hand.</p>
 <h2 id="audio">Audio</h2>
 <p>SETTINGS → <strong>Audio</strong> sets up the unit's sound for every app
 (<code>launcher/audiosetup.cpp</code>).
 Everything is set and tested here once, and every app follows it: the page
 edits what the unit keeps (<code>audio.json</code>, version 3, per unit and per
 endpoint) and its own sound output applies it, by the same SDK functions
-every app opens its sound through. <a href="audio-page.html"><code>audio-page.md</code></a> has the
+every app opens its sound through. <a href="../developers/platform/audio-page.html"><code>audio-page.md</code></a> has the
 model and why.</p>
 <div class="table"><table>
 <thead>
@@ -342,7 +278,7 @@ model and why.</p>
 </tr>
 <tr>
 <td>User level</td>
-<td>the playing output's system volume, a gain on the samples in software, in dB below its system levels, shared by every program (<a href="audio-levels.html">audio-levels.md</a>)</td>
+<td>the playing output's system volume, a gain on the samples in software, in dB below its system levels, shared by every program (<a href="../developers/platform/audio-levels.html">audio-levels.md</a>)</td>
 </tr>
 <tr>
 <td>System levels</td>
@@ -358,17 +294,17 @@ model and why.</p>
 </tr>
 <tr>
 <td>TOOLS</td>
-<td>USB interface (while one is plugged in: <a href="audio-page.html#usb-io-is-it-there-and-does-each-output-and-input-work">audio-page.md</a>), Diagnostics, MDFourier (<a href="audio-device.html">audio-device.md §2.4</a>)</td>
+<td>USB interface (while one is plugged in: <a href="../developers/platform/audio-page.html#usb-io-is-it-there-and-does-each-output-and-input-work">audio-page.md</a>), Diagnostics, MDFourier (<a href="../developers/platform/audio-device.html">audio-device.md §2.4</a>)</td>
 </tr>
 </tbody>
 </table></div>
 <p><strong>System levels</strong> with the test sound on plays pings at full scale (0 dBFS,
 past the user level; at it on headphones), over the card's playback levels:
-raise them until it distorts, rattles or is too loud, and back off. Each
+you raise them until it distorts, rattles or is too loud, and then back off. Each
 move is kept as that output's maximum, its 0 dB.</p>
 <p><strong>Every change is kept as it is made</strong>, into <code>~/.config/sndstation/audio.json</code>,
 and "✓ Saved" shows in the title bar for a moment. The by-ear set-up is the
-exception: its answers are kept when its DONE screen says SAVE, and a run
+exception: its answers are kept when its <strong>DONE</strong> screen says <strong>SAVE</strong>, and a run
 abandoned part way leaves the unit as it was. A unit nobody has set up has
 nothing routed: only Automatic, Built in and any other card are offered.</p>
 <p>The page plays into <strong>the launcher's stream</strong> (<code>launcher/audio.h</code>), which
@@ -376,7 +312,7 @@ the launcher opens when it starts and keeps: the page's test sounds join it
 when the page opens and fade out when it closes, and the page is the one
 place that reopens it (a card, a rate, a buffer size). The stream is let go
 of for the hand-over to an app, the screensaver and sleep
-(<a href="audio-stack.html">audio-stack.md</a>).</p>
+(<a href="../developers/platform/audio-stack.html">audio-stack.md</a>).</p>
 <p>The launcher also applies the unit's kept levels and its output's route and
 maximum each time it starts (<code>audiodev::applyStartupMixer</code>), for programs
 that do not open their sound through the SDK.</p>
@@ -386,8 +322,8 @@ play on now, 1.5 dB a press, saved at once so the next program starts
 there. An overlay says which output and how loud. AUDIO and the game step
 their own stream's, the same volume.</p>
 <p>The detail — the survey behind the wizard, the profile schema, why the
-test signal holds no state: <strong><a href="audio-device.html"><code>audio-device.md</code></a></strong>.</p>
-<h3 id="first-run-1">First run</h3>
+test signal holds no state: <strong><a href="../developers/platform/audio-device.html"><code>audio-device.md</code></a></strong>.</p>
+<h3 id="first-run">First run</h3>
 <p>After the gamepad's first run, a <strong>handheld</strong> whose unit is not set up
 gets a card before the list: A sets it up by ear (the wizard,
 then the page), B skips it. A skip is remembered for the unit
@@ -396,8 +332,11 @@ handheld is a device tree and a card with a speaker/headphone route to
 choose — a desktop is never asked, and its system decides where sound goes.
 A card with no mux but a switch named for the speaker counts too, as a
 two-item route, on and off, when the socket gives a signal to follow: the
-H616 codec in the RG40XX H reports the jack and leaves the speaker on, so
-that switch is its whole routing (<code>--fake-audio h616</code>).</p>
+RG40XX H's H700, whose codec a mainline kernel names H616, reports the
+jack and leaves the speaker on, so that switch is its whole routing
+(<code>--fake-audio h616</code>). The <code>h700</code> and <code>h616</code> fakes are the same chip: the
+H700's card on its vendor kernel (<code>audiocodec</code>) and on a mainline one
+(<code>H616 Audio Codec</code>).</p>
 <h2 id="midi">MIDI</h2>
 <p>Under Settings, <strong>MIDI</strong> chooses which MIDI ports every app uses
 (<code>launcher/midisettings.cpp</code>):</p>
@@ -415,11 +354,15 @@ that switch is its whole routing (<code>--fake-audio h616</code>).</p>
 </tr>
 <tr>
 <td>MIDI out</td>
-<td>none, or all ports</td>
+<td>none, or all ports; a list of named ports is kept the same way</td>
+</tr>
+<tr>
+<td>MIDI timing</td>
+<td>when a message reaches a plugin the launcher plays: exact, one period late, or notes at once (<span>When a message reaches the plugin</span>)</td>
 </tr>
 <tr>
 <td>MIDI controllers ›</td>
-<td>pairs a BLE-MIDI keyboard or pad over Bluetooth; right or A opens <a href="#bluetooth">Network's MIDI controllers list</a>, B comes back here</td>
+<td>pairs a BLE-MIDI keyboard or pad over Bluetooth; right or A opens <a href="#bluetooth">Bluetooth's MIDI controllers list</a>, B comes back here</td>
 </tr>
 <tr>
 <td>MIDI monitor ›</td>
@@ -433,21 +376,22 @@ apps read it when they next start.</p>
 <h3 id="midi-monitor">MIDI monitor</h3>
 <p><strong>MIDI monitor</strong>, on the MIDI page, shows the unit's MIDI devices and
 everything they send (<code>sndstation/launcher/midimon.cpp</code>, on
-<a href="midi.html">midi.h</a>):</p>
+<a href="../developers/platform/midi.html">midi.h</a>):</p>
 <ul>
-<li><strong>Ports:</strong> every port <code>midi::ports()</code> lists, inputs and outputs, with
+<li><strong>Ports:</strong> Shows every port <code>midi::ports()</code> lists, inputs and outputs, with
   in/out, MIDI 1.0 or 2.0, and the tier the backend is on. The list is read
   again when a device comes or goes: on <code>Sink::portsChanged</code>, or every two
   seconds while no input is open yet, because the backend tells only a sink
   that already has a port open.</li>
-<li><strong>Activity:</strong> a light for each input. It flashes on anything that arrives,
+<li><strong>Activity:</strong> Shows a light for each input. It flashes on anything that arrives,
   whether or not the log shows it.</li>
-<li><strong>The log:</strong> newest at the bottom. Each line has the port, the channel,
+<li><strong>The log:</strong> Shows each message, newest at the bottom. Each line has the port, the channel,
   the message (<code>Note On C4 vel 100</code>, <code>CC 20 = 73</code>, <code>Pitch bend +2048</code>,
   <code>Sysex 6 bytes</code>) and its bytes in hex, from <code>UmpToBytes</code>. MIDI 2.0 arrives
-  scaled to MIDI 1.0. A sysex longer than 512 bytes is logged by its size.
+  scaled to MIDI 1.0. A SysEx message longer than 512 bytes is logged by its size.
   The last 256 lines are kept.</li>
-<li><strong>Counts:</strong> messages received, hidden by the filter, and <strong>dropped</strong>.
+<li><strong>Counts:</strong> Shows how many messages were received, hidden by the filter,
+  and <strong>dropped</strong>.
   Each input's sink only copies the packet into a lock-free ring of 1024
   packets, which the screen empties every frame. A burst bigger than that
   between two frames is dropped and counted, never waited on.</li>
@@ -461,13 +405,115 @@ launcher hands over to an app, sleeps or shows the screensaver: it holds no
 ports, and no sequencer client, while an app runs. On the sequencer tiers
 other programs keep their ports; on the raw MIDI tier a device has one
 owner, the launcher while it runs.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A or START</td>
+<td>pauses the log, or resumes it. Lights and counts carry on while it is paused</td>
+</tr>
+<tr>
+<td>X</td>
+<td>clears the log and the counts</td>
+</tr>
+<tr>
+<td>Y</td>
+<td>hides or shows timing clock and active sensing. Hidden by default</td>
+</tr>
+<tr>
+<td>UP / DOWN, L1 / R1</td>
+<td>scrolls back a line or ten (pauses), and forward again</td>
+</tr>
+<tr>
+<td>B</td>
+<td>goes back to the MIDI page</td>
+</tr>
+</tbody>
+</table></div>
+<p>On a desktop's keyboard: A is Z or A, START is Return, X is Space or C, Y is
+V, L1 and R1 are 1 and 4, and B is X or D.</p>
+<h2 id="controls">Controls</h2>
+<p>SETTINGS → <strong>Controls</strong> sets up the unit's gamepad for every app
+(<code>launcher/controls.cpp</code>):</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Test buttons</td>
+<td>pressing anything lights its pill. The map, end to end, with the raw SDL source and every axis live. Pressing START three times leaves.</td>
+</tr>
+<tr>
+<td>Map this controller</td>
+<td>the wizard. Each control is haloed in turn; pressing its button <strong>twice</strong> confirms it, holding any button for 1.5 s skips it (or keep what it was), and a hat d-pad is taken whole. It edits the pad's existing entry rather than relearning it, and saves into <code>~/.config/sndstation/gamepads.json</code>, live at once.</td>
+</tr>
+<tr>
+<td>Calibrate sticks</td>
+<td>ranges (set by swirling both sticks), swapping the two sticks (units of one model wire them either way round), and per-stick inversion and X/Y swap, into <code>calibration.json</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>The wizard reads <strong>raw</strong> button numbers, not the pad's logical bits: an
+unknown pad runs on the generic fallback map, whose bits are guesses.</p>
+<p><strong>One pad is in use at a time:</strong> the first one SDL reports. Another pad
+plugged in alongside is ignored entirely, buttons, hat and sticks, until the
+one in use is unplugged; then the next one still connected takes over, on
+its own map and calibration. (Its presses used to be read through the first
+pad's map.)</p>
+<h3 id="no-gamepad-at-all">No gamepad at all</h3>
+<p>Before anything else, after the boot logo (the session's first launcher)
+or on a handheld's screen: with <strong>no gamepad</strong> half a second in, the
+launcher says "No gamepad found" and counts down, then leaves to the shell
+(exit 87, as <strong>Exit to shell</strong>), where a keyboard or SSH can find out why:
+a driver that failed, a device tree without the pad. A pad that arrives
+meanwhile, or any key on a keyboard, ends it and the launcher carries on,
+the pad's own first run next. A launcher started by hand on a desktop has
+the keyboard, and never shows it.</p>
+<p>How long it counts goes by the kind of unit, as sndstationd tells it
+(<code>launcher/nopad.h</code>):</p>
+<ul>
+<li><strong>A handheld</strong>, a unit with a gamepad of its own, counts five seconds,
+  with or without Bluetooth. Its own pad failed, and the shell is where to
+  see why; it does not look for a gamepad over Bluetooth.</li>
+<li><strong>A phone, a tablet or a TV box</strong> has no gamepad of its own, so one over
+  Bluetooth is the usual way in. With Bluetooth on it counts thirty
+  seconds, from when the radio is on (a radio still starting is waited for
+  as long), names the paired gamepads to turn on, and says to put a new
+  one in pairing mode: meanwhile it scans, and pairs and connects the first
+  unpaired gamepad it finds (only a device BlueZ calls a game controller),
+  since nothing could be pressed to choose it. A pairing under way holds
+  the end of the countdown off. With Bluetooth off or absent, it counts
+  five seconds. A unit the daemon does not describe is treated the same
+  way.</li>
+</ul>
+<h3 id="first-run-1">First run</h3>
+<p>When the unit's pad is <strong>not in the gamepad database</strong>, Controls opens by
+itself before the list, on a card:</p>
+<ul>
+<li><strong>press any button twice</strong> to map it (the wizard, then the tester);</li>
+<li><strong>hold any button for three seconds</strong> to skip it. It still runs on the
+  fallback map, and it is not asked about again
+  (<code>~/.config/sndstation/setup.json</code>, <code>pads_skipped</code>). Controls maps it
+  any time later.</li>
+</ul>
+<p>A pad already in the database is never asked about.</p>
 <h2 id="about">About</h2>
 <p><strong>About</strong> says what the unit is and what it runs: the platform's version,
 the board and which physical unit it is (the SOC ID that <code>audio.json</code> is
 keyed on), the kernel, CPU, memory, uptime, SDL, the display, the input
-device, and the audio settings every app starts from. It is the same list an
-app's own ABOUT page can show, from the SDK's <code>sysfacts::about()</code>.
-Read-only; B leaves.</p>
+device, and the audio settings every app starts from. The rows are the
+launcher's own (<code>launcher/lib/aboutfacts.*</code>); an app's own ABOUT page reads
+the board, the SoC, the unit's id and the battery from the SDK's
+<code>&lt;sndstation/sysinfo.h&gt;</code>. Read-only.</p>
 <h3 id="noizg8">NOIZG8</h3>
 <p>START pressed three times on About opens a game. sndy flies out over a city
 at night to meet the noise coming in, and everything in it is music: his
@@ -568,11 +614,11 @@ it: DRY.</p>
 <tbody>
 <tr>
 <td>D-pad, left stick</td>
-<td>fly</td>
+<td>flies</td>
 </tr>
 <tr>
 <td>A or Y, held</td>
-<td>fire</td>
+<td>fires</td>
 </tr>
 <tr>
 <td>B or X</td>
@@ -580,15 +626,15 @@ it: DRY.</p>
 </tr>
 <tr>
 <td>L1 or R1, held</td>
-<td>fly slow, and show the one pixel that can be hit</td>
+<td>flies slow, and shows the one pixel that can be hit</td>
 </tr>
 <tr>
-<td>Start</td>
-<td>pause; B there goes back to the launcher</td>
+<td>START</td>
+<td>pauses; B there goes back to the launcher</td>
 </tr>
 <tr>
 <td>Volume keys</td>
-<td>the sound card's own playback levels, for the card the game plays to: a step a press, repeating while held, each step moving the first of Master, PCM, Line Out, Headphone, Speaker and DAC with room to go that way; the band's own level where the card has none</td>
+<td>the system volume of the output the game plays on, a step a press, repeating while held; the band's own level where no sound device is open</td>
 </tr>
 </tbody>
 </table></div>
@@ -602,21 +648,75 @@ starts, so the app finds the card free.</p>
 <p>After a minute with no button pressed on the launcher's pages, the game's
 city goes by with no one in it (<code>launcher/saver.*</code>), drawing thirty frames a
 second. Any button brings the launcher back and does nothing else. It does
-not start over Controls, Audio, MIDI, Network or the game, nor while a
-message box is up, and a message box arriving puts it away. While it is up
+not start over Audio, MIDI, Controls, Display, Bluetooth, Network, Power,
+Storage, Software Updates, a plugin's license, a plugin playing, the game
+or the no-gamepad screen, nor while a
+message box or the power menu is up, and a message box arriving puts it away. While it is up
 the launcher's sound stream is let go of, faded out and closed, so nothing
 holds the card; it is opened again, faded in, when the screensaver ends.
 Sleep does the same.</p>
-<h2 id="network-wi-fi-bluetooth-usb-networking-and-ssh">Network: Wi-Fi, Bluetooth, USB networking and SSH</h2>
-<p><strong>Network</strong>, a row on the SETTINGS page after MIDI, puts
-the unit on Wi-Fi, pairs Bluetooth devices, lets a computer reach it over a
-USB cable, and lets it be logged in to over SSH, without taking the card
-out to edit files on it. A opens it; B goes back a screen, and from its
-menu back to SETTINGS. The row's note says how things stand: the network
-and address it is on, a connected Bluetooth device, USB networking's
+<h2 id="bluetooth">Bluetooth</h2>
+<p><strong>Bluetooth</strong>, a row on the SETTINGS page after Display, pairs the
+gamepads and MIDI controllers the unit plays with (<code>launcher/settings.h</code>;
+its actions go to sndstationd's <code>bluetooth</code> task). It was a page under
+Network until sndstation#403: what it pairs is as often a gamepad or a
+keyboard to play as anything of the network's. A opens it; B goes back a
+screen, and from the page back to SETTINGS. The row's note says how it
+stands: the connected devices by name, <strong>Off</strong>, <strong>On · nothing paired yet</strong>
+or <strong>On · 2 paired</strong>, or, in the warning color, <strong>No Bluetooth device
+present</strong> or what is wrong.</p>
+<p>The page says whether Bluetooth is on, lists the paired devices (each
+connected or paired, and gamepad or MIDI where it is one) and has four
+rows, each list opening its own screen:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>row</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gamepads</td>
+<td>what a scan finds that BlueZ calls a game controller: pair one to play with</td>
+</tr>
+<tr>
+<td>All devices</td>
+<td>everything a scan finds, paired ones too: find, pair, connect, forget</td>
+</tr>
+<tr>
+<td>MIDI controllers</td>
+<td>the same list from an LE scan for BLE-MIDI gear alone. <a href="#midi">SETTINGS → MIDI → MIDI controllers</a> opens this very screen, since that is where someone looking for a keyboard looks first; from there B goes back to the MIDI page, and where Bluetooth is off or absent the Bluetooth page opens instead and says so</td>
+</tr>
+<tr>
+<td>Turn Bluetooth off, or on</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>A list opens at once and fills as its scan finds devices, the seconds left
+in the bar: name, address, gamepad or MIDI, paired, and <strong>connected</strong> at
+the right. A connects (pairing first) or disconnects, X scans again, Y
+forgets a paired one (after a card), B goes back. Nothing waits behind a
+card: the page says what it asked ("Connecting to …"), then what came of
+it, and a scan waits while something plays. An empty list says what to
+try: a gamepad goes into pairing mode, and one not listed may still be
+under All devices; a MIDI controller paired with a phone or a Mac
+reconnects there, so Bluetooth goes off there first.</p>
+<p>Pairing is done with no PIN (BlueZ's NoInputNoOutput agent): a pad cannot
+type one back, and the devices a music unit pairs with (headphones, MIDI
+keyboards and controllers) do not ask for one. A paired device is trusted,
+so it reconnects on its own. A device that wants a PIN, or one not in
+pairing mode, fails to pair and the page says so.</p>
+<h2 id="network-wi-fi-usb-networking-and-ssh">Network: Wi-Fi, USB networking and SSH</h2>
+<p><strong>Network</strong>, a row on the SETTINGS page after Bluetooth, puts the unit on
+Wi-Fi, lets a computer reach it over a USB cable, and lets it be logged in
+to over SSH, without taking the card out to edit files on it. A opens it;
+B goes back a screen, and from its menu back to SETTINGS. The row's note
+says how things stand: the network and address it is on, USB networking's
 address, or, while SSH is on, <strong>SSH is ON</strong> and the command to connect
 with, in the warning color.</p>
-<p>Network opens on a menu of five, each with how it stands under its name,
+<p>Network opens on a menu of four, each with how it stands under its name,
 each opening its own page:</p>
 <div class="table"><table>
 <thead>
@@ -632,7 +732,7 @@ each opening its own page:</p>
 </tr>
 <tr>
 <td>Wi-Fi</td>
-<td>connected or not, the network, its IPv4 address. Choose a network, forget the one joined, Wi-Fi off or on</td>
+<td>connected or not, the network, its IPv4 address. Its rows choose a network, forget the one joined, and turn Wi-Fi off or on</td>
 </tr>
 <tr>
 <td>· networks</td>
@@ -640,27 +740,15 @@ each opening its own page:</p>
 </tr>
 <tr>
 <td>· passphrase</td>
-<td>the <a href="#the-on-screen-keyboard">on-screen keyboard</a>, masked: D-pad moves, A types, B deletes (B on an empty field goes back), X shift, Y space, SELECT shows or hides it, START joins. It is checked as you type: 8 to 63 characters, or 64 hex digits</td>
-</tr>
-<tr>
-<td>Bluetooth</td>
-<td>on or off, and the paired devices, connected or not. Devices (while it is on), Bluetooth off or on</td>
-</tr>
-<tr>
-<td>· devices</td>
-<td>what a scan of a few seconds finds, paired ones too: name, address, paired, connected. A connects (pairing first) or disconnects, X scans again, Y forgets a paired one (after a card), B goes back</td>
-</tr>
-<tr>
-<td>· MIDI controllers</td>
-<td>the same list from an LE scan for BLE-MIDI gear alone, with the same buttons. <a href="#midi">Settings → MIDI → MIDI controllers</a> opens this very screen, since that is where someone looking for a keyboard looks first; from there B goes back to the MIDI page, and where Bluetooth is off or absent the Bluetooth page opens instead and says so</td>
+<td>the <a href="#the-on-screen-keyboard">on-screen keyboard</a>, masked: D-pad moves, A types, B deletes (B on an empty field goes back), X or L3 (the left stick pushed in) shifts, Y types a space, SELECT shows or hides it, START joins. It is checked as you type: 8 to 63 characters, or 64 hex digits</td>
 </tr>
 <tr>
 <td>USB networking</td>
-<td>the mode and the unit's address on it, and how to log in over it. Connected to my PC, Connected to a hub, As a host (each where the port can do it), off while one is on, and Remember network settings</td>
+<td>the mode and the unit's address on it, and how to log in over it. <strong>Connected to my PC</strong>, <strong>Connected to a hub</strong>, <strong>As a host</strong> (each where the port can do it), off while one is on, and <strong>Remember network settings</strong></td>
 </tr>
 <tr>
 <td>SSH</td>
-<td>on or off, <code>ssh sst@192.168.1.23</code> while it is on, and who could then log in. Make host keys, turn SSH on or off</td>
+<td>on or off, <code>ssh sndy@192.168.1.23</code> while it is on, and who could then log in. Its rows make host keys and turn SSH on or off</td>
 </tr>
 </tbody>
 </table></div>
@@ -672,6 +760,30 @@ SDIO bus (or a USB Bluetooth interface) with no driver bound, or no
 hardware at all. On these kernels a radio with no driver or no firmware is
 more common than no radio. A unit with no built-in Wi-Fi joins through a
 USB Wi-Fi adapter the same way: NetworkManager drives either.</p>
+<p><strong>Which USB Wi-Fi adapters work</strong> depends on the drivers in the image's
+kernel. The RG28XX has no built-in Wi-Fi, so it needs one. The images
+carry Realtek USB dongle drivers, with their firmware from Debian's
+<code>firmware-realtek</code>, from the dates below:</p>
+<ul>
+<li>802.11n dongles (<code>CONFIG_RTL8XXXU</code>): the RTL8188EU (EUS) of the Edimax
+  EW-7811Un V2, the 8188CU, the 8192CU, and the 8192EU. The H700, RK3326,
+  and RK3566 kernels have them since November 20, 2026
+  (sndstation/distribution 62177fd). Every kernel has them since
+  November 25, 2026 (d3dce86), so the current H700 image, the one for both
+  DDR3 and DDR4, has them.</li>
+<li>802.11ac dongles (rtw88: the 8811AU and 8821AU, 8812AU, 8821CU, 8822BU,
+  8822CU, and 8723DU), on every kernel since December 12, 2026
+  (distribution 9a4c665). An image built before that date does not have
+  them.</li>
+</ul>
+<p>No list yet says which adapters someone has tried on a unit, and which
+work (TODO(#343)). To check an adapter, plug it in and, from the shell:</p>
+<pre><code class="language-sh">lsusb             # the adapter is listed, with its USB ID (0bda:8179, say)
+ip link           # a new wlx... or wlan1 interface: a driver took it
+dmesg | tail -20  # the driver, or the firmware it could not load
+</code></pre>
+<p>If <code>lsusb</code> lists it and no new interface appears, the kernel has no
+driver for it. The <strong>Interfaces</strong> page lists it once it has one.</p>
 <p>Joining takes up to 45 seconds; a card says so, and the buttons wait. A
 saved network or an open one is joined without asking. A passphrase the
 network turns down is not kept: the keyboard comes back with it still
@@ -688,12 +800,14 @@ on an RG35XX SP). Off is kept across restarts in the helper's
 <code>/etc/tmpfiles.d/sndstation-rtw88.conf</code> (where it is built in, as on the
 SP's kernel, so modprobe.d never applies); on removes them. A driver without
 the switch is said so on the row.</p>
-<h3 id="bluetooth">Bluetooth</h3>
-<p>Pairing is done with no PIN (BlueZ's NoInputNoOutput agent): a pad cannot
-type one back, and the devices a music unit pairs with (headphones, MIDI
-keyboards and controllers) do not ask for one. A paired device is trusted,
-so it reconnects on its own. A device that wants a PIN, or one not in
-pairing mode, fails to pair and the page says so.</p>
+<p>Until someone changes it here, power saving is whatever the image sets;
+the sndstation package writes nothing. The images turn it off themselves
+since sndstation/distribution#75 (merged December 4, 2026): NetworkManager's
+<code>wifi.powersave = 2</code> for every connection, and rtw88's deep power save off
+at boot. Images from 0.21 on have power saving off; whether the 0.20.1
+images do is not known. On an older
+image power saving can be on, and it drops SSH and long installs over
+Wi-Fi: if they drop, turn <strong>Power saving</strong> off.</p>
 <h3 id="usb-networking">USB networking</h3>
 <p>A network over a USB cable, with no Wi-Fi, in one of three modes. Picking
 one turns off whichever was on first.</p>
@@ -703,9 +817,10 @@ one turns off whichever was on first.</p>
   macOS and Linux drive with no extra driver; CDC ECM, which Windows cannot,
   on a kernel without NCM), and the unit takes <code>10.55.0.1/24</code> on it. With
   <code>dnsmasq</code> in the image, NetworkManager hands the computer an address too;
-  without it, give the computer <code>10.55.0.2/24</code> by hand. Then
-  <code>ssh sst@10.55.0.1</code> reaches the unit, once SSH is on. The usual choice, so
-  it is listed first.</li>
+  without it, the computer needs <code>10.55.0.2/24</code> set by hand. Then
+  <code>ssh sndy@10.55.0.1</code> reaches the unit, once SSH is on; change the
+  image's password, <code>4</code>, first (below). The usual choice, so it is listed
+  first.</li>
 <li><strong>Connected to a hub.</strong> The same USB Ethernet device, but the unit asks
   for an address rather than giving one, and keeps asking until a unit in
   host mode answers. Plugged into that unit, or into a hub on it, it gets a
@@ -720,7 +835,9 @@ one turns off whichever was on first.</p>
 </ul>
 <p>No mode hands out a route or DNS: a computer or another unit reaches this
 one, but its own traffic never goes through it (a wired route outranks
-Wi-Fi, so one would take over a laptop's internet).</p>
+Wi-Fi, so one would take over a laptop's internet). A unit with no Wi-Fi
+can still reach the internet through the computer, set up by hand:
+<a href="usb-networking.html#internet-through-the-computer">usb-networking.md</a>.</p>
 <p>The device modes need a port with a device mode (a UDC under
 <code>/sys/class/udc</code>, or a USB role switch under <code>/sys/class/usb_role</code> that can
 make one) and the kernel's <code>libcomposite</code>. Host mode needs a host port of
@@ -744,17 +861,25 @@ here. The page refuses to turn it on, and says what to do instead, when:</p>
 <ul>
 <li>the unit has <strong>no host keys</strong> yet. Release images make them on first
   boot; if they are missing, <strong>Make SSH host keys</strong> runs <code>ssh-keygen -A</code>.</li>
-<li>sshd takes passwords and the user's is <strong>empty</strong>, or <strong>still the image's
-  default</strong> (<code>sst</code>, which is public, or the user's own name). Exit to shell
-  and run <code>passwd</code>, then turn SSH on. A key in <code>~/.ssh/authorized_keys</code> does
-  not make the default password safe while sshd still takes passwords; with
+<li>sshd takes passwords and the user's is <strong>empty</strong>, or <strong>a known default</strong>:
+  <code>sst</code>, or the user's own name. You can exit to the shell, run <code>passwd</code>,
+  and then turn SSH on. A key in <code>~/.ssh/authorized_keys</code> does not make a
+  default password safe while sshd still takes passwords; with
   <code>PasswordAuthentication no</code>, the key is the only way in, and that is
   allowed.</li>
 </ul>
 <p>The page never sets a password, never adds a key and never turns SSH on by
-itself. Note that the sndstation <strong>release images</strong> come with
-<code>openssh-server</code> enabled by Debian's package and the login <code>sst</code> / <code>sst</code>;
-the page shows that as <strong>SSH is ON</strong>, and turning it off here disables it.</p>
+itself. The sndstation <strong>release images</strong> come with <code>openssh-server</code>
+enabled by Debian's package and the login <strong><code>sndy</code></strong>, password <strong><code>4</code></strong>; the
+page shows that as <strong>SSH is ON</strong>, and turning it off here disables it.
+<code>sudo</code> asks for the same password. It is public, so change it first: <strong>Exit to
+shell</strong> (or log in over SSH), run <code>passwd</code>, type <code>4</code>, then the new password
+twice. <code>sudo</code> takes the new one from then on.</p>
+<p><strong>The page does not refuse <code>4</code> yet.</strong> Its list of known defaults predates
+the current images and has only <code>sst</code> on it (#342). On a new card SSH is
+on with the public password still set, and the page turns it back on with
+that password too. Until #342 lands, changing the password with <code>passwd</code> is
+up to you.</p>
 <h3 id="how-it-works">How it works</h3>
 <p>The launcher never runs as root. It runs one helper,
 <code>/usr/lib/sndstation/sndstation-netctl</code>
@@ -795,7 +920,7 @@ image already has:</p>
   for firmware that failed to load, and <code>/sys/bus/sdio</code> and
   <code>/sys/bus/usb</code> for hardware with no driver bound.</li>
 </ul>
-<p><strong>Needs the image.</strong> The release images have NetworkManager and OpenSSH,
+<p><strong>Note:</strong> The release images have NetworkManager and OpenSSH,
 but not yet BlueZ (<code>bluez</code>) or a USB gadget set up, and <code>dnsmasq-base</code> is
 needed for USB networking to hand out an address. Until the distribution
 adds them, Bluetooth says it is not installed and USB networking says what
@@ -819,7 +944,7 @@ wifi-status</code>. Without the helper, on a desktop say, the page says so; with
 <code>--fake-net</code> it runs on an in-memory unit with five networks around it
 (<code>correct horse</code> joins any of them), Bluetooth off with three devices
 nearby, and a USB port that can do USB networking, for development and
-<code>--shots</code> (18–41, with the no-device and no-driver pages).</p>
+<code>sndstation-shots</code> (18–41, with the no-device and no-driver pages).</p>
 <h2 id="storage-sd-cards-usb-drives-and-files">Storage: SD cards, USB drives and files</h2>
 <p>SETTINGS → Storage lists Home and every SD card and USB drive in the unit
 that is not the one the system runs from: its name (its label, or "SD
@@ -858,6 +983,12 @@ others keep their own. A card the image mounts by itself (ArkOS puts a
 second card at <code>/roms2</code>) is listed where it is, and the file browser offers
 it as a place. A file system it cannot mount (HFS+, say) is listed, and
 says so.</p>
+<p><strong>A second SD card is for samples, songs, and other data.</strong> Apps, plugins,
+and everything else installed through apt or SHOP go on the system's card
+only. apt installs onto the system, and the launcher would go on listing an
+app on a card that is no longer in the unit. <strong>A second card is not mounted
+at boot</strong>: a restart unmounts a card mounted here, and <strong>Y</strong> or <strong>A</strong> mounts
+it again after each one. Mounting it at boot is a feature request (#379).</p>
 <h3 id="how-it-works-1">How it works</h3>
 <p>The listing is
 <code>/usr/lib/sndstation/sndstation-storage list</code>
@@ -872,15 +1003,20 @@ lines (<code>storage 1</code>, then <code>vol</code> records, a <code>grow</code
 card, and <code>key=value</code>), so it can be tried
 from a shell: <code>/usr/lib/sndstation/sndstation-storage list</code>. With
 <code>--fake-storage</code> the page runs on a made-up SD card, a USB stick and a disk
-it cannot read, for development and <code>--shots</code> (21–21g).</p>
-<h2 id="software-packages">Software packages</h2>
-<p>SETTINGS → Software packages is everything the unit installs, through apt.
-Opening it asks every source first, and the page stays grey until it has
-compared what each has with what is installed; X asks again. Offline (as
-NETWORK knows it), it asks nothing, shows what is installed, and removes;
-nothing says <em>up to date</em> until every source has answered a check.
-Leaving it after anything was installed, removed or upgraded walks the
-CLAP plugin folders, as at start, and reads APPS again. <strong>Updates</strong>,
+it cannot read, for development and <code>sndstation-shots</code> (21–21g).</p>
+<h2 id="software-updates-and-shop">Software Updates and SHOP</h2>
+<p>SETTINGS → Software Updates is everything the unit installs, through apt,
+but the vendors' packages, which are SHOP's, the launcher's page between
+CLAP and SETTINGS. Both show the last look at every source at once, kept
+from one start to the next. What each source has is read again from the
+unit's own lists (no network, a second or two) when they, its packages or
+its sources changed since; every source is asked again only on X, or on a
+unit that has never looked, and the page is gray while it asks; SHOP's
+first load is a spinner until every source has answered. Offline
+(as NETWORK knows it), it asks nothing, shows what is installed, and
+removes; nothing says <em>up to date</em> until every source has answered a
+check. Leaving it after anything was installed, removed or upgraded walks
+the CLAP plugin folders, as at start, and reads APPS again. <strong>Updates</strong>,
 whose row names the sources its updates come from, installs the unit's updates: <code>apt-get update</code>, then what <code>apt
 upgrade</code> does, with every update listed by where it comes from (Security,
 each supplemental source, the base system, Kept back), its versions, size
@@ -890,29 +1026,42 @@ not charging; nothing is ever installed unasked. A background check, at
 most daily, lets the row say how many there are. <strong>sndstation</strong> lists the
 sndstation source's apps, plugins, sounds and skins to get, update (A) or
 remove (Y), its row saying how many are installed, how many more are
-available, and whether any has an update; <strong>Vendors</strong>, one row that opens
-the list of every instrument maker the unit has, however many there are,
-with their demos and free
-products, any of them removed from the unit with Y and added back with A, where START gets every one not installed yet, after one card,
-and a vendor that did not answer is in red; <strong>Install a .deb file</strong> shows a full
+available, and whether any has an update; <strong>Install a .deb file</strong> shows a full
 version's <code>.deb</code>, from a card or a stick, and installs it (a <code>.deb</code> opened
-in Storage's files comes here too). All of it is in
-<a href="updates.html"><code>updates.md</code></a>. With <code>--fake-updates</code> the page runs on made-up
-updates and packages (<code>--shots</code> 21h–21u, 21o0 the page while it asks, 21o1 and 21o2 offline, 21o3 before NETWORK has read the unit's status, 21o4 the vendors' list, 21o5 and 21o6 the page and that list with thirty vendors more).</p>
+in Storage's files comes here too).</p>
+<p><strong>SHOP</strong> is a card for every instrument maker the unit has, however many
+there are, keyed as APPS is: coming to it, the highlight is off the cards,
+Left / Right page and X asks every source again; Down puts it on them. A
+opens a vendor's page, with its demos and free products, where START gets
+that vendor's updates, or, when it has none, every one of its products not
+installed yet, after one card. Y removes a vendor from the unit, and A adds
+it back. <strong>START on SHOP itself updates every vendor</strong>, not
+only the highlighted one, after one card; to update one
+vendor alone, open its page with A and press START there. A vendor that did
+not answer is in red. All
+of it is in <a href="software-packages.html"><code>software-packages.md</code></a>. With <code>--fake-updates</code> the page and
+SHOP run on made-up updates and packages (<code>sndstation-shots</code> 21h–21u, 21o0
+the page while it asks, 21o0b SHOP while it asks, 21o0c SHOP's first
+load, 21o1 and 21o2 offline,
+21o3 before NETWORK has read the unit's status, 21o4 SHOP as it is come to,
+21o4b the highlight on its cards, 21o5 and 21o6 SHOP with thirty vendors
+more).</p>
 <h2 id="display">Display</h2>
-<p>SETTINGS → Display has two rows, chosen with UP and DOWN: the screen's
-brightness, and the launcher's skin. Both show at once and are saved when
-B goes back.</p>
+<p>SETTINGS → Display has up to four rows, chosen with UP and DOWN: the
+screen's brightness, the launcher's skin, <strong>Rotation</strong> (Auto, 0, 90, 180 or
+270 degrees) and, on a unit with more than one screen, <strong>Screen</strong>. Brightness
+and skin show at once. Rotation and Screen count from the next program
+started (the launcher, when it next starts). All are saved when B goes back.</p>
 <h3 id="brightness">Brightness</h3>
 <p>LEFT and RIGHT take the brightness down and up 5% at a time, held to keep going, and it shows at once. B goes
 back, and the level is saved in the platform's <code>system.json</code> (its user
-copy, <code>"display": {"brightness"}</code>) and set again whenever an sndstation
-program opens its window (the SDK's <code>Window</code> does it), so every app has
-it, started from the launcher or on its own, booted into or not. Apps have nothing to do with it:
-it is the unit's setting.</p>
+copy, <code>"display": {"brightness"}</code>) and set again when the launcher starts.
+An app has nothing to do with it: it is the unit's setting, and the
+backlight stays as the launcher left it. An app started without the launcher
+no longer sets the saved level.</p>
 <p>It drives the kernel's backlight, <code>/sys/class/backlight/&lt;name&gt;</code> (the one
 system.json's <code>display.backlight</code> names, else the kernel's preferred one),
-through <code>sndstation/display.h</code>. The level is as the eye sees it: the duty is
+through the launcher's <code>launcher/lib/display.h</code>. The level is as the eye sees it: the duty is
 <code>level ^ brightness_gamma</code> (2.2) over <code>brightness_floor</code> (5% of the
 maximum), so equal steps look equal and the lowest one still lights the
 screen. No root: the package's udev rule
@@ -958,8 +1107,8 @@ skin sets colors only: fonts and sizes would need the window opened again.
 An id that names no skin leaves the SDK's look on and says so.</p>
 <p>An app wears the skin only if it asks: <code>"skin": "system"</code> in its manifest
 (above), or in its own style block.</p>
-<p><code>--skin ID</code> runs the launcher in a skin for once, without saving it. With
-<code>--shots</code>, every screen is drawn in it. The shots always include each skin
+<p><code>--skin ID</code> runs the launcher in a skin for once, without saving it.
+<code>sndstation-shots DIR --skin ID</code> draws every screen in it. The shots always include each skin
 on APPS and SETTINGS (22e on) and the Skin row (22d).</p>
 <h2 id="the-on-screen-keyboard">The on-screen keyboard</h2>
 <p>Text typed with the pad, for the Wi-Fi passphrase and anything else that
@@ -967,7 +1116,8 @@ needs it. It is in the library (<code>sndstation/keyboard.h</code>, <code>Keyboa
 app can use it too. Four rows of ten keys, then five wide ones: case, <code>#+=</code>
 (symbols), SPACE, DEL and an OK key the page names (JOIN on Wi-Fi). The
 d-pad moves and wraps on every edge, A types the key under the cursor, B
-deletes (and on an empty field goes back), X is shift, Y a space, START is
+deletes (and on an empty field goes back), and X is shift. L3, the left stick
+pushed in, is shift too, for the thumb on the d-pad's side. Y is a space, START is
 OK from anywhere, and SELECT shows or hides a masked field. A masked
 keyboard overwrites its text before letting it go. The <code>Name</code> layout, for a
 short label, has capitals, digits and <code>- + / .</code> only.</p>
@@ -1005,7 +1155,7 @@ and Audio are out of the way:</p>
    screen counts them off meanwhile. One that crashes or hangs costs a child
    process and a line in the cache, never the launcher. Indexing preset files
    is what can take long, so the first half second of it is timed: when
-   the rate says the rest will take two seconds or more, a second bar
+   the rate puts the rest at two seconds or more, a second bar
    counts the files, and B (South) stops the indexing. A quick library, and
    presets inside the plugin (one call, nothing to show between), show
    nothing. Stopped, the presets found so far are kept, the plugin is
@@ -1013,7 +1163,7 @@ and Audio are out of the way:</p>
    library of thousands of files takes as long as it needs; only one file
    that takes over 10 s stops it, and its presets are then left out.</li>
 <li>If anything is new, or gone, a message box says so: each new plugin with
-   its rating out of 100, or that it crashes, hangs or will not load and is
+   its rating out of 100, or that it crashes, hangs or does not load and is
    not listed. A file of many plugins is one line: how many it holds, how
    many play, and their ratings (<code>effects-pack: 12 plugins, 11 play,
    71-100/100</code>); the log has each one. A plugin whose presets were stopped
@@ -1023,18 +1173,19 @@ and Audio are out of the way:</p>
 <p>The same goes to the log (<code>plugins: …</code>). Twenty packaged files, 195
 plugins in all, take about fourteen seconds the first time on a desktop and
 nothing after that.</p>
-<p>The PLUGINS page lists every plugin the cache says plays. A on one shows
-it close up: its check and rating out of 100, which of the strict checks it
-missed, and when it was checked. There, <strong>A plays it</strong> (below), X (North)
-checks it again, Y (West) is its license's (REGISTER or SHOW LICENCE, when
-it has one), and B goes back to the list. The same buttons mean the same
-everywhere in the launcher: A does the thing, B goes back, X rescans or
-checks again, Y is the item's own second thing, START is A.</p>
-<p>X (North) on the list walks the folders again in the same way, for a
-plugin installed while the launcher was up; a walk that finds nothing new
-shows nothing. It also asks every plugin that says what its license is
-what it says now (below), since a license installed or removed does not
-change the plugin's file; one that changed is in the message. With <code>--no-plugin-scan</code> it only reads the cache again.</p>
+<p>The CLAP page lists every plugin the cache says plays. <strong>A plays it</strong>
+(below), and X (North) shows it close up: its check and rating out of 100,
+which of the strict checks it missed, and when it was checked. Its footer
+has three keys: A (test) plays it on the test bench (below), SEL (rescan)
+checks it again when SELECT is let go, and B (back) goes back to the list.
+X checks it again too, and Y (West) is its license's (REGISTER or SHOW
+LICENCE, when it has one). The same buttons
+mean the same everywhere in the launcher: A does the thing, B goes back, X
+rescans, checks again or opens an info card, Y is the item's own second
+thing, START is A.</p>
+<p>Software Updates installing or removing anything walks the folders again
+in the same way, once the page is left, for a plugin a package brought or
+took; a walk that finds nothing new shows nothing.</p>
 <p>A plugin that says what its license is (the license extension,
 <span><code>clap.md</code></span>) has a tag on the list: FREE, FOSS, DEMO,
 EXPIRED or REGISTERED, with DEMO and EXPIRED the ones that stand out. Its
@@ -1064,31 +1215,95 @@ registered. A plugin that says nothing has no tag and no license rows.</p>
   with CANCEL under the cursor. Up and Down scroll; A or B close it.</li>
 </ul>
 <h3 id="playing-a-plugin">Playing a plugin</h3>
-<p>A on a plugin's close up plays it in the launcher itself: no app is
+<p>A on a plugin, or on its close up, plays it in the launcher itself: no app is
 started, nothing is unloaded, and B or the plugin's own quit brings back
-the list. The host is the platform's (<code>ClapPlayer</code>, <code>clapplayer.h</code>), and it
+the page it was played from. The host is the platform's (<code>ClapPlayer</code>, <code>clapplayer.h</code>), and it
 plays into the launcher's sound stream, a source on its mixer, with the
 launcher's MIDI (every input the unit listens to) pointed at it: it opens no
-device of its own (<a href="audio-stack.html">audio-stack.md</a>). A plugin built for the
+device of its own (<a href="../developers/platform/audio-stack.html">audio-stack.md</a>). A plugin built for the
 hardware gets <code>clap.embedded-hardware</code> (<span><code>embedded-hardware.md</code></span>).</p>
 <ul>
 <li><strong>A plugin built for the hardware</strong> (it has the extension's plugin side
   and asked for its event space) does its whole thing: the panel is its
-  screen, its canvas scaled by a whole number and centered when it asks for
-  a smaller one, and every control is its own but MENU and the volume
-  keys, which stay the unit's. MENU opens the power menu with <strong>Close
-  <em>its name</em></strong> on top; the plugin's <code>request_quit()</code> closes it too. Sleep
-  tells it (<code>suspend()</code>, then <code>resume()</code> and a RESET).</li>
-<li><strong>Any other plugin</strong> gets a test bench: the card, rate and period it
-  plays at, its work as a share of each block (the worst in the last
-  second), dropouts, the level of each side, MIDI in, the notes held, and
-  a chord: A plays it while held, LEFT and RIGHT move its root a semitone,
-  UP and DOWN an octave, Y changes its kind (major, minor, seventh, sus4).
-  B leaves.</li>
+  screen, drawn at the panel's own size, and every control is its own but
+  MENU and the volume keys, which stay the unit's. MENU opens the power menu
+  with <strong>Back to sndstation</strong> (and its remote controls and presets, below);
+  the plugin's <code>request_quit()</code> closes it too. Sleep, restart, shut down,
+  and exit are on the launcher's menu once the plugin is closed.</li>
+<li><strong>Any other plugin</strong> has no screen on the unit, so it opens on its remote
+  controls (below), or, with none, on its presets (below), or, with neither,
+  on its name and vendor. B on that page leaves it.</li>
+<li><strong>From the close up</strong>, A plays any plugin on the test bench instead, a
+  window over the close up: the card, rate and period it plays at, its work
+  as a share of each block (the worst in the last second), dropouts, the
+  level of each side, MIDI in, the notes held, and a chord: A plays it while
+  held, LEFT and RIGHT move its root a semitone, UP and DOWN an octave, Y
+  changes its kind (major, minor, seventh, sus4). Its screen, remote
+  controls and presets are not opened, and MENU has only <strong>Back to
+  sndstation</strong>. B leaves, back to the close up.</li>
 </ul>
 <p>Its state (<code>clap.state</code>) is saved when it closes, however it closes (the
 power menu's restart, shut down and exit included), and loaded the next
 time it plays: <code>~/.local/share/sndstation/plugins/ID.state</code>.</p>
+<p><strong>Its presets.</strong> A plugin with presets has one more row in the power menu,
+above <strong>Back to sndstation</strong>:</p>
+<ul>
+<li><strong>Preset Manager</strong> opens its presets in two columns, from the cache the
+  plugin check wrote (<code>~/.config/sndstation/presets/ID.preset-cache.json</code>,
+  <span><code>clap.md</code></span>). The groups are on the left: each preset's category,
+  or else the first folder of its path, with <strong>All</strong> first and <strong>Other</strong>
+  (presets with neither) last. A preset in two categories is under both.
+  The chosen group's presets are on the right, the loaded one marked. The
+  D-pad, or either stick pushed, moves: UP and DOWN in a column, repeating
+  while held, and LEFT and RIGHT from one column to the other. A on a
+  group goes to its first preset. A on a preset loads
+  it (<code>clap.preset-load</code>) and the page stays, so the next can be tried at
+  once; MIDI keeps playing the plugin meanwhile. SELECT indexes the plugin's
+  presets again when it is let go (SELECT and START together are MENU), with
+  its progress on the page; B stops it, and the presets stay as they were.
+  B goes back to where the page was opened from: the plugin's screen or its
+  remote controls, or, on a plugin that opened on its presets, out of the
+  plugin.</li>
+</ul>
+<p><strong>Its remote controls.</strong> A plugin with remote-control pages
+(<code>clap.remote-controls</code>) and a screen has <strong>Remote Controls</strong> first in the
+power menu, and <strong>Plugin UI</strong> there instead while the page is up, which goes
+back to the plugin's screen. The page shows
+the plugin's pages one at a time, up to eight controls in two rows of four,
+each with its name at the top. A parameter of two to four positions is a
+switch, every position named in a column and the one taken lit; of five to
+thirty-six, a menu, the position taken in a box; any other is a knob, with
+its value as the plugin writes it at the bottom. A slot the plugin leaves
+empty shows nothing. The section and page name are at the top, between the
+keys for <strong>L1</strong> and <strong>R1</strong>, which light while held, with a dot for each page
+and the one showing lit.</p>
+<ul>
+<li><strong>The D-pad</strong> selects a control, passing over empty slots; <strong>L1</strong> and
+  <strong>R1</strong> go to the page before and after, from the last round to the first,
+  keeping the control's place, or the nearest control to it.</li>
+<li><strong>A</strong> pressed steps a switch to its next position, the last back to the
+  first. On a menu, it opens every position over the page, in columns of up
+  to eight (four columns of nine, past thirty-two); the D-pad, or either
+  stick pushed, moves through them, <strong>A</strong> sets the one chosen, and <strong>B</strong>
+  leaves the menu as it was.</li>
+<li><strong>A held</strong> frames the control. LEFT and RIGHT move a knob a little (2% of
+  its range, or one step), UP and DOWN more (10%, or a tenth of its steps),
+  and holding a direction repeats. On a switch, UP and LEFT take the
+  position above, DOWN and RIGHT the one below.</li>
+<li><strong>Either stick</strong> turns a knob: circle it clockwise to raise it. Pushed to
+  the rim, a whole turn moves half the range; just past center, a quarter of
+  that, for fine moves. A stepped knob moves a step per 30 degrees at the
+  rim. On a switch, a stick pushed up takes the position above, and pushed
+  down, the one below. A menu is left to A.</li>
+<li><strong>B</strong> closes the page (not while A is held); on a plugin that opened on
+  it, B leaves the plugin. MIDI keeps playing the plugin.</li>
+</ul>
+<p>The page opens where it was last left while the plugin plays, else on the
+page the plugin suggests. A plugin that suggests a page while it is open
+moves it there.</p>
+<p>The first start after an update writes the caches of every plugin with
+presets; after that, a plugin's cache is written when the plugin is first
+checked, and again whenever it is missing.</p>
 <p><strong>It runs in the launcher's process</strong>, so a plugin can take the launcher
 down with it. A crash ends the launcher, and the session starts it again
 on its main page (<code>sndstation-session</code>). A hang ends nothing, so a
@@ -1097,34 +1312,117 @@ watchdog does: the main thread not back for 8 seconds, or the plugin's
 Before loading, <code>~/.local/state/sndstation/plugin-running</code> says which
 plugin it is, and a clean close removes it. A launcher that finds it says
 in the footer that the plugin stopped the last one, records when
-(<code>plugins-stopped</code>, beside it), shows that on its close up (LAST PLAYED),
-and plays it again only on a second A. A plugin that did not pass its
-check asks the same.</p>
+(<code>plugins-stopped</code>, beside it), and shows that on its close up (LAST
+PLAYED). The next A on the plugin says so once more and removes the
+record; a second A plays it, and so does every A after, until it stops
+the launcher again. A plugin that did not pass its check asks for a
+second A every time.</p>
+<h2 id="power">Power</h2>
+<p>SETTINGS → <strong>Power</strong> sets what the lid and the power key do, the CPU level,
+when the unit sleeps by itself, and what happens when the battery runs
+down (<code>launcher/powerpage.h</code>). UP and DOWN choose a row, LEFT and RIGHT
+change it, and B goes back and saves what changed.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Row</th>
+<th>choices (the first ships)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lid closed</td>
+<td>Sleep, Keep playing (awake while something plays, asleep otherwise), Nothing</td>
+</tr>
+<tr>
+<td>Power key</td>
+<td>Power menu, Sleep, Nothing</td>
+</tr>
+<tr>
+<td>Power key in the shell</td>
+<td>Power off, Sleep, Nothing; a tap at the prompt after Exit to shell, where no program can show a menu</td>
+</tr>
+<tr>
+<td>Power key, held</td>
+<td>Power off, Power menu, Nothing; held for two seconds</td>
+</tr>
+<tr>
+<td>Power key while playing</td>
+<td>Screen off, As above, Nothing; a tap while something plays, and the next tap brings the screen back</td>
+</tr>
+<tr>
+<td>CPU</td>
+<td>the levels the unit offers (On demand, Steady, All power)</td>
+</tr>
+<tr>
+<td>Sleep when idle</td>
+<td>Never, After 5 min, After 15 min, After 30 min; never while something plays</td>
+</tr>
+<tr>
+<td>Battery at 5 %</td>
+<td>Sleep, Power off, Nothing</td>
+</tr>
+</tbody>
+</table></div>
+<p>Only the rows the unit can act on show, from what sndstationd says the unit
+has: no Lid row without a lid, no Power key rows without the key, no CPU row
+where the image allows no choice, no Battery row without a battery. With no
+daemon (a desktop) every row shows, and the page says that the settings wait
+in the file for one.</p>
+<p>The page applies nothing itself. It saves into <code>system.json</code>'s <code>"power"</code>
+section (the user's copy), and sndstationd applies it the moment the file is
+saved, with no restart. A value the file holds that is none of the choices
+reads as the first. Every key and its choices are in
+<a href="../developers/reference/power-settings.html">Power settings</a>, and the lid is explained in
+<a href="../developers/platform/device-events.html#the-lid-policy-what-closing-the-lid-does">device-events.md</a>.</p>
+<p><strong>The battery.</strong> The launcher says so in a message box at 15 %, "Battery
+low", and at 5 %, "Battery nearly empty", whatever the Battery row is set
+to. At 5 %, sndstationd then does what the row says.</p>
 <h2 id="the-power-menu-sleep-restart-shut-down-exit-to-shell">The power menu: sleep, restart, shut down, exit to shell</h2>
 <p><strong>MENU</strong> (the unit's FN, Home or MENU key), or <strong>SELECT held, then START</strong>,
 opens the power menu on any of the launcher's pages, over whatever is
-showing, except CONTROLS, which tests those buttons:</p>
+showing, except CONTROLS, which tests those buttons. So does a tap of the
+unit's <strong>power key</strong>, on every page, and a second tap closes it. Held for
+two seconds, the power key powers the unit off. (A tap used to power off at
+once.) What a tap and a hold do is set under <a href="#power">SETTINGS → Power</a>.</p>
+<p>At a shell prompt, after <strong>Exit to shell</strong> or after the session gave up on
+three failed launcher starts, no program can show the menu, so a tap of
+the power key powers the unit off, cleanly, as the hold does. Where
+sndstationd runs, the prompt says so: "The power key powers the unit off.
+SETTINGS &gt; Power changes it." SETTINGS → Power's <strong>Power key in the shell</strong>
+row makes it Sleep or Nothing instead. The launcher starting again ends
+that, and a tap opens its menu once more.</p>
 <pre><code>Sleep
 Restart
 Shut down
 ─────────
 Exit to shell
 </code></pre>
-<p>While a plugin plays (PLUGINS, A close up), <strong>Close <em>its name</em></strong> is above
-them, the cursor on it.</p>
+<p>While a plugin plays (CLAP, A), the menu is the plugin's rows alone, the
+cursor on the first, with <strong>Back to sndstation</strong> last: to leave the plugin
+for another plugin or app, back to the launcher first, where sleep, restart,
+shut down, and exit are.</p>
 <p>Both ways work on every unit: someone used to SELECT+START on another
 handheld finds it, and the SDK reports that chord as MENU to every app
 (<code>sndstation/pad.h</code>, "the Menu chord"), so no app can give it another
-meaning. Every footer on the launcher's pages says how to reach it.</p>
+meaning. No footer names it: every page's footer (but the audio pages')
+is a bar of that page's own keys, each in its box and then what it does,
+SEL's in the middle where there is room and B's at the right
+(<code>page::keyBar()</code> in <code>launcher/viewer.h</code>), as a playing plugin's pages
+have theirs. On APPS, CLAP, SHOP, SETTINGS, and ABOUT, the version
+(v0.23.0) is at the right, and [L1] page [R1] just left of it, in the
+same place on every one.</p>
 <p>Opening it is the deliberate step, so an item acts at once, with no second
 question. The cursor starts on <strong>Sleep</strong>, the harmless one, so a stray A
 right after opening never powers anything off. B, or MENU again, closes
-it. While packages are installing (SETTINGS → Software packages), Restart
+it. While packages are installing (SETTINGS → Software Updates), Restart
 and Shut down are dimmed and the menu says why. Restarting and shutting
 down say so over everything until the unit goes; refused, the launcher
 stays and says why. Storage's "restart now", after asking for the system's
 partition to grow, opens this same menu on Restart.</p>
-<p><strong>Shut down</strong> runs
+<p><strong>Shut down</strong>, Sleep and Restart ask sndstationd, which is root and needs no
+sudo rule. Where there is no daemon (a desktop), the launcher runs a command
+instead, the fallback described here. Shut down's runs
 <code>system.shutdown_cmd</code> from the platform's <code>system.json</code> through <code>sh</code>. By
 default that is <code>systemctl --no-ask-password poweroff</code>, which logind lets
 the user at the unit's own screen run without root where polkit is
@@ -1142,22 +1440,26 @@ stays up and says so, and sudo's own words are on stderr.</p>
 <p>Powering off is the platform's, not an app's: apps leave to the launcher
 (an app may offer sleep and quit, but not shut down).</p>
 <p><strong>The goodbye.</strong> On a handheld, every power-off (Shut down, the power
-button, <code>poweroff</code> over SSH) ends with the boot splash's dude going to bed,
+key held, <code>poweroff</code> over SSH) ends with the boot splash's dude going to bed,
 at the splash's size: he hops in, pulls the covers up to his chin, shuts his
 eyes and says さようなら in a word balloon, then the lights go out, about
-three and a half seconds in all. <code>sndstation-goodbye.service</code>, wanted by
-<code>poweroff.target</code> (so not on a restart), runs <code>sndstation --goodbye</code> as the
-session user once tty1's session has gone and the display is free. The
-launcher tells systemd when it has played (<code>Type=notify</code>, so the power-off
-waits that long) and keeps the screen dark to the end, so the console's
-shutdown messages never show.</p>
+three and a half seconds in all. At power-off (so not on a restart),
+sndstationd runs <code>sndstation --goodbye</code> as the session user once tty1's
+session has gone and the display is free. The launcher keeps the screen dark
+to the end, so the console's shutdown messages never show. (A boot service,
+<code>sndstation-goodbye.service</code>, did this before the daemon; an upgrade
+removes it.)</p>
 <p><strong>Exit to shell</strong> ends the session (exit 87, above).</p>
-<p><strong>Restart</strong> (Storage's, once the system's partition is to grow) runs
+<p><strong>Restart</strong> (Storage's, once the system's partition is to grow) asks
+sndstationd too; without one it runs
 <code>system.restart_cmd</code> the same way: <code>systemctl --no-ask-password reboot</code>, else
 <code>sudo -n /usr/sbin/reboot</code>, which the same sudo rule allows with no
 arguments.</p>
 <p>All three are in the SDK, <code>sndstation/power.h</code>: <code>power::off()</code> is SHUT
-DOWN's, <code>power::restart()</code> Storage's, and <code>power::sleep()</code> an app's SLEEP. Sleep runs <code>system.sleep_cmd</code>, which
+DOWN's, <code>power::restart()</code> Storage's, and <code>power::sleep()</code> an app's SLEEP. Each asks sndstationd first, and
+the commands in <code>system.json</code>'s <code>system</code> section (<code>sleep_cmd</code>,
+<code>shutdown_cmd</code>, <code>restart_cmd</code>) and the sudo rule are only the fallback where
+there is no daemon. The fallback sleep runs <code>system.sleep_cmd</code>, which
 has to block until the unit wakes: by default <code>mem</code> written to the kernel's
 <code>/sys/power/state</code>, through <code>sudo -n tee</code>, which the same sudo rule allows
 for that one file and nothing else. The stick lights are put away before
@@ -1176,34 +1478,37 @@ sndstation --rot N          turn the frame N degrees onto the panel (0, 90, 180,
                               270; -1 = auto), over system.json's display.rotate
 sndstation --fake-display WxH   dev: what the display is said to be, so a
                               sideways panel can be looked at on a desk
-sndstation --shots DIR      headless: write the screens as BMPs, then exit
 sndstation --skin ID        this run in that skin (config/skins.json), not
-                              the saved one; with --shots, every screen in it
+                              the saved one
 sndstation --battery N      dev: pretend the battery is at N%
 sndstation --fake-audio NAME   dev: a handheld's sound card on a desk
-                              (rk817, rk817ext, h700, h616); it counts as a
+                              (rk817, rk817ext, h700, h616, a100mic, m8,
+                              m8multi); it counts as a
                               handheld for the first run
-sndstation --fake-net       dev: Network's pages (Wi-Fi, Bluetooth, USB,
-                              SSH) on an in-memory unit, not the system's
+sndstation --fake-net       dev: Network's and Bluetooth's pages on an
+                              in-memory unit, not the system's
 sndstation --fake-storage   dev: Storage on a made-up SD card and USB stick,
                               not the system's
-sndstation --fake-updates   dev: Software packages on made-up updates and packages, installed slowly
+sndstation --fake-updates   dev: Software Updates on made-up updates and packages, installed slowly
 sndstation --tone-wav SIGNAL PATH   dev: three seconds of the test
                               sound as a WAV (pings, pings-gap, sine), or the
                               whole MDFourier run (mdfourier[:RATE][:numpy2])
 sndstation --audio-preset   this unit's audio as an entry for
                               config/audiopresets.json: its set-up, its
                               speaker's maximum and its card, for a board the
-                              team has calibrated ([audio-page.md](audio-page.md))
+                              team has calibrated ([audio-page.md](../developers/platform/audio-page.md#system-defaults-a-calibrated-boards-preset))
 sndstation --rescan-plugins  check and rate every CLAP plugin again, not only
                               the new ones (after a checker or dependency change)
 sndstation --no-plugin-scan  leave the plugin cache alone this time
-sndstation --logind-lid     print logind's drop-in for system.json's lid
-                              policy, then exit (sndstation-lid.service uses it)
 sndstation --goodbye        play the goodbye, then keep the screen dark until
-                              the power-off ends it (sndstation-goodbye.service)
+                              the power-off ends it (sndstationd asks for it)
+sndstation --splash         play the boot splash first (sndstation-session
+                              asks for it on its first run only)
+sndstation --led-test       check this unit's stick-light map by eye
+sndstation --led-slots      measure a unit's stick lights, slot by slot
 </code></pre>
-<p>On a handheld (a display of 1280×800 or less) it takes the panel whole. On
+<p>On a handheld (a panel SDL drives itself, or a display of 1280×800 or
+less) it takes the panel whole. On
 a desktop it opens a 640×480 window, the size everything is designed at.</p>
 <h2 id="keys">Keys</h2>
 <div class="table"><table>
@@ -1216,39 +1521,43 @@ a desktop it opens a 640×480 window, the size everything is designed at.</p>
 <tbody>
 <tr>
 <td>L1 / R1, or Left / Right</td>
-<td>the page: APPS, PLUGINS, SETTINGS, ABOUT (every footer says so)</td>
+<td>the page: APPS, CLAP, SHOP, SETTINGS, ABOUT (every footer says so but the CLAP close up's). On APPS and SHOP, Left / Right go along the cards and Up / Down a row; Up from the top row takes the highlight off the cards, and Left / Right page again until Down puts it back. Coming to APPS or SHOP from another page, the highlight is off</td>
 </tr>
 <tr>
 <td>MENU (FN), or SELECT held then START</td>
 <td>the power menu, on any page but CONTROLS (above)</td>
 </tr>
 <tr>
-<td>Up / Down</td>
-<td>choose (wraps)</td>
+<td>Power key</td>
+<td>a tap opens the power menu on every page, and a second tap closes it; held two seconds, it powers off; at a shell prompt a tap powers off too (set under <a href="#power">Power</a>)</td>
 </tr>
 <tr>
-<td>A (East), Start</td>
-<td>do the thing: open the app or the row; on PLUGINS, the plugin close up, and there play it, in the launcher (above)</td>
+<td>Up / Down</td>
+<td>chooses (wraps)</td>
+</tr>
+<tr>
+<td>A (East), START</td>
+<td>does the thing: opens the app or the row; on CLAP, plays the plugin, in the launcher (above), from the list or its close up. On SHOP, A opens the vendor's page, and START gets every vendor's updates, not only the highlighted one's</td>
 </tr>
 <tr>
 <td>X (North)</td>
-<td>rescan or check again: on APPS and PLUGINS, what was installed or removed since the launcher started; in a plugin close up, check that plugin again</td>
+<td>on APPS, the highlighted app's info card (B or X closes it); on CLAP, the plugin's close up; in a plugin close up, checks that plugin again; on SHOP, the highlighted vendor's info card, or with the highlight off the cards, asks every source again</td>
 </tr>
 <tr>
 <td>Y (West)</td>
-<td>the item's own second thing: in a plugin close up, register a demo or show a registered plugin's license</td>
+<td>the item's own second thing: in a plugin close up, registers a demo or shows a registered plugin's license; on SHOP, removes the highlighted vendor, after a card</td>
 </tr>
 <tr>
 <td>B (South)</td>
-<td>on PLUGINS, back from a plugin close up</td>
+<td>on APPS and SHOP, the menu: the highlight off the cards, and Left / Right page; on CLAP, back from a plugin close up</td>
 </tr>
 <tr>
 <td>Up / Down, A, B</td>
-<td>in the power menu: choose, do, close</td>
+<td>in the power menu: chooses, does, closes</td>
 </tr>
 <tr>
 <td>Left / Right, A, B</td>
-<td>on Network's cards: choose, confirm, cancel</td>
+<td>on Network's cards: chooses, confirms, cancels</td>
 </tr>
 </tbody>
 </table></div>
@@ -1256,8 +1565,10 @@ a desktop it opens a 640×480 window, the size everything is designed at.</p>
 desktop keyboard (arrows, Z/A, Return) work as they do in any app.</p>
 <h2 id="not-yet">Not yet</h2>
 <ul>
-<li>Hold Menu to quit an app back to the launcher.</li>
-<li>Icons. The manifest has no <code>icon</code> key until the launcher can draw one.</li>
+<li>Quitting an app back to the launcher by holding Menu. The launcher hands
+  the unit over to an app and is not running while it runs, so nothing of
+  the launcher's watches the buttons then. Some apps quit on a held Menu
+  themselves; that is the app's doing, and others do not.</li>
 <li>Storage: mounting a card as it goes in, copying and deleting files, and
   formatting a card.</li>
 <li>Display: brightness keys, the screen dimming and going off when idle, and
@@ -1266,11 +1577,11 @@ desktop keyboard (arrows, Z/A, Return) work as they do in any app.</p>
   showing the unit's host key fingerprint, so a first SSH login can be
   checked. Bluetooth devices that need a PIN.</li>
 </ul>
-    <p class="foot">From <code>docs/launcher.md</code> in sndstation/sndstation, at 3d5c5ed. That repository is private for now.</p>
+    <p class="foot"><code>users/launcher.md</code> · changed 2026-12-21</p>
   </main>
 </div>
 
-<script src="../../search-index.js" defer></script>
-<script src="../../assets/search.js" defer></script>
+<script src="../search-index.js" defer></script>
+<script src="../assets/search.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Power settings · sndstation docs</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;600&amp;family=Silkscreen&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body data-root="../../">
+<a class="skip" href="#main">Skip to the page</a>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="../../index.html">sndstation <span>docs</span></a>
+    <form class="search" action="../../search.html" role="search">
+      <label class="sr-only" for="q">Search the docs</label>
+      <input id="q" name="q" type="search" placeholder="Search the docs" autocomplete="off"
+             spellcheck="false" aria-controls="search-panel" aria-expanded="false" aria-autocomplete="list">
+      <kbd class="key" aria-hidden="true">/</kbd>
+      <div id="search-panel" class="panel" role="listbox" aria-label="Pages found" hidden></div>
+    </form>
+    <a class="out" href="https://sndstation.github.io/">sndstation.github.io</a>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="side" aria-label="Pages">
+<div class="side-group"><ul><li><a href="../../index.html">Home</a></li></ul></div>
+<div class="side-group"><span class="group">Users</span><ul><li><a href="../../users/supported-hardware.html">Supported hardware</a></li><li><a href="../../users/identify-your-unit.html">Identifying your unit</a></li><li><a href="../../users/getting-an-image.html">Getting an image, and going back</a></li><li><a href="../../users/installation.html">Installation</a></li><li><a href="../../users/usb-networking.html">USB networking</a></li><li><a href="../../users/launcher.html">The sndstation launcher and session</a></li><li><a href="../../users/peripherals.html">Peripherals: what works on your unit</a></li><li><a href="../../users/known-issues.html">Known issues</a></li><li><a href="../../users/reporting-hardware.html">Reporting a hardware result</a></li><li><a href="../../users/software-packages.html">Software Updates</a></li></ul></div>
+<div class="side-group"><span class="group">Developers</span><ul><li><a href="../quickstart.html">Quickstart</a></li><li><a href="../sdk-package.html">Getting started with the sndstation SDK</a></li><li><a href="sndstationd.html">sndstationd</a></li><li><a href="power-settings.html" aria-current="page">Power settings</a></li><li><a href="../platform/audio-page.html">Audio: one model, one decision-maker, a page that shows it</a></li><li><a href="../platform/audio-stack.html">The audio stack</a></li><li><a href="../platform/audio-device.html">The audio device layer: the mixer, the test signals, the buffer and the card</a></li><li><a href="../platform/gamepad-layout.html">Gamepad names, prints and layout</a></li><li><a href="../platform/unit-identity.html">Which unit this is</a></li><li><a href="../platform/stick-leds.html">The lights around the analog sticks</a></li><li><a href="../platform/rt-bench.html">sndstation-rtbench: measuring the audio thread&#x27;s headroom</a></li><li><a href="../platform/daemon-for-apps.html">Writing an app that works with sndstationd</a></li><li><a href="../platform/device-events.html">Device events</a></li><li><a href="../platform/midi.html">MIDI devices</a></li><li><a href="../platform/audio-levels.html">Audio levels: the system volume and the maximums</a></li></ul></div>
+<div class="side-group"><span class="group">Device guide</span><ul><li><a href="https://sndstation.github.io/devices/">Handheld Power Rankings</a></li></ul></div>
+  </nav>
+  <main id="main" class="prose">
+    <p class="crumb"><a href="../../index.html">Docs</a> / Developers</p>
+<h1 id="power-settings">Power settings</h1>
+<p>The <code>"power"</code> section of <code>system.json</code> is what a unit does about power:
+what closing the lid does, what the power key does, the CPU level, sleep
+when idle, and what happens as the battery runs out. sndstationd applies
+it as root, for every app on the unit.
+<a href="../../users/launcher.html">SETTINGS → Power</a> in the launcher edits it, and a
+file edit does the same.</p>
+<blockquote>
+<p><strong>Note:</strong> This section came with sndstation/sndstation#389. None of it has
+run on a unit yet. The shipped values below are what the code defaults to.</p>
+</blockquote>
+<p>The code's own description of each key is in
+<span><code>config/system.json</code></span>.
+<a href="sndstationd.html">sndstationd</a> is the daemon that reads it.</p>
+<h2 id="how-the-daemon-reads-it">How the daemon reads it</h2>
+<ul>
+<li><strong>Two files.</strong> The daemon reads the platform's <code>system.json</code>, and the
+  session user's <code>~/.config/sndstation/system.json</code> over it. The
+  <span>configuration reference</span> describes the layering.</li>
+<li><strong>No restart.</strong> The daemon applies a change the moment the user's file is
+  saved. SETTINGS → Power saves into that file, so a change there is live.</li>
+<li><strong>A bad value is the first choice.</strong> A value that is not one of a key's
+  choices is the first one listed. A typo in <code>lid</code> is <code>sleep</code>, so a mistake
+  cannot leave a unit awake in a bag. A value of the wrong type is read the
+  same way.</li>
+<li><strong>The user's file is not trusted.</strong> The daemon is root, and the file is
+  the user's. It is never followed through a link, a file over 256 KiB is
+  ignored, only the named choices are taken, and nothing from it is run or
+  logged. If it does not parse, the log says so, and the platform's settings
+  apply alone.</li>
+</ul>
+<h2 id="the-keys">The keys</h2>
+<p>The first choice of each key is the one that ships. Only the rows a unit
+can act on appear in SETTINGS: no Lid row without a lid, no CPU row where the
+image allows no choice.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Choices</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lid</code></td>
+<td><strong><code>sleep</code></strong>, <code>keep-playing</code>, <code>nothing</code></td>
+<td>what closing the lid of a clamshell does. <code>sleep</code>: the unit sleeps and wakes when it opens. <code>keep-playing</code>: it stays awake while something plays and sleeps otherwise. <code>nothing</code>: it stays awake and apps take no notice of the lid. A unit with no lid ignores it</td>
+</tr>
+<tr>
+<td><code>power_key</code></td>
+<td><strong><code>menu</code></strong>, <code>sleep</code>, <code>nothing</code></td>
+<td>a tap of the power key. <code>menu</code>: the program on screen shows its power menu; with a program that has none, the unit sleeps. <code>sleep</code>: the unit sleeps</td>
+</tr>
+<tr>
+<td><code>power_key_long</code></td>
+<td><strong><code>power-off</code></strong>, <code>menu</code>, <code>nothing</code></td>
+<td>the key held for two seconds</td>
+</tr>
+<tr>
+<td><code>power_key_playing</code></td>
+<td><strong><code>screen-off</code></strong>, <code>as-set</code>, <code>nothing</code></td>
+<td>a tap while a program holds the playing lease. <code>screen-off</code>: the screen goes dark and the music goes on, and the next tap brings it back. <code>as-set</code>: as <code>power_key</code> says. A unit with no backlight the kernel drives, a TV box, does as set</td>
+</tr>
+<tr>
+<td><code>cpu</code></td>
+<td><strong><code>on-demand</code></strong>, <code>steady</code>, <code>all-power</code></td>
+<td>the CPU level. <code>on-demand</code>: the frequency follows the load, as the unit booted. <code>steady</code>: the top frequency, always. <code>all-power</code>: that, and the cores never go into their deeper idle states, so nothing waits for one to wake. The least waiting and the most battery</td>
+</tr>
+<tr>
+<td><code>idle_sleep</code></td>
+<td><strong><code>never</code></strong>, <code>5-min</code>, <code>15-min</code>, <code>30-min</code></td>
+<td>the unit sleeps after this long with nothing touched and nothing playing</td>
+</tr>
+<tr>
+<td><code>low_battery</code></td>
+<td><strong><code>sleep</code></strong>, <code>power-off</code>, <code>nothing</code></td>
+<td>what happens at 5 % of the battery, while it runs down</td>
+</tr>
+<tr>
+<td><code>cpu_governors</code></td>
+<td>a list: <code>["ondemand", "performance"]</code> as shipped</td>
+<td>the governors the daemon may write for the CPU levels. The platform's file only. See <a href="#for-image-builders">For image builders</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="the-power-key">The power key</h3>
+<p>Left to logind, a tap of the power key powers the unit off at once, in the
+middle of a song. The daemon tells logind to leave the key alone and does what
+the person set.</p>
+<ul>
+<li><strong>A tap.</strong> Under <code>menu</code>, the daemon sends the message <code>system powerkey
+  press=short</code> to the program that said it draws the menu. The launcher does,
+  and opens its power menu: Sleep, Restart, Shut down, Exit to shell. An app
+  that has not said so puts the unit to sleep instead, so the key never does
+  nothing by accident. An app says it through <code>pad::takePowerKey()</code>
+  (<a href="../platform/daemon-for-apps.html#the-power-key">Writing an app that works with sndstationd</a>).</li>
+<li><strong>Held.</strong> Two seconds is a long press, timed by the daemon. Under
+  <code>power-off</code>, the unit powers off. Held for many seconds more, the board's
+  own power chip cuts the power, whatever is set here.</li>
+<li><strong>Playing.</strong> Under <code>screen-off</code>, a tap while a program holds the playing
+  lease turns the backlight off and leaves the music alone. The next tap, a
+  long press, or the end of what plays brings the screen back. The daemon
+  says so in <code>system screen state=off|on</code>, for a program to stop drawing.</li>
+<li><strong>Waking.</strong> The press that wakes a sleeping unit is not a tap and does
+  nothing.</li>
+</ul>
+<h3 id="the-lid-and-keep-playing">The lid and keep-playing</h3>
+<p><code>keep-playing</code> means awake while something plays, and asleep otherwise. What
+counts as "plays" is the playing lease: a program holds it with
+<code>sysrequests::setPlaying(true)</code>. The launcher holds it while a plugin plays
+in it. With the lid shut, the unit sleeps when it shuts with no program
+holding the lease, and again when the last program lets go of it.</p>
+<p>This is a change. Keep playing used to mean awake whatever ran. An app that
+does not hold the lease is put to sleep when the lid shuts, and existing apps
+do not hold it until they are rebuilt.</p>
+<p>The daemon writes logind's lid setting from the key. It also says the policy
+in its <code>lid switch</code> message as <code>policy=sleep|keep-playing|nothing</code>.</p>
+<p>The older spelling is still read where <code>"power": {"lid"}</code> is absent:</p>
+<pre><code class="language-json">&quot;system&quot;: { &quot;lid&quot;: &quot;suspend&quot; }
+</code></pre>
+<p>with <code>suspend</code> read as <code>sleep</code>, <code>keep-playing</code> as <code>keep-playing</code>, and <code>off</code>
+as <code>nothing</code>. Anything else is <code>sleep</code>.</p>
+<h3 id="the-cpu-level">The CPU level</h3>
+<p>The shipped level, <code>on-demand</code>, changes nothing on a unit. It is the
+governor the unit booted with, where that one follows the load, or else the
+first such governor the image allows. <code>steady</code> and <code>all-power</code> write the
+<code>performance</code> governor to every CPU frequency policy, and <code>all-power</code> also
+disables the deeper idle states (<code>cpuidle</code> states 1 and up).</p>
+<p>A program may ask for its own level while it runs, which the daemon applies
+over the person's. When the program ends, the person's comes back. If the
+level's governor is not allowed or not in the kernel, the level does not
+exist on the unit, and the launcher shows no CPU row. When the daemon stops
+the task by hand, the CPU is put back as the unit booted.</p>
+<h3 id="sleep-when-idle">Sleep when idle</h3>
+<p>Touched is any input device saying anything: a button, a stick, a key, the
+lid. The daemon never reads what was pressed. Every twenty seconds it asks
+each device whether it has something waiting, and throws the answer away. While a
+program holds the playing lease the unit is not idle, and the time counts
+from when the lease ends.</p>
+<h3 id="low-battery">Low battery</h3>
+<p>From the battery the daemon already reads, while it runs down with nothing
+giving power from outside, it says <code>power low state=low</code> at 15 % and under
+and <code>state=critical</code> at 5 % and under. The launcher shows a message box at
+each step ("Battery low" at 15 %, "Battery nearly empty" at 5 %), whatever
+is set here. At 5 %, a quarter of a minute later, if it still is, the daemon
+does what <code>low_battery</code> says. It does so once for each run-down: a unit
+woken at 4 % is left alone until it has charged.</p>
+<h2 id="for-image-builders">For image builders</h2>
+<p>An image's own part of this is small.</p>
+<h3 id="cpu_governors"><code>cpu_governors</code></h3>
+<pre><code class="language-json">&quot;power&quot;: { &quot;cpu_governors&quot;: [&quot;ondemand&quot;, &quot;performance&quot;] }
+</code></pre>
+<p>This is the list of governors the daemon may write for the CPU levels, out
+of those the kernel has. It is read from the platform's <code>system.json</code> only,
+never from the user's copy.</p>
+<p>It is a list, not "whatever the kernel has", because a kernel can build in a
+governor that a board does not survive. An image names the governors its
+board runs well on, and the daemon writes no other. The A133 kernel is the
+case in point: it builds <code>schedutil</code> in, and a TrimUI Brick froze after
+minutes idle under it, changing frequency 285 times a second against 5
+under <code>ondemand</code>. The A133 image pins <code>ondemand</code> for that reason
+(<span>sndstation#388</span>).</p>
+<ul>
+<li><code>performance</code> must be in the list for <code>steady</code> and <code>all-power</code> to exist.
+  Without it, there is no level to choose, and the CPU is left as the unit
+  booted.</li>
+<li>The first allowed governor that follows the load is what <code>on-demand</code> uses
+  when the unit did not boot with one.</li>
+<li>With no list, the CPU row does not show, and no program's CPU request
+  succeeds.</li>
+</ul>
+<h3 id="the-live-environment">The live environment</h3>
+<p><code>env.json</code> holds rules: while a device is connected, set a variable for every
+program the session starts. The daemon's <code>live-env</code> task reads three files, a
+later file's value for a variable replacing an earlier one's:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>File</th>
+<th>Whose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>the package</td>
+<td><code>/usr/share/sndstation/config/env.json</code></td>
+<td>ships with sndstation</td>
+</tr>
+<tr>
+<td>the image</td>
+<td><code>/etc/sndstation/env.json</code></td>
+<td>an image's, for its board</td>
+</tr>
+<tr>
+<td>the user</td>
+<td><code>~/.config/sndstation/env.json</code></td>
+<td>the session user's</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code class="language-json">{ &quot;rules&quot;: [
+    { &quot;what&quot;: &quot;a line for people&quot;,
+      &quot;when&quot;: { &quot;hid&quot;: [&quot;057E:0306&quot;], &quot;input&quot;: [&quot;045E:028E&quot;] },
+      &quot;set&quot;:  { &quot;SDL_JOYSTICK_HIDAPI_WII&quot;: &quot;1&quot; } } ] }
+</code></pre>
+<ul>
+<li><code>when</code> names devices by vendor and product, four hex digits each. <code>hid</code> is
+  a HID device on any bus; <code>input</code> is an input device. The rule holds while
+  any one of them is connected.</li>
+<li><code>set</code> is variables and their values, as strings. A name is capitals, digits
+  and <code>_</code>, not starting with a digit, 64 characters at most. A value is one
+  line of printable text, 256 bytes at most.</li>
+<li>A rule with anything else is left out whole, and the log says which rule
+  of which file, never what was in it. A file is read only if it is a regular
+  file of 64 KiB at most, and never through a link. Nothing in a rule is
+  run.</li>
+</ul>
+<p>The daemon keeps the result in <code>/run/sndstation/env</code>, a <code>NAME=value</code> a line,
+written whole or not at all. It reads again when a HID or input device comes
+or goes, when the unit wakes, and on <code>sndstationd ctl env refresh</code>. The
+session reads the file before each launcher run, and the launcher reads it
+before it starts an app. A variable the user already set is never replaced,
+and a program already running keeps the environment it started with: a
+device counts from the next program started.</p>
+<p>The package's own rule turns on SDL's Wii driver while a Wii Remote is
+connected.</p>
+<h3 id="which-screen">Which screen</h3>
+<pre><code class="language-json">&quot;display&quot;: { &quot;screen&quot;: 1 }
+</code></pre>
+<p>On a unit with two screens (a second panel, or a television on HDMI), this
+says which one every program's window opens on, counted from 0 as SDL lists
+them. The first is the default, and a screen that is not there is the first.
+SETTINGS → Display shows a Screen row only on a unit with more than one, and
+saves the choice in the user's copy; an image sets the platform's. It counts
+from the next program started. A window opens on one screen only: not both,
+no HDMI mirror, and no resolution choice.</p>
+<h3 id="clues">Clues</h3>
+<p>The daemon finds two new clues itself: <code>power-key</code> (an input device has the
+key) and <code>cpufreq</code> (a CPU frequency policy). <code>/etc/sndstation/clues</code> can
+still add or remove any clue. See <a href="sndstationd.html#clues">sndstationd</a>.</p>
+    <p class="foot"><code>developers/reference/power-settings.md</code> · changed 2026-12-14</p>
+  </main>
+</div>
+
+<script src="../../search-index.js" defer></script>
+<script src="../../assets/search.js" defer></script>
+</body>
+</html>
