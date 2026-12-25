@@ -152,7 +152,7 @@ or ext4</strong>.</p>
 the drivers for console pads:</p>
 <ul>
 <li>Xbox pads, over USB or Bluetooth</li>
-<li>the PlayStation DualShock 4 and DualSense</li>
+<li>the PlayStation DualShock 3, DualShock 4 and DualSense</li>
 <li>the Switch Pro Controller and the Joy-Cons</li>
 <li>Steam pads</li>
 <li>the Wii family, over Bluetooth: the Wii Remote with its Nunchuk or
@@ -162,6 +162,11 @@ the drivers for console pads:</p>
   adapters, and Logitech pads</li>
 </ul>
 <p>Each driver loads when you plug in or pair its pad.</p>
+<p>A DualShock 3 has its own button map since December 20, 2026, which reads
+L2 and R2 as triggers and puts the right stick where it belongs. On an image
+built before that, those come out wrong. The map has been tested with a
+virtual pad, not yet on a unit, and pairing a DualShock 3 over Bluetooth has
+not been tried.</p>
 <p>On an image built on or before December 12, 2026, console pads are patchier.
 Xbox pads work on RK3326 and RK3566, PlayStation pads on RK3566 and the
 H700, and Nintendo and Steam pads only on RK3326. The TrimUI units and the
@@ -212,7 +217,7 @@ afterward. On the other families those images would need a new kernel.</p>
 <p>Peripheral support in the table is what the kernel offers, not a promise that
 every device in a class has been tried. If a device in a supported class does
 not work, say what the unit is and what <code>lsusb</code> reports for the device.</p>
-    <p class="foot"><code>users/peripherals.md</code> · changed 2026-12-12</p>
+    <p class="foot"><code>users/peripherals.md</code> · changed 2026-12-25</p>
   </main>
 </div>
 

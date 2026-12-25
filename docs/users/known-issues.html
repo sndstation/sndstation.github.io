@@ -377,6 +377,32 @@ Measured on an Apple-silicon Mac (macOS 27.3): 40 of 40 tests pass.</p>
 <li><strong>Workaround:</strong> set <strong>Sleep when idle</strong> (<a href="launcher.html">launcher.md</a>).</li>
 <li><strong>Tracking:</strong> none yet.</li>
 </ul>
+<h3 id="headphones-plugged-in-while-an-app-runs-may-not-take-the-sound">Headphones plugged in while an app runs may not take the sound</h3>
+<ul>
+<li><strong>Symptom:</strong> headphones plugged in while an app is running stay silent,
+  and the sound stays on the speaker until the app is restarted.</li>
+<li><strong>Why:</strong> the SDK moves the sound when the app calls <code>AudioOut::service()</code>,
+  on a unit where software has to switch the route and whose sound set-up
+  has been saved. An app that plays another way does not follow the plug.
+  Which of these the report was about is not known.</li>
+<li><strong>Affects:</strong> reported once, December 18, 2026. The app and the unit were
+  not named.</li>
+<li><strong>Workaround:</strong> plug the headphones in before starting the app, or restart
+  it.</li>
+<li><strong>Tracking:</strong> <span>sndstation#417</span>.</li>
+</ul>
+<h3 id="trimui-brick-ssh-may-refuse-the-password-over-usb-or-over-wi-fi">TrimUI Brick: SSH may refuse the password over USB, or over Wi-Fi</h3>
+<ul>
+<li><strong>Symptom:</strong> over USB networking, <code>ssh</code> refuses the image's password. Over
+  Wi-Fi, <code>ssh</code> answers only after SSH is turned off and on again in
+  <strong>SETTINGS</strong> → <strong>Network</strong> → <strong>SSH</strong>.</li>
+<li><strong>Why:</strong> not known.</li>
+<li><strong>Affects:</strong> TrimUI Brick, reported on 0.21 and 0.22.2 (December 15 and 18,
+  2026). Not retried on a later release.</li>
+<li><strong>Workaround:</strong> for Wi-Fi, turn SSH off and on again. None is known for
+  USB.</li>
+<li><strong>Tracking:</strong> <span>sndstation#416</span>.</li>
+</ul>
 <h3 id="bluetooth-what-works-on-which-unit">Bluetooth: what works on which unit</h3>
 <ul>
 <li><strong>Symptom:</strong> varies by unit, from no Bluetooth at all to devices that pair
@@ -398,7 +424,7 @@ Measured on an Apple-silicon Mac (macOS 27.3): 40 of 40 tests pass.</p>
 <li><strong>Workaround:</strong> USB for MIDI controllers and audio.</li>
 <li><strong>Tracking:</strong> TODO(#351) for the TrimUI boards; #339 and #340.</li>
 </ul>
-    <p class="foot"><code>users/known-issues.md</code> · changed 2026-12-14</p>
+    <p class="foot"><code>users/known-issues.md</code> · changed 2026-12-25</p>
   </main>
 </div>
 
