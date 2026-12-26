@@ -30,7 +30,7 @@
 <div class="layout">
   <nav class="side" aria-label="Pages">
 <div class="side-group"><ul><li><a href="../index.html">Home</a></li></ul></div>
-<div class="side-group"><span class="group">Users</span><ul><li><a href="supported-hardware.html">Supported hardware</a></li><li><a href="identify-your-unit.html">Identifying your unit</a></li><li><a href="getting-an-image.html">Getting an image, and going back</a></li><li><a href="installation.html" aria-current="page">Installation</a></li><li><a href="usb-networking.html">USB networking</a></li><li><a href="launcher.html">The sndstation launcher and session</a></li><li><a href="peripherals.html">Peripherals: what works on your unit</a></li><li><a href="known-issues.html">Known issues</a></li><li><a href="reporting-hardware.html">Reporting a hardware result</a></li><li><a href="software-packages.html">Software Updates</a></li></ul></div>
+<div class="side-group"><span class="group">Users</span><ul><li><a href="identify-your-unit.html">Identifying your unit</a></li><li><a href="getting-an-image.html">Getting an image, and going back</a></li><li><a href="installation.html" aria-current="page">Installation</a></li><li><a href="usb-networking.html">USB networking</a></li><li><a href="launcher.html">The sndstation launcher and session</a></li><li><a href="peripherals.html">Peripherals: what works on your unit</a></li><li><a href="known-issues.html">Known issues</a></li><li><a href="reporting-hardware.html">Reporting a hardware result</a></li><li><a href="software-packages.html">Software Updates</a></li></ul></div>
 <div class="side-group"><span class="group">Developers</span><ul><li><a href="../developers/quickstart.html">Quickstart</a></li><li><a href="../developers/sdk-package.html">Getting started with the sndstation SDK</a></li><li><a href="../developers/reference/sndstationd.html">sndstationd</a></li><li><a href="../developers/reference/power-settings.html">Power settings</a></li><li><a href="../developers/platform/audio-page.html">Audio: one model, one decision-maker, a page that shows it</a></li><li><a href="../developers/platform/audio-stack.html">The audio stack</a></li><li><a href="../developers/platform/audio-device.html">The audio device layer: the mixer, the test signals, the buffer and the card</a></li><li><a href="../developers/platform/gamepad-layout.html">Gamepad names, prints and layout</a></li><li><a href="../developers/platform/unit-identity.html">Which unit this is</a></li><li><a href="../developers/platform/stick-leds.html">The lights around the analog sticks</a></li><li><a href="../developers/platform/rt-bench.html">sndstation-rtbench: measuring the audio thread&#x27;s headroom</a></li><li><a href="../developers/platform/daemon-for-apps.html">Writing an app that works with sndstationd</a></li><li><a href="../developers/platform/device-events.html">Device events</a></li><li><a href="../developers/platform/midi.html">MIDI devices</a></li><li><a href="../developers/platform/audio-levels.html">Audio levels: the system volume and the maximums</a></li></ul></div>
 <div class="side-group"><span class="group">Device guide</span><ul><li><a href="https://sndstation.github.io/devices/">Handheld Power Rankings</a></li></ul></div>
   </nav>
@@ -43,8 +43,8 @@ TODO(#236/#…) wait on a decision.
 #236 tracks each one, and the second number is the decision's closed issue.</p>
 </blockquote>
 <h2 id="from-flashing-a-card-to-the-launcher">From flashing a card to the launcher</h2>
-<p>For private-beta testers. You need a supported unit
-(<a href="supported-hardware.html">Supported hardware</a>) and an SD card.</p>
+<p>You need a supported unit
+(<span>Supported hardware</span>) and an SD card.</p>
 <ol>
 <li><strong>Getting the image.</strong> <a href="getting-an-image.html">Getting an image</a> says
    where the image for your unit comes from; the stock card stays as it is.</li>
@@ -109,7 +109,7 @@ or later:</p>
 <li><code>sndstation_&lt;version&gt;_arm64.deb</code>, the platform;</li>
 <li><code>sndstation-vendors_&lt;version&gt;_all.deb</code>, the unit's vendors.</li>
 </ul>
-<p>How an invitee downloads them is TODO(#236/#120/#122). Both go onto the unit
+<p>Both go onto the unit
 and install together:</p>
 <pre><code class="language-sh">sudo apt install ./sndstation_*_arm64.deb ./sndstation-vendors_*_all.deb
 </code></pre>
@@ -151,7 +151,7 @@ after that comes from the launcher:</p>
 <h2 id="installing-on-a-raspberry-pi">Installing on a Raspberry Pi</h2>
 <p>A Raspberry Pi needs no sndstation image: the two packages install on
 Raspberry Pi OS Lite (trixie), and the install sets the Pi up as a unit
-because Lite has no desktop. Beta slot 8 is the Pi 4. A Pi Zero 2 W
+because Lite has no desktop. A Pi 4 works, and a Pi Zero 2 W
 (November 21, 2026) and a Pi 3B+ (December 4, 2026) were reported working the same way.</p>
 <p>Lite leaves out the GL libraries the launcher draws with. They install
 before the packages:</p>
@@ -205,7 +205,7 @@ turn (<a href="../developers/platform/stick-leds.html">stick-leds.md</a>).</p>
 else is installed, and nothing boots into it.</p>
 <p>If something is wrong, <a href="known-issues.html">Known issues</a> lists what is known
 so far.</p>
-    <p class="foot"><code>users/installation.md</code> · changed 2026-12-24</p>
+    <p class="foot"><code>users/installation.md</code> · changed 2026-12-26</p>
   </main>
 </div>
 

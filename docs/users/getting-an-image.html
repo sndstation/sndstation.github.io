@@ -30,7 +30,7 @@
 <div class="layout">
   <nav class="side" aria-label="Pages">
 <div class="side-group"><ul><li><a href="../index.html">Home</a></li></ul></div>
-<div class="side-group"><span class="group">Users</span><ul><li><a href="supported-hardware.html">Supported hardware</a></li><li><a href="identify-your-unit.html">Identifying your unit</a></li><li><a href="getting-an-image.html" aria-current="page">Getting an image, and going back</a></li><li><a href="installation.html">Installation</a></li><li><a href="usb-networking.html">USB networking</a></li><li><a href="launcher.html">The sndstation launcher and session</a></li><li><a href="peripherals.html">Peripherals: what works on your unit</a></li><li><a href="known-issues.html">Known issues</a></li><li><a href="reporting-hardware.html">Reporting a hardware result</a></li><li><a href="software-packages.html">Software Updates</a></li></ul></div>
+<div class="side-group"><span class="group">Users</span><ul><li><a href="identify-your-unit.html">Identifying your unit</a></li><li><a href="getting-an-image.html" aria-current="page">Getting an image, and going back</a></li><li><a href="installation.html">Installation</a></li><li><a href="usb-networking.html">USB networking</a></li><li><a href="launcher.html">The sndstation launcher and session</a></li><li><a href="peripherals.html">Peripherals: what works on your unit</a></li><li><a href="known-issues.html">Known issues</a></li><li><a href="reporting-hardware.html">Reporting a hardware result</a></li><li><a href="software-packages.html">Software Updates</a></li></ul></div>
 <div class="side-group"><span class="group">Developers</span><ul><li><a href="../developers/quickstart.html">Quickstart</a></li><li><a href="../developers/sdk-package.html">Getting started with the sndstation SDK</a></li><li><a href="../developers/reference/sndstationd.html">sndstationd</a></li><li><a href="../developers/reference/power-settings.html">Power settings</a></li><li><a href="../developers/platform/audio-page.html">Audio: one model, one decision-maker, a page that shows it</a></li><li><a href="../developers/platform/audio-stack.html">The audio stack</a></li><li><a href="../developers/platform/audio-device.html">The audio device layer: the mixer, the test signals, the buffer and the card</a></li><li><a href="../developers/platform/gamepad-layout.html">Gamepad names, prints and layout</a></li><li><a href="../developers/platform/unit-identity.html">Which unit this is</a></li><li><a href="../developers/platform/stick-leds.html">The lights around the analog sticks</a></li><li><a href="../developers/platform/rt-bench.html">sndstation-rtbench: measuring the audio thread&#x27;s headroom</a></li><li><a href="../developers/platform/daemon-for-apps.html">Writing an app that works with sndstationd</a></li><li><a href="../developers/platform/device-events.html">Device events</a></li><li><a href="../developers/platform/midi.html">MIDI devices</a></li><li><a href="../developers/platform/audio-levels.html">Audio levels: the system volume and the maximums</a></li></ul></div>
 <div class="side-group"><span class="group">Device guide</span><ul><li><a href="https://sndstation.github.io/devices/">Handheld Power Rankings</a></li></ul></div>
   </nav>
@@ -42,64 +42,53 @@
 TODO(#236/#…) wait on a decision.
 #236 tracks each one, and the second number is the decision's closed issue.</p>
 </blockquote>
-<p>A private-beta tester runs sndstation from an SD card image. This page says
+<p>This page is about running sndstation from an SD card image. It says
 where the image for each unit comes from, how to put it on a card, and how
 to go back to the unit's stock firmware.</p>
 <h2 id="where-images-come-from">Where images come from</h2>
-<p>Images are built in <code>sndstation/distribution</code>, a private repository, and
-published on its releases page, each with a <code>.sha256</code> file beside it. An
-invitee needs read access to that repository to download them. Whether the
-repository later opens is TODO(#236/#120). No public download is published.</p>
+<p>Each image comes with a <code>.sha256</code> file beside it. No public download is
+published yet.</p>
 <h2 id="which-image-each-unit-runs">Which image each unit runs</h2>
-<p>Each of the eight units runs the sndstation rootfs, from the image for its
+<p>Each unit below runs the sndstation rootfs, from the image for its
 chip. Most images carry every board of their chip, so on units other than
 the image's default you set the board (<a href="#setting-up-the-card">Setting up the card</a>).</p>
 <div class="table"><table>
 <thead>
 <tr>
-<th>Slot</th>
 <th>Unit</th>
 <th>Image</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>1</td>
 <td>Anbernic RG351V</td>
 <td><code>sndstation-RK3326-…</code>, its default board</td>
 </tr>
 <tr>
-<td>2</td>
 <td>R36S Blue and R40XX</td>
 <td><code>sndstation-RK3326-…</code>, with the board set</td>
 </tr>
 <tr>
-<td>3</td>
 <td>XU10</td>
 <td><code>sndstation-RK3326-…</code>, with the board set</td>
 </tr>
 <tr>
-<td>4</td>
 <td>Powkiddy RGB30</td>
 <td>an RK3566 image. Releases carry two, <code>sndstation-RK3566-Generic-…</code> and <code>sndstation-RK3566-Specific-…</code>; which one the RGB30 takes is TODO(#236/#124)</td>
 </tr>
 <tr>
-<td>5</td>
 <td>Anbernic RG40XX H</td>
 <td>the H700 image (<a href="#h700-one-image-for-both-ram-types">below</a>). Its LED rings were verified under ROCKNIX (<a href="../developers/platform/stick-leds.html">the lights around the analog sticks</a>)</td>
 </tr>
 <tr>
-<td>6</td>
 <td>TrimUI Smart Pro</td>
 <td><code>sndstation-A133-SmartPro-…</code></td>
 </tr>
 <tr>
-<td>7</td>
 <td>Anbernic RG35XX SP</td>
 <td>needs <strong>two</strong>: the H700 image, with the board set (the lid is evdev), and a stock BSP image (where <code>hallkey</code> can be read). Which BSP image: TODO(#236/#124)</td>
 </tr>
 <tr>
-<td>8</td>
 <td>Raspberry Pi 4</td>
 <td>no image: the packages install on Raspberry Pi OS Lite (<a href="installation.html#installing-on-a-raspberry-pi">Installing on a Raspberry Pi</a>)</td>
 </tr>
@@ -119,11 +108,9 @@ RG40XX H, and on any other model you set the model
 bootloader did not start the RAM. The build scripts can make an image fixed
 to DDR3 or to DDR4 for such a unit. Where to get one, and under what name,
 is TODO(#346).</p>
-<p>The RG28XX has no Wi-Fi of its own. In November 2026, testers got an
-RG28XX image with drivers for Realtek USB Wi-Fi dongles. Every kernel has
-had those drivers since November 25, 2026 (sndstation/distribution
-d3dce86), and the newer 802.11ac dongles since December 12, 2026
-(9a4c665), so the RG28XX needs no image of its own.
+<p>The RG28XX has no Wi-Fi of its own. Every kernel has had the drivers for Realtek USB Wi-Fi
+dongles since November 25, 2026, and for the newer 802.11ac dongles since
+December 12, 2026, so the RG28XX needs no image of its own.
 <a href="peripherals.html#wi-fi">Peripherals</a> says which dongles work.</p>
 <h2 id="before-you-flash-keeping-the-stock-card">Before you flash: keeping the stock card</h2>
 <p>Flashing overwrites the card. Going back needs <strong>the unit's original
@@ -154,7 +141,7 @@ header to point at the wrong sectors, whatever tool wrote it. Linux then
 finds no partitions and does not start, and a TrimUI unit stops at its test
 screen (<a href="#the-test-screen">Problems</a>). The 0.21 images lay the table out so
 that the header Windows writes still points at the right sectors
-(sndstation/distribution#79 and #80, December 7, 2026). H700 and RK3326
+(December 7, 2026). H700 and RK3326
 cards have an MBR partition table, which Windows leaves alone.</p>
 <h3 id="on-macos-or-linux">On macOS or Linux</h3>
 <p>We recommend <a class="ext" href="https://www.raspberrypi.com/software/">Raspberry Pi Imager</a>:</p>
@@ -264,7 +251,7 @@ vendor's stock image onto a card:</p>
 </ol>
 <p>This assumes the unit boots from the card. If it boots from internal
 storage, going back differs: TODO(#236/#124).</p>
-<p>Slot 7 (RG35XX SP) needs a stock BSP image anyway, for the <code>hallkey</code>
+<p>An RG35XX SP needs a stock BSP image anyway, for the <code>hallkey</code>
 reading, so it is worth keeping.</p>
 <h2 id="problems">Problems</h2>
 <p>If a unit does not boot after flashing, what it shows says where it
@@ -344,7 +331,7 @@ A third partition named <code>linuxroot</code> that does not mount, or that has 
 </ul>
 <p>If every check comes back clean, the cause is the card's timing under
 Linux. Another card confirms it.</p>
-    <p class="foot"><code>users/getting-an-image.md</code> · changed 2026-12-24</p>
+    <p class="foot"><code>users/getting-an-image.md</code> · changed 2026-12-26</p>
   </main>
 </div>
 
