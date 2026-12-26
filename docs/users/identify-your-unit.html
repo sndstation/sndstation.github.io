@@ -30,7 +30,7 @@
 <div class="layout">
   <nav class="side" aria-label="Pages">
 <div class="side-group"><ul><li><a href="../index.html">Home</a></li></ul></div>
-<div class="side-group"><span class="group">Users</span><ul><li><a href="supported-hardware.html">Supported hardware</a></li><li><a href="identify-your-unit.html" aria-current="page">Identifying your unit</a></li><li><a href="getting-an-image.html">Getting an image, and going back</a></li><li><a href="installation.html">Installation</a></li><li><a href="usb-networking.html">USB networking</a></li><li><a href="launcher.html">The sndstation launcher and session</a></li><li><a href="peripherals.html">Peripherals: what works on your unit</a></li><li><a href="known-issues.html">Known issues</a></li><li><a href="reporting-hardware.html">Reporting a hardware result</a></li><li><a href="software-packages.html">Software Updates</a></li></ul></div>
+<div class="side-group"><span class="group">Users</span><ul><li><a href="identify-your-unit.html" aria-current="page">Identifying your unit</a></li><li><a href="getting-an-image.html">Getting an image, and going back</a></li><li><a href="installation.html">Installation</a></li><li><a href="usb-networking.html">USB networking</a></li><li><a href="launcher.html">The sndstation launcher and session</a></li><li><a href="peripherals.html">Peripherals: what works on your unit</a></li><li><a href="known-issues.html">Known issues</a></li><li><a href="reporting-hardware.html">Reporting a hardware result</a></li><li><a href="software-packages.html">Software Updates</a></li></ul></div>
 <div class="side-group"><span class="group">Developers</span><ul><li><a href="../developers/quickstart.html">Quickstart</a></li><li><a href="../developers/sdk-package.html">Getting started with the sndstation SDK</a></li><li><a href="../developers/reference/sndstationd.html">sndstationd</a></li><li><a href="../developers/reference/power-settings.html">Power settings</a></li><li><a href="../developers/platform/audio-page.html">Audio: one model, one decision-maker, a page that shows it</a></li><li><a href="../developers/platform/audio-stack.html">The audio stack</a></li><li><a href="../developers/platform/audio-device.html">The audio device layer: the mixer, the test signals, the buffer and the card</a></li><li><a href="../developers/platform/gamepad-layout.html">Gamepad names, prints and layout</a></li><li><a href="../developers/platform/unit-identity.html">Which unit this is</a></li><li><a href="../developers/platform/stick-leds.html">The lights around the analog sticks</a></li><li><a href="../developers/platform/rt-bench.html">sndstation-rtbench: measuring the audio thread&#x27;s headroom</a></li><li><a href="../developers/platform/daemon-for-apps.html">Writing an app that works with sndstationd</a></li><li><a href="../developers/platform/device-events.html">Device events</a></li><li><a href="../developers/platform/midi.html">MIDI devices</a></li><li><a href="../developers/platform/audio-levels.html">Audio levels: the system volume and the maximums</a></li></ul></div>
 <div class="side-group"><span class="group">Device guide</span><ul><li><a href="https://sndstation.github.io/devices/">Handheld Power Rankings</a></li></ul></div>
   </nav>
@@ -89,8 +89,8 @@ exact board. RK3326 takes most of this page, because it is the hard case.</p>
 <p>One chip can also go by more than one name. The A133P (or A133 Plus) is a
 better-binned A100, and Linux calls its device tree <code>sun50i-a100</code>. The H700
 belongs to the H616 family, and a mainline kernel names its codec H616.</p>
-<p><a href="supported-hardware.html">Supported hardware</a>
-lists the private-beta units and the chip in each, and
+<p><span>Supported hardware</span>
+lists the units and the chip in each, and
 <a href="peripherals.html">Peripherals</a> says what each family takes over USB.</p>
 <p>The label printed on the circuit board is a good second check. On an R36S it
 is six screws away, with the battery unplugged first. The label names the
@@ -250,11 +250,10 @@ Raspberry Pi OS Lite (trixie) takes the <code>.deb</code> as it is and runs full
 <h3 id="buying-an-rk3326-unit">Buying an RK3326 unit</h3>
 <p><strong>The Anbernic RG351V is the stable RK3326 unit</strong>, the one the project
 treats as its reference. Its device tree is the card's default, so it boots
-with no changes; it has Wi-Fi; it is beta slot 1; and it is still sold,
+with no changes; it has Wi-Fi; and it is still sold,
 usually cheaply.</p>
 <p>The <strong>RG 35</strong> is the same board as the BatleXP G350 and takes
-<code>rk3326-batlexp-g350.dtb</code>, which ROCKNIX still names after that model. Two
-people on the team have one. It has no Wi-Fi. It is not the
+<code>rk3326-batlexp-g350.dtb</code>, which ROCKNIX still names after that model. It has no Wi-Fi. It is not the
 RG35XX, an H700 unit from the Plus on.</p>
 <p>An R36S is a lottery: the name says little about the board inside. Among the
 cheap R36S-style units, the maintainers' safe bet is the <strong>K36</strong>: its two USB
@@ -264,7 +263,7 @@ has one microSD slot. The
 <h2 id="h700-match-the-ram-then-the-model">H700: match the RAM, then the model</h2>
 <p>An H700 model has one board, so its name tells you the device tree. The
 table in
-<a href="supported-hardware.html#h700-units">Supported hardware</a>
+<span>Supported hardware</span>
 names each one. A model sold with a second screen panel has a second device
 tree, such as <code>sun50i-h700-anbernic-rg35xx-h-rev6-panel.dtb</code>: on H700 a
 panel revision is its own device tree, not an overlay.</p>
@@ -315,7 +314,7 @@ needs it has not been recorded yet, so your report needs to say what you used.</
 <p>The launcher's <strong>ABOUT</strong> page shows the unit's own identity, read from the chip:
 the <strong>SOC ID</strong> row. Two units of one model get different ids. <a href="../developers/platform/unit-identity.html">Which unit this is</a>
 explains the id.</p>
-    <p class="foot"><code>users/identify-your-unit.md</code> · changed 2026-12-24</p>
+    <p class="foot"><code>users/identify-your-unit.md</code> · changed 2026-12-26</p>
   </main>
 </div>
 

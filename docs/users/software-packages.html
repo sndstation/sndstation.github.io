@@ -30,7 +30,7 @@
 <div class="layout">
   <nav class="side" aria-label="Pages">
 <div class="side-group"><ul><li><a href="../index.html">Home</a></li></ul></div>
-<div class="side-group"><span class="group">Users</span><ul><li><a href="supported-hardware.html">Supported hardware</a></li><li><a href="identify-your-unit.html">Identifying your unit</a></li><li><a href="getting-an-image.html">Getting an image, and going back</a></li><li><a href="installation.html">Installation</a></li><li><a href="usb-networking.html">USB networking</a></li><li><a href="launcher.html">The sndstation launcher and session</a></li><li><a href="peripherals.html">Peripherals: what works on your unit</a></li><li><a href="known-issues.html">Known issues</a></li><li><a href="reporting-hardware.html">Reporting a hardware result</a></li><li><a href="software-packages.html" aria-current="page">Software Updates</a></li></ul></div>
+<div class="side-group"><span class="group">Users</span><ul><li><a href="identify-your-unit.html">Identifying your unit</a></li><li><a href="getting-an-image.html">Getting an image, and going back</a></li><li><a href="installation.html">Installation</a></li><li><a href="usb-networking.html">USB networking</a></li><li><a href="launcher.html">The sndstation launcher and session</a></li><li><a href="peripherals.html">Peripherals: what works on your unit</a></li><li><a href="known-issues.html">Known issues</a></li><li><a href="reporting-hardware.html">Reporting a hardware result</a></li><li><a href="software-packages.html" aria-current="page">Software Updates</a></li></ul></div>
 <div class="side-group"><span class="group">Developers</span><ul><li><a href="../developers/quickstart.html">Quickstart</a></li><li><a href="../developers/sdk-package.html">Getting started with the sndstation SDK</a></li><li><a href="../developers/reference/sndstationd.html">sndstationd</a></li><li><a href="../developers/reference/power-settings.html">Power settings</a></li><li><a href="../developers/platform/audio-page.html">Audio: one model, one decision-maker, a page that shows it</a></li><li><a href="../developers/platform/audio-stack.html">The audio stack</a></li><li><a href="../developers/platform/audio-device.html">The audio device layer: the mixer, the test signals, the buffer and the card</a></li><li><a href="../developers/platform/gamepad-layout.html">Gamepad names, prints and layout</a></li><li><a href="../developers/platform/unit-identity.html">Which unit this is</a></li><li><a href="../developers/platform/stick-leds.html">The lights around the analog sticks</a></li><li><a href="../developers/platform/rt-bench.html">sndstation-rtbench: measuring the audio thread&#x27;s headroom</a></li><li><a href="../developers/platform/daemon-for-apps.html">Writing an app that works with sndstationd</a></li><li><a href="../developers/platform/device-events.html">Device events</a></li><li><a href="../developers/platform/midi.html">MIDI devices</a></li><li><a href="../developers/platform/audio-levels.html">Audio levels: the system volume and the maximums</a></li></ul></div>
 <div class="side-group"><span class="group">Device guide</span><ul><li><a href="https://sndstation.github.io/devices/">Handheld Power Rankings</a></li></ul></div>
   </nav>
@@ -197,7 +197,7 @@ by its host):</p>
 <p><code>vendor-off</code> removes both files, and notes the vendor's id in
 <code>/etc/sndstation/vendors-off</code>. What the vendor installed stays, and gets
 no more updates; removing it is the package list's.</p>
-<p><code>beta-on</code> and <code>beta-off</code> (<code>sndstation-updates beta-on toilville</code>) are the
+<p><code>beta-on</code> and <code>beta-off</code> (<code>sndstation-updates beta-on &lt;id&gt;</code>) are the
 owner's choice of a vendor's <code>Beta:</code> suite. <code>beta-on</code> notes the id in
 <code>/etc/sndstation/vendors-beta</code> and writes the source again with
 <code>Suites: stable beta</code>; <code>beta-off</code> takes the id out and writes it without.
@@ -414,11 +414,8 @@ usr/share/sndstation/apps/myapp.json    its entry on APPS
 <p>A package's name is how apt knows it, so a new name is a new package. A
 unit with the old one gets no update from the new one, and keeps the old
 one until someone removes it.</p>
-<p><strong>A vendor's package names carry its prefix</strong>, as <code>plogue-</code> and
-<code>audiodamage-</code> do. A maintainer stated the rule on December 12, 2026: a
-bare name such as <code>piano</code> can be a Debian package's or another vendor's
-too. Audio Damage renamed its packages that day (to <code>audiodamage-adsq-1</code>
-and <code>audiodamage-chordata</code>). Whether anything enforces the rule is open:
+<p><strong>A vendor's package names carry its prefix</strong>, such as <code>soundworks-</code>. A bare name such as <code>piano</code> can be a Debian package's or another vendor's
+too. Whether anything enforces the rule is open:
 <code>apt-repo.sh</code> and the vendors' package build take any name (TODO(#355)).</p>
 <p>The way Debian renames a package moves a unit over by itself. The new
 package takes over from the old one, here <code>piano</code> renamed
@@ -458,8 +455,7 @@ Description: transitional package: piano is now soundworks-piano
   removes it.</li>
 <li><strong>The empty package has to say <code>Sndstation-Hide: yes</code>.</strong> Without it,
   it keeps the old name's place on the vendor's page, and SHOP lists both
-  names, the empty one installed, until someone removes it with Y. Audio
-  Damage's users were asked to remove their old packages that way.</li>
+  names, the empty one installed, until someone removes it with Y.</li>
 </ul>
 <p>No unit has been recorded going through these steps yet (TODO(#355)).</p>
 <h2 id="a-deb-file">A .deb file</h2>
@@ -782,8 +778,7 @@ it lets in the base system's kernel, which is not the image's, and on
 these units can lose the audio routing or the display.</p>
 <p><strong>A launcher and its image go together.</strong> A launcher can need the kernel of
 its own image. A unit on a 0.19 image, for one, does not take a 0.2x
-launcher: it needs a 0.20.1 or later image flashed, then updated (the
-team, December 6, 2026). The TrimUI kernels changed under 0.20.1. Nothing
+launcher: it needs a 0.20.1 or later image flashed, then updated . The TrimUI kernels changed under 0.20.1. Nothing
 on the unit checks this: the
 <code>sndstation</code> package names no kernel, and the
 sndstation source offers its newest version to every unit. Which launcher
@@ -840,7 +835,7 @@ helper against stub <code>apt-get</code>, <code>apt-cache</code>, <code>apt-mark
 <code>dpkg</code>, <code>dpkg-query</code> and <code>dpkg-deb</code>, over a fake root with apt's lists and a
 vendor's files; <code>tests/test_updates.cpp</code> reads its output and drives both
 pages on the fake.</p>
-    <p class="foot"><code>users/software-packages.md</code> · changed 2026-12-24</p>
+    <p class="foot"><code>users/software-packages.md</code> · changed 2026-12-26</p>
   </main>
 </div>
 

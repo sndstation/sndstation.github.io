@@ -30,7 +30,7 @@
 <div class="layout">
   <nav class="side" aria-label="Pages">
 <div class="side-group"><ul><li><a href="../index.html">Home</a></li></ul></div>
-<div class="side-group"><span class="group">Users</span><ul><li><a href="supported-hardware.html">Supported hardware</a></li><li><a href="identify-your-unit.html">Identifying your unit</a></li><li><a href="getting-an-image.html">Getting an image, and going back</a></li><li><a href="installation.html">Installation</a></li><li><a href="usb-networking.html">USB networking</a></li><li><a href="launcher.html">The sndstation launcher and session</a></li><li><a href="peripherals.html" aria-current="page">Peripherals: what works on your unit</a></li><li><a href="known-issues.html">Known issues</a></li><li><a href="reporting-hardware.html">Reporting a hardware result</a></li><li><a href="software-packages.html">Software Updates</a></li></ul></div>
+<div class="side-group"><span class="group">Users</span><ul><li><a href="identify-your-unit.html">Identifying your unit</a></li><li><a href="getting-an-image.html">Getting an image, and going back</a></li><li><a href="installation.html">Installation</a></li><li><a href="usb-networking.html">USB networking</a></li><li><a href="launcher.html">The sndstation launcher and session</a></li><li><a href="peripherals.html" aria-current="page">Peripherals: what works on your unit</a></li><li><a href="known-issues.html">Known issues</a></li><li><a href="reporting-hardware.html">Reporting a hardware result</a></li><li><a href="software-packages.html">Software Updates</a></li></ul></div>
 <div class="side-group"><span class="group">Developers</span><ul><li><a href="../developers/quickstart.html">Quickstart</a></li><li><a href="../developers/sdk-package.html">Getting started with the sndstation SDK</a></li><li><a href="../developers/reference/sndstationd.html">sndstationd</a></li><li><a href="../developers/reference/power-settings.html">Power settings</a></li><li><a href="../developers/platform/audio-page.html">Audio: one model, one decision-maker, a page that shows it</a></li><li><a href="../developers/platform/audio-stack.html">The audio stack</a></li><li><a href="../developers/platform/audio-device.html">The audio device layer: the mixer, the test signals, the buffer and the card</a></li><li><a href="../developers/platform/gamepad-layout.html">Gamepad names, prints and layout</a></li><li><a href="../developers/platform/unit-identity.html">Which unit this is</a></li><li><a href="../developers/platform/stick-leds.html">The lights around the analog sticks</a></li><li><a href="../developers/platform/rt-bench.html">sndstation-rtbench: measuring the audio thread&#x27;s headroom</a></li><li><a href="../developers/platform/daemon-for-apps.html">Writing an app that works with sndstationd</a></li><li><a href="../developers/platform/device-events.html">Device events</a></li><li><a href="../developers/platform/midi.html">MIDI devices</a></li><li><a href="../developers/platform/audio-levels.html">Audio levels: the system volume and the maximums</a></li></ul></div>
 <div class="side-group"><span class="group">Device guide</span><ul><li><a href="https://sndstation.github.io/devices/">Handheld Power Rankings</a></li></ul></div>
   </nav>
@@ -43,9 +43,8 @@ whether it works before buying it.</p>
 family has a column in the table, and the <a class="ext" href="https://sndstation.github.io/devices/">device guide</a>
 and <a href="identify-your-unit.html">Identifying your unit</a> say which one you
 have.</p>
-<p>The table is for images built after December 12, 2026. That day,
-<code>sndstation/distribution</code> gave every card's kernel one shared set of
-drivers for what a person plugs in (9a4c665, 7627e41, and f94005c). An
+<p>The table is for images built after December 12, 2026. That day, every card's kernel got one shared set of
+drivers for what a person plugs in. An
 older image lacks some of them, and each section below says which.</p>
 <div class="table"><table>
 <thead>
@@ -195,8 +194,8 @@ dongles:</p>
 <ul>
 <li><strong>The cheap ones sold for the Raspberry Pi:</strong> Realtek 8188EU,
   8188CU/8192CU, 8192EU, and kin (the <code>rtl8xxxu</code> driver). It has been in
-  every kernel <code>sndstation/distribution</code> builds since November 25, 2026
-  (d3dce86). The H700 has had it since November 20, 2026 (62177fd), and
+  every card's kernel since November 25, 2026. The H700 has had it since
+  November 20, 2026, and
   the RK3326 and RK3566 kernels already had it from ROCKNIX.</li>
 <li><strong>The 802.11ac ones sold now:</strong> Realtek 8811AU/8821AU, 8812AU, 8821CU,
   8822BU, 8822CU, and 8723DU (the <code>rtw88</code> drivers), on every card built
@@ -204,7 +203,7 @@ dongles:</p>
 </ul>
 <p>Dongle Wi-Fi also needs the matching firmware, which the images carry
 (Debian's <code>firmware-realtek</code>). MediaTek dongles do not work: their firmware
-is not on the cards. Which dongles testers have tried on a unit, image by
+is not on the cards. Which dongles have been tried on a unit, image by
 image, is TODO(#343).</p>
 <h2 id="webcams">Webcams</h2>
 <p>Every card has the driver for USB cameras and capture sticks that follow the
@@ -217,7 +216,7 @@ afterward. On the other families those images would need a new kernel.</p>
 <p>Peripheral support in the table is what the kernel offers, not a promise that
 every device in a class has been tried. If a device in a supported class does
 not work, say what the unit is and what <code>lsusb</code> reports for the device.</p>
-    <p class="foot"><code>users/peripherals.md</code> · changed 2026-12-25</p>
+    <p class="foot"><code>users/peripherals.md</code> · changed 2026-12-26</p>
   </main>
 </div>
 

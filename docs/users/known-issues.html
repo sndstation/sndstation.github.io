@@ -30,7 +30,7 @@
 <div class="layout">
   <nav class="side" aria-label="Pages">
 <div class="side-group"><ul><li><a href="../index.html">Home</a></li></ul></div>
-<div class="side-group"><span class="group">Users</span><ul><li><a href="supported-hardware.html">Supported hardware</a></li><li><a href="identify-your-unit.html">Identifying your unit</a></li><li><a href="getting-an-image.html">Getting an image, and going back</a></li><li><a href="installation.html">Installation</a></li><li><a href="usb-networking.html">USB networking</a></li><li><a href="launcher.html">The sndstation launcher and session</a></li><li><a href="peripherals.html">Peripherals: what works on your unit</a></li><li><a href="known-issues.html" aria-current="page">Known issues</a></li><li><a href="reporting-hardware.html">Reporting a hardware result</a></li><li><a href="software-packages.html">Software Updates</a></li></ul></div>
+<div class="side-group"><span class="group">Users</span><ul><li><a href="identify-your-unit.html">Identifying your unit</a></li><li><a href="getting-an-image.html">Getting an image, and going back</a></li><li><a href="installation.html">Installation</a></li><li><a href="usb-networking.html">USB networking</a></li><li><a href="launcher.html">The sndstation launcher and session</a></li><li><a href="peripherals.html">Peripherals: what works on your unit</a></li><li><a href="known-issues.html" aria-current="page">Known issues</a></li><li><a href="reporting-hardware.html">Reporting a hardware result</a></li><li><a href="software-packages.html">Software Updates</a></li></ul></div>
 <div class="side-group"><span class="group">Developers</span><ul><li><a href="../developers/quickstart.html">Quickstart</a></li><li><a href="../developers/sdk-package.html">Getting started with the sndstation SDK</a></li><li><a href="../developers/reference/sndstationd.html">sndstationd</a></li><li><a href="../developers/reference/power-settings.html">Power settings</a></li><li><a href="../developers/platform/audio-page.html">Audio: one model, one decision-maker, a page that shows it</a></li><li><a href="../developers/platform/audio-stack.html">The audio stack</a></li><li><a href="../developers/platform/audio-device.html">The audio device layer: the mixer, the test signals, the buffer and the card</a></li><li><a href="../developers/platform/gamepad-layout.html">Gamepad names, prints and layout</a></li><li><a href="../developers/platform/unit-identity.html">Which unit this is</a></li><li><a href="../developers/platform/stick-leds.html">The lights around the analog sticks</a></li><li><a href="../developers/platform/rt-bench.html">sndstation-rtbench: measuring the audio thread&#x27;s headroom</a></li><li><a href="../developers/platform/daemon-for-apps.html">Writing an app that works with sndstationd</a></li><li><a href="../developers/platform/device-events.html">Device events</a></li><li><a href="../developers/platform/midi.html">MIDI devices</a></li><li><a href="../developers/platform/audio-levels.html">Audio levels: the system volume and the maximums</a></li></ul></div>
 <div class="side-group"><span class="group">Device guide</span><ul><li><a href="https://sndstation.github.io/devices/">Handheld Power Rankings</a></li></ul></div>
   </nav>
@@ -39,27 +39,12 @@
 <h1 id="known-issues">Known issues</h1>
 <p>Each item gives the symptom, what it affects, a workaround where there is
 one, and the issue that tracks it. Per-unit status is in
-<a href="supported-hardware.html">Supported hardware</a>.</p>
+<span>Supported hardware</span>.</p>
 <p>The power, lid, power-key, CPU-level and second-screen changes of
 <span>sndstation#389</span> have
 not run on a unit yet. Items marked "#389" below follow from reading its
 code, not from a report.</p>
 <h2 id="for-developers">For developers</h2>
-<h3 id="a-pull-request-gets-no-ci-run-until-someone-asks-for-one">A pull request gets no CI run until someone asks for one</h3>
-<ul>
-<li><strong>Symptom:</strong> a pull request shows no build or test run.</li>
-<li><strong>Why:</strong> CI runs nothing on its own: the account has a small allowance
-  of Actions minutes for this private repository, and macOS bills at 10×.</li>
-<li><strong>Workaround:</strong> adding the label <code>ci: build</code>, <code>ci: linux</code>, <code>ci: macos</code>,
-  or <code>ci: aarch64</code> to the pull request, or running <strong>Run workflow</strong> under
-  <strong>Actions</strong>, starts a run
-  (<span>CONTRIBUTING</span>).</li>
-</ul>
-<p>The five tests that used to fail on macOS (<code>test_socid</code>, <code>test_about</code>,
-<code>test_audioin</code>, <code>test_mdfourier</code> and <code>test_audioout</code>) pass there since
-#181. On macOS, <code>test_mdfourier</code> reports a 192 kHz difference rather than
-failing, because the reference checksums come from glibc's math library.
-Measured on an Apple-silicon Mac (macOS 27.3): 40 of 40 tests pass.</p>
 <h3 id="a-plugin-built-against-the-first-draft-of-the-extension-gets-no-controls">A plugin built against the first draft of the extension gets no controls</h3>
 <ul>
 <li><strong>Symptom:</strong> a CLAP plugin that uses the embedded-hardware extension
@@ -79,8 +64,7 @@ Measured on an Apple-silicon Mac (macOS 27.3): 40 of 40 tests pass.</p>
 <ul>
 <li><strong>Symptom:</strong> MIDI that another program sends straight to <code>sndstation:in</code>
   (<code>aseqsend -p 128:0</code>, <code>aplaymidi -p 128:0</code>), or routes there with
-  <code>aconnect</code>, never reaches the app or the plugin. Seen by a tester on
-  0.20.1 (December 8, 2026).</li>
+  <code>aconnect</code>, never reaches the app or the plugin. Seen on 0.20.1 (December 8, 2026).</li>
 <li><strong>Why:</strong> <code>in</code> hears only the ports the SDK opened itself. The port is
   writable, but the SDK drops what other ports send.</li>
 <li><strong>Workaround:</strong> have the other program send from an output port of its
@@ -166,7 +150,7 @@ Measured on an Apple-silicon Mac (macOS 27.3): 40 of 40 tests pass.</p>
     it in while running is not recommended either.</li>
 <li><strong>USB display adapters</strong> (DisplayLink, GUD) do not work: the A133
     kernel is built without their drivers (<code>CONFIG_DRM_UDL</code> and
-    <code>CONFIG_DRM_GUD</code> off in sndstation/distribution's <code>a133/kernel.config</code>,
+    <code>CONFIG_DRM_GUD</code> off in its kernel configuration,
     checked December 12, 2026). Over USB 2.0 they would also send only the parts
     of the screen that change, and that work runs on the cores the audio
     uses.</li>
@@ -177,7 +161,7 @@ Measured on an Apple-silicon Mac (macOS 27.3): 40 of 40 tests pass.</p>
 <li><strong>An app can drive HDMI itself.</strong> Once the launcher has started an app,
     the app owns the display. It can open a full-screen window on HDMI and
     keep its controls on the built-in screen, with no change to the SDK.<ul>
-<li>Toilville's Cathrotic does this (merged December 13, 2026). On an
+<li>It has been done: on an
   RG35XX SP (H700, booted with <code>cma=128M</code>, a 4K monitor), HDMI came up
   at 1920×1080 at 60 Hz, and the app drew 59.4 frames a second on its
   GPU path.</li>
@@ -207,15 +191,14 @@ Measured on an Apple-silicon Mac (macOS 27.3): 40 of 40 tests pass.</p>
   (<a href="launcher.html">launcher.md</a>, Controls). A unit with no pad found at all leaves to a shell after five
   seconds, where a keyboard or SSH works (<a href="launcher.html">launcher.md</a>,
   "No gamepad at all"); that is a way in, not a fix.</li>
-<li><strong>Tracking:</strong> #130 and #132. Both are marked as needed before the
-  developer beta.</li>
+<li><strong>Tracking:</strong> #130 and #132. </li>
 </ul>
 <h3 id="rk3566-no-audio-preset-yet">RK3566: no audio preset yet</h3>
 <ul>
 <li><strong>Symptom:</strong> an RK3566 unit does not start with its sound set up. The
   first start offers the set-up by ear, which learns the routes; the
   built-in card is taken over HDMI's card 0.</li>
-<li><strong>Affects:</strong> every RK3566 unit: the Powkiddy RGB30 (slot 4), the X55 and
+<li><strong>Affects:</strong> every RK3566 unit: the Powkiddy RGB30, the X55 and
   the RG353V. <code>config/audiopresets.json</code> has entries for the TrimUI and
   H700 boards only.</li>
 <li><strong>Workaround:</strong> the set-up by ear. On an X55 and an RG353V it found the
@@ -312,9 +295,8 @@ Measured on an Apple-silicon Mac (macOS 27.3): 40 of 40 tests pass.</p>
   a lot, is plugged into its USB port. An RG353V switched off at once with a
   USB-C hub in its OTG port and took about five minutes to come back
   (reported December 5, 2026).</li>
-<li><strong>Why:</strong> some units were not built to supply more than about 100 mA on
-  their USB port, as the team said on December 5, 2026. The team also said
-  the PlayStation Classic limits it in hardware.</li>
+<li><strong>Why:</strong> not confirmed. The likely cause is that the unit's port cannot
+  supply what the device draws.</li>
 <li><strong>Affects:</strong> not measured unit by unit. Reported on the RG353V.</li>
 <li><strong>Workaround:</strong> a powered hub, or the unit on its charger: the same
   RG353V worked with the hub while charging. A hub with a detachable,
@@ -326,8 +308,7 @@ Measured on an Apple-silicon Mac (macOS 27.3): 40 of 40 tests pass.</p>
 <li><strong>Symptom:</strong> with a nunchuk on a Wii Remote, its stick does not act as an
   analog stick in the launcher or an app.</li>
 <li><strong>Why:</strong> the nunchuk is not merged with the controller driver's pad, so
-  its stick does not arrive as one. The team said it needs fixing
-  (December 12, 2026). How SDL reads the remote is in
+  its stick does not arrive as one. How SDL reads the remote is in
   <span>deb-root.md</span>.</li>
 <li><strong>Affects:</strong> Wii Remotes with a nunchuk, on every unit with Bluetooth.</li>
 <li><strong>Workaround:</strong> a USB or Bluetooth pad with its own sticks.</li>
@@ -411,8 +392,7 @@ Measured on an Apple-silicon Mac (macOS 27.3): 40 of 40 tests pass.</p>
 <li><strong>TrimUI Brick:</strong> no Bluetooth on the December 1 images; its XR829
     chip had no driver. The distribution's kernel has had one since
     December 2, 2026. It retries at boot, which can slow the boot; on a Brick
-    the chip came up on the fourth try, 8.4 s after power-on. No tester
-    has reported it on a later image yet.</li>
+    the chip came up on the fourth try, 8.4 s after power-on. It has not been reported on a later image.</li>
 <li><strong>TrimUI Smart Pro:</strong> a Bluetooth LE MIDI controller paired on one on
     December 8, 2026 (it then left notes stuck, #340). The Brick Pro has not been
     reported.</li>
@@ -424,7 +404,7 @@ Measured on an Apple-silicon Mac (macOS 27.3): 40 of 40 tests pass.</p>
 <li><strong>Workaround:</strong> USB for MIDI controllers and audio.</li>
 <li><strong>Tracking:</strong> TODO(#351) for the TrimUI boards; #339 and #340.</li>
 </ul>
-    <p class="foot"><code>users/known-issues.md</code> · changed 2026-12-25</p>
+    <p class="foot"><code>users/known-issues.md</code> · changed 2026-12-26</p>
   </main>
 </div>
 
